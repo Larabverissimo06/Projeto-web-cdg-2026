@@ -1,9 +1,9 @@
 <?php
+// Ligação à base de dados e funções partilhadas pela API do site (respostas em JSON).
+// Cada ficheiro da API faz:  require __DIR__ . '/ligacao.php';  e passa a ter $bd.
+
 date_default_timezone_set('Europe/Lisbon');
 header('Content-Type: application/json; charset=utf-8');
-
-const ADMIN_PASSWORD = '7saias-admin';
-
 
 // Desconto para clientes habituais (%)
 const DESCONTO_HABITUAL = 10;
@@ -13,45 +13,21 @@ const MENSAGENS = [
     'DATA_PASSADA' => 'A data de entrada não pode ser anterior a hoje.'
 ];
 
-$db = new PDO('sqlite:' . __DIR__ . '/../reservas.db');
-$db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-$db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-$db->exec("CREATE TABLE IF NOT EXISTS avaliacoes (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    alojamento_id INTEGER NOT NULL,
-    nome TEXT NOT NULL,
-    classificacao INTEGER NOT NULL,
-    comentario TEXT NOT NULL DEFAULT '',
-    criado_em TEXT NOT NULL,
-    FOREIGN KEY (alojamento_id) REFERENCES alojamentos(id)
-)");
+$ficheiroBD = __DIR__ . '/../bd/reservas.db';
 
-// Códigos promocionais
-$db->exec("CREATE TABLE IF NOT EXISTS codigos (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    codigo TEXT NOT NULL UNIQUE,
-    percentagem INTEGER NOT NULL,
-    valido_ate TEXT,
-    ativo INTEGER NOT NULL DEFAULT 1,
-    criado_em TEXT NOT NULL
-)");
-
-// Colunas novas nas reservas
-$colunas = array_column($db->query('PRAGMA table_info(reservas)')->fetchAll(), 'name');
-
-if (!in_array('codigo', $colunas)) {
-    $db->exec('ALTER TABLE reservas ADD COLUMN codigo TEXT');
+// Sem esta verificação, o PDO criava um ficheiro vazio no lugar da base
+if (!file_exists($ficheiroBD)) {
+    http_response_code(500);
+    echo json_encode(['erro' => 'A base de dados ainda não foi criada. Corra bd/criar-bd.php.', 'codigo' => 'SEM_BD'], JSON_UNESCAPED_UNICODE);
+    exit;
 }
 
-if (!in_array('desconto', $colunas)) {
-    $db->exec('ALTER TABLE reservas ADD COLUMN desconto REAL NOT NULL DEFAULT 0');
-}
+$bd = new PDO('sqlite:' . $ficheiroBD);
+$bd->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+$bd->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
+$bd->exec('PRAGMA foreign_keys = ON');  // o SQLite só verifica as FOREIGN KEY se lho pedirmos
 
-
-if (!in_array('referencia', $colunas)) {
-    $db->exec('ALTER TABLE reservas ADD COLUMN referencia TEXT');
-}
-
+// Qualquer erro não tratado responde em JSON, sem mostrar detalhes ao visitante
 set_exception_handler(function ($e) {
     error_log($e->getMessage());
     erro(500, 'ERRO', 'Erro interno do servidor.');
@@ -79,14 +55,6 @@ function idValido($valor) {
 
 function texto($valor) {
     return is_string($valor) ? trim($valor) : '';
-}
-
-function verificarAdmin() {
-    $recebida = $_SERVER['HTTP_X_ADMIN_PASSWORD'] ?? '';
-
-    if (!hash_equals(ADMIN_PASSWORD, $recebida)) {
-        erro(401, 'NAO_AUTORIZADO', 'Palavra-passe de administração inválida.');
-    }
 }
 
 function validarDatas($entrada, $saida) {
@@ -149,18 +117,17 @@ function prepararAlojamento($alojamento) {
 }
 
 // Procurar código promocional
-function procurarCodigo($db, $codigo) {
-    $consulta = $db->prepare("SELECT * FROM codigos
-        WHERE codigo = ? AND ativo = 1 AND (valido_ate IS NULL OR valido_ate = '' OR valido_ate >= ?)");
-    $consulta->execute([mb_strtoupper(trim($codigo)), date('Y-m-d')]);
+function procurarCodigo($bd, $codigo) {
+    $consulta = $bd->prepare("SELECT * FROM codigos
+        WHERE codigo = :codigo AND ativo = 1 AND (valido_ate IS NULL OR valido_ate = '' OR valido_ate >= :hoje)");
+    $consulta->execute(['codigo' => mb_strtoupper(trim($codigo)), 'hoje' => date('Y-m-d')]);
     return $consulta->fetch();
 }
 
-
 // Referência da reserva (ex: 7S-K4M9QX)
-function gerarReferencia($db) {
-    $letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-    $existe = $db->prepare('SELECT 1 FROM reservas WHERE referencia = ?');
+function gerarReferencia($bd) {
+    $letras = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'; // sem I, O, 0 e 1, que se confundem
+    $existe = $bd->prepare('SELECT 1 FROM reservas WHERE referencia = :referencia');
 
     do {
         $referencia = '7S-';
@@ -169,7 +136,7 @@ function gerarReferencia($db) {
             $referencia .= $letras[random_int(0, strlen($letras) - 1)];
         }
 
-        $existe->execute([$referencia]);
+        $existe->execute(['referencia' => $referencia]);
     } while ($existe->fetch());
 
     return $referencia;

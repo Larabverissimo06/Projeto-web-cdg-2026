@@ -7,8 +7,9 @@ if (!$id) {
     erro(400, 'ID_INVALIDO', 'O identificador do alojamento é inválido.');
 }
 
-$consulta = $db->prepare('SELECT * FROM alojamentos WHERE id = ?');
-$consulta->execute([$id]);
+// Um alojamento arquivado responde como não encontrado
+$consulta = $bd->prepare('SELECT * FROM alojamentos WHERE id = :id AND arquivado_em IS NULL');
+$consulta->execute(['id' => $id]);
 $alojamento = $consulta->fetch();
 
 if (!$alojamento) {

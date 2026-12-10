@@ -88,14 +88,14 @@
     (alojamento.comodidades || []).forEach((comodidade) => {
       const item = document.createElement("li");
       item.className = "flex items-center gap-3";
-      item.innerHTML = `<span class="flex size-[34px] shrink-0 items-center justify-center rounded-full bg-[#e2eaf1] text-[#14245d]">${window.icone("visto", "size-4")}</span>`;
+      item.innerHTML = `<span class="flex size-9 shrink-0 items-center justify-center rounded-full bg-azul-claro text-primaria-escura">${window.icone("visto", "size-4")}</span>`;
 
       if (comodidade.toLowerCase().startsWith("espaços comuns")) {
         const ligacao = document.createElement("a");
         ligacao.href = "espacos-comuns-millennium.html";
         ligacao.textContent = traduzirComodidade(comodidade);
         ligacao.insertAdjacentHTML("beforeend", window.icone("seta", "size-4"));
-        ligacao.className = "inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-[#b49468]";
+        ligacao.className = "inline-flex items-center gap-1.5 underline underline-offset-4 hover:text-acento";
         item.appendChild(ligacao);
       } else {
         item.append(traduzirComodidade(comodidade));
@@ -109,7 +109,7 @@
 
     (alojamento.detalhes || []).forEach((texto) => {
       const item = document.createElement("li");
-      item.className = "border-l-4 border-[#1d2d78] bg-white px-4 py-3 font-medium text-[#14245d]";
+      item.className = "border-l-4 border-primaria bg-white px-4 py-3 font-medium text-primaria-escura";
       item.textContent = texto;
       listaDetalhes.appendChild(item);
     });
@@ -177,14 +177,14 @@
 
       const botao = document.createElement("button");
       botao.type = "button";
-      botao.className = "group relative aspect-[4/3] cursor-zoom-in overflow-hidden rounded-md bg-[#e8e6e1]";
+      botao.className = "group relative cursor-zoom-in overflow-hidden rounded-md bg-borda";
       botao.setAttribute("aria-label", t("det.ampliar", { divisao }));
 
       const img = document.createElement("img");
       img.src = foto.caminho;
       img.alt = `${divisao} - ${alojamento ? alojamento.nome : ""}`;
       img.loading = "lazy";
-      img.className = "size-full object-cover transition duration-300 group-hover:scale-105";
+      img.className = "aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105";
 
       const legenda = document.createElement("span");
       legenda.className = "absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-3.5 pb-3 pt-7 text-left text-sm text-white transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100";
@@ -324,7 +324,7 @@
       lista.replaceChildren(...dados.avaliacoes.map((avaliacao) => window.cartaoAvaliacao(avaliacao, false)));
 
       media.innerHTML = dados.total
-        ? `<span class="inline-flex items-center gap-2">${window.icone("estrela-cheia", "size-5 text-[#b49468]")} ${dados.media.toLocaleString("pt-PT")} em 5 · ${dados.total} ${dados.total === 1 ? "avaliação" : "avaliações"}</span>`
+        ? `<span class="inline-flex items-center gap-2">${window.icone("estrela-cheia", "size-5 text-acento")} ${dados.media.toLocaleString("pt-PT")} em 5 · ${dados.total} ${dados.total === 1 ? "avaliação" : "avaliações"}</span>`
         : "Ainda não há avaliações. Seja o primeiro a avaliar!";
     } catch (erro) {
       media.textContent = t("comum.erro_carregar");
@@ -350,14 +350,14 @@
       const dados = await resposta.json();
 
       mensagemAvaliacao.textContent = resposta.ok ? dados.mensagem : dados.erro;
-      mensagemAvaliacao.className = resposta.ok ? "mt-3 text-sm text-[#1c5a2b]" : "mt-3 text-sm text-[#8a1c13]";
+      mensagemAvaliacao.className = resposta.ok ? "mt-3 text-sm text-sucesso-escuro" : "mt-3 text-sm text-erro-escuro";
       mensagemAvaliacao.hidden = false;
 
         if (resposta.ok) {
         // Ligação para a página das avaliações
         const ligacao = document.createElement("a");
         ligacao.href = "avaliacoes.html";
-        ligacao.className = "underline underline-offset-4 transition-colors hover:text-[#b49468]";
+        ligacao.className = "underline underline-offset-4 transition-colors hover:text-acento";
         ligacao.textContent = t("det.ver_avaliacoes");
         mensagemAvaliacao.append(" ", ligacao);
 
@@ -367,7 +367,7 @@
       }
     } catch (erro) {
       mensagemAvaliacao.textContent = t("comum.erro_carregar");
-      mensagemAvaliacao.className = "mt-3 text-sm text-[#8a1c13]";
+      mensagemAvaliacao.className = "mt-3 text-sm text-erro-escuro";
       mensagemAvaliacao.hidden = false;
     }
 

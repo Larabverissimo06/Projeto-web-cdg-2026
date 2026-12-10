@@ -25,26 +25,26 @@
   // Cartão dos espaços comuns
   function cartaoEspacosComuns() {
     const cartao = document.createElement("article");
-    cartao.className = "alojamento-card group flex flex-col overflow-hidden rounded-3xl border border-[#e8e1d7] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl";
+    cartao.className = "alojamento-card group flex flex-col overflow-hidden rounded-3xl border border-borda bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl";
 
     cartao.innerHTML = `
-      <div class="h-64 overflow-hidden md:h-72">
+      <div class="overflow-hidden">
         <img
           src="imagens/alojamentos/espacos_comuns_millennium/4.jpeg"
           alt="Terraço dos Espaços Comuns do Millennium"
           loading="lazy"
-          class="size-full object-cover transition duration-500 group-hover:scale-105"
+          class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
         >
       </div>
 
       <div class="flex grow flex-col px-6 pb-7 pt-6">
-        <h3 class="mb-4 font-['Georgia',serif] text-2xl leading-snug text-[#14245d]">Espaços Comuns (Cozinha e Terraço)</h3>
+        <h3 class="mb-4 font-['Georgia',serif] text-2xl leading-snug text-primaria-escura">Espaços Comuns (Cozinha e Terraço)</h3>
 
-        <p class="mb-6 text-sm leading-relaxed text-[#666]">
+        <p class="mb-6 text-sm leading-relaxed text-texto-suave">
           Acesso exclusivo aos hóspedes de alojamentos selecionados.
         </p>
 
-        <a href="espacos-comuns-millennium.html" class="mt-auto inline-flex w-fit items-center gap-2 border-b border-[#14245d] pb-1 text-xs tracking-wider text-[#14245d] transition-all hover:gap-3.5 hover:border-[#b49468] hover:text-[#b49468]">
+        <a href="espacos-comuns-millennium.html" class="mt-auto inline-flex w-fit items-center gap-2 border-b border-primaria-escura pb-1 text-xs tracking-wider text-primaria-escura transition-all hover:gap-3.5 hover:border-acento hover:text-acento">
           VER ESPAÇOS
           ${window.icone("seta", "size-4")}
         </a>

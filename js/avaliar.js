@@ -4,7 +4,7 @@ const mensagemAvaliacao = document.getElementById("mensagem-avaliacao");
 
 function mostrarMensagem(texto, correu) {
   mensagemAvaliacao.textContent = texto;
-  mensagemAvaliacao.className = correu ? "mt-3 text-sm text-[#1c5a2b]" : "mt-3 text-sm text-[#8a1c13]";
+  mensagemAvaliacao.className = correu ? "mt-3 text-sm text-sucesso-escuro" : "mt-3 text-sm text-erro-escuro";
   mensagemAvaliacao.hidden = false;
 }
 

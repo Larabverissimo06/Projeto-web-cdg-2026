@@ -24,14 +24,15 @@ if (
 $hospedes = $adultos + $criancas;
 $noites = calcularNoites($entrada, $saida);
 
-$consulta = $db->prepare("SELECT * FROM alojamentos
-    WHERE capacidade >= ? AND quartos >= ?
+// Livres: sem reserva confirmada que se cruze com as datas pedidas
+$consulta = $bd->prepare("SELECT * FROM alojamentos
+    WHERE capacidade >= :hospedes AND quartos >= :quartos AND arquivado_em IS NULL
     AND id NOT IN (
         SELECT alojamento_id FROM reservas
-        WHERE estado = 'confirmada' AND check_in < ? AND check_out > ?
+        WHERE estado = 'confirmada' AND check_in < :saida AND check_out > :entrada
     )
     ORDER BY nome");
-$consulta->execute([$hospedes, $quartos, $saida, $entrada]);
+$consulta->execute(['hospedes' => $hospedes, 'quartos' => $quartos, 'saida' => $saida, 'entrada' => $entrada]);
 
 $alojamentos = [];
 

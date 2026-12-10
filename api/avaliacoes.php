@@ -17,15 +17,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         erro(400, 'CAMPOS', 'O nome ou o comentário são demasiado longos.');
     }
 
-    $consulta = $db->prepare('SELECT id FROM alojamentos WHERE id = ?');
-    $consulta->execute([$idAlojamento]);
+    $consulta = $bd->prepare('SELECT id FROM alojamentos WHERE id = :id AND arquivado_em IS NULL');
+    $consulta->execute(['id' => $idAlojamento]);
 
     if (!$consulta->fetch()) {
         erro(404, 'NAO_ENCONTRADO', 'Alojamento não encontrado.');
     }
 
-    $db->prepare('INSERT INTO avaliacoes (alojamento_id, nome, classificacao, comentario, criado_em) VALUES (?, ?, ?, ?, ?)')
-        ->execute([$idAlojamento, $nome, $classificacao, $comentario, date('c')]);
+    $bd->prepare('INSERT INTO avaliacoes (alojamento_id, nome, classificacao, comentario, criado_em)
+                  VALUES (:alojamento, :nome, :classificacao, :comentario, :criado_em)')
+        ->execute([
+            'alojamento'    => $idAlojamento,
+            'nome'          => $nome,
+            'classificacao' => $classificacao,
+            'comentario'    => $comentario,
+            'criado_em'     => date('c'),
+        ]);
 
     responder(['mensagem' => 'Obrigado pela sua avaliação!'], 201);
 }
@@ -37,10 +44,10 @@ $sql = 'SELECT v.id, v.alojamento_id, a.nome AS alojamento_nome, v.nome, v.class
     JOIN alojamentos a ON a.id = v.alojamento_id';
 
 if ($idAlojamento) {
-    $consulta = $db->prepare("$sql WHERE v.alojamento_id = ? ORDER BY v.id DESC");
-    $consulta->execute([$idAlojamento]);
+    $consulta = $bd->prepare("$sql WHERE v.alojamento_id = :alojamento ORDER BY v.id DESC");
+    $consulta->execute(['alojamento' => $idAlojamento]);
 } else {
-    $consulta = $db->query("$sql ORDER BY v.id DESC");
+    $consulta = $bd->query("$sql ORDER BY v.id DESC");
 }
 
 $avaliacoes = $consulta->fetchAll();

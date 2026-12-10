@@ -50,7 +50,7 @@ window.favoritos = {
 window.botaoFavorito = function (id) {
     const coracao = document.createElement("button");
     coracao.type = "button";
-    coracao.className = "group/fav absolute right-4 top-4 flex size-11 items-center justify-center rounded-full bg-white/90 text-[#14245d] shadow-md transition hover:scale-110 aria-pressed:text-[#c0392b]";
+    coracao.className = "group/fav absolute right-4 top-4 flex size-11 items-center justify-center rounded-full bg-white/90 text-primaria-escura shadow-md transition hover:scale-110 aria-pressed:text-erro";
     coracao.innerHTML = window.icone("coracao", "size-6");
 
     function atualizarCoracao() {
@@ -82,16 +82,16 @@ window.cartaoAlojamento = function (prefixo, alojamento) {
         return el;
     }
 
-    const cartao = criar("article", prefixo + "-card group flex flex-col overflow-hidden rounded-3xl border border-[#e8e1d7] bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl");
+    const cartao = criar("article", prefixo + "-card group flex flex-col overflow-hidden rounded-3xl border border-borda bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl");
 
     // Fotografia
-    const caixaImagem = criar("div", prefixo + "-imagem relative h-64 overflow-hidden md:h-72");
+    const caixaImagem = criar("div", prefixo + "-imagem relative overflow-hidden");
     const imagem = document.createElement("img");
 
     imagem.src = alojamento.imagem;
     imagem.alt = alojamento.nome;
     imagem.loading = "lazy";
-    imagem.className = "size-full object-cover transition duration-500 group-hover:scale-105";
+    imagem.className = "aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105";
 
     caixaImagem.appendChild(imagem);
 
@@ -139,14 +139,14 @@ window.cartaoAlojamento = function (prefixo, alojamento) {
 
     const nome = criar(
         "h3",
-        "cartao-nome min-w-0 font-['Georgia',serif] text-2xl leading-snug text-[#14245d]",
+        "cartao-nome min-w-0 font-['Georgia',serif] text-2xl leading-snug text-primaria-escura",
         formatarNome(alojamento.nome)
     );
 
 
     const tipologia = criar(
         "span",
-        "cartao-tipologia shrink-0 rounded-full bg-[#f2efe9] px-3 py-1.5 text-xs text-[#14245d]",
+        "cartao-tipologia shrink-0 rounded-full bg-fundo-alt px-3 py-1.5 text-xs text-primaria-escura",
         alojamento.tipologia
     );
 
@@ -154,12 +154,12 @@ window.cartaoAlojamento = function (prefixo, alojamento) {
     info.appendChild(cabecalho);
 
     // Capacidade e quartos
-    const detalhes = criar("div", prefixo + "-detalhes mb-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-[#666]");
+    const detalhes = criar("div", prefixo + "-detalhes mb-6 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-texto-suave");
 
     
     function criarDetalhe(icone, texto) {
         const elemento = criar("span", "cartao-detalhe inline-flex items-center gap-2");
-        elemento.innerHTML = window.icone(icone, "size-[18px] text-[#14245d]");
+        elemento.innerHTML = window.icone(icone, "size-5 text-primaria-escura");
         elemento.appendChild(criar("span", "", texto));
 
         return elemento;
@@ -186,7 +186,7 @@ window.cartaoAlojamento = function (prefixo, alojamento) {
     // Ligação para os detalhes
     const ligacao = criar(
         "a",
-        "botao-detalhes mt-auto inline-flex w-fit items-center gap-2 border-b border-[#14245d] pb-1 text-xs tracking-wider text-[#14245d] transition-all hover:gap-3.5 hover:border-[#b49468] hover:text-[#b49468]",
+        "botao-detalhes mt-auto inline-flex w-fit items-center gap-2 border-b border-primaria-escura pb-1 text-xs tracking-wider text-primaria-escura transition-all hover:gap-3.5 hover:border-acento hover:text-acento",
         t("comum.ver_detalhes")
     );
 
@@ -206,17 +206,17 @@ window.cartaoAlojamento = function (prefixo, alojamento) {
 
 window.cartaoAvaliacao = function (avaliacao, comAlojamento) {
     const cartao = document.createElement("li");
-    cartao.className = "flex flex-col gap-3 rounded-3xl border border-[#e8e1d7] bg-white p-6";
+    cartao.className = "flex flex-col gap-3 rounded-3xl border border-borda bg-white p-6";
 
     const topo = document.createElement("div");
     topo.className = "flex items-center justify-between gap-3";
 
     const nome = document.createElement("strong");
-    nome.className = "text-[#14245d]";
+    nome.className = "text-primaria-escura";
     nome.textContent = avaliacao.nome;
 
     const estrelas = document.createElement("span");
-    estrelas.className = "flex shrink-0 gap-0.5 text-[#b49468]";
+    estrelas.className = "flex shrink-0 gap-0.5 text-acento";
     estrelas.innerHTML = window.estrelas(avaliacao.classificacao, "size-5");
     estrelas.setAttribute("aria-label", avaliacao.classificacao + " em 5 estrelas");
 
@@ -226,20 +226,20 @@ window.cartaoAvaliacao = function (avaliacao, comAlojamento) {
     if (comAlojamento) {
         const ligacao = document.createElement("a");
         ligacao.href = "detalhes.html?id=" + avaliacao.alojamento_id;
-        ligacao.className = "w-fit text-sm text-[#1d2d78] underline underline-offset-4 transition-colors hover:text-[#b49468]";
+        ligacao.className = "w-fit text-sm text-primaria underline underline-offset-4 transition-colors hover:text-acento";
         ligacao.textContent = avaliacao.alojamento_nome;
         cartao.appendChild(ligacao);
     }
 
     if (avaliacao.comentario) {
         const texto = document.createElement("p");
-        texto.className = "leading-relaxed text-[#687583]";
+        texto.className = "leading-relaxed text-texto-suave";
         texto.textContent = avaliacao.comentario;
         cartao.appendChild(texto);
     }
 
     const data = document.createElement("span");
-    data.className = "text-xs text-[#999]";
+    data.className = "text-xs text-texto-suave";
     data.textContent = new Date(avaliacao.criado_em).toLocaleDateString("pt-PT");
     cartao.appendChild(data);
 
@@ -247,27 +247,6 @@ window.cartaoAvaliacao = function (avaliacao, comAlojamento) {
 };
 
 document.addEventListener("DOMContentLoaded", function () {
-
-    // Esconder a ligação da página atual
-    const caminhoAtual =
-        location.pathname.split("/").pop() || "index.html";
-
-    document.querySelectorAll("header nav a").forEach(function (link) {
-
-        if (link.closest(".logo")) {
-            return;
-        }
-
-        const caminhoLink =
-            new URL(link.href).pathname.split("/").pop() || "index.html";
-
-        if (caminhoLink === caminhoAtual) {
-            link.hidden = true;
-        } else {
-            link.hidden = false;
-        }
-    });
-
 
     // Abrir e fechar o menu de idiomas
     const botaoIdioma = document.getElementById("botao-idioma");

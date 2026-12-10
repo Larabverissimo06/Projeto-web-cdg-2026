@@ -5,29 +5,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Pesquise datas e reserve o seu alojamento nos Apartamentos 7 Saias.">
   <title>Reservar | Apartamentos 7 Saias</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script><link rel="stylesheet" href="icones.css">
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="js/tailwind.config.js"></script>
+  <link rel="stylesheet" href="css/tema.css">
+  <link rel="icon" href="imagens/geral/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/icones.css">
   <script src="js/idiomas.js" defer></script>
   <script src="js/reserva.js" defer></script>
   <script src="js/comum.js" defer></script>
   <script src="js/menu.js" defer></script>
 </head>
-<body class="bg-[#f4f1eb] font-['Arial',sans-serif] text-[#222]">
+<body class="bg-fundo font-['Arial',sans-serif] text-texto">
+  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-primaria focus:px-4 focus:py-2 focus:text-white">Saltar para o conteúdo</a>
 
   <!-- Cabeçalho -->
   <header class="absolute inset-x-0 top-0 z-40 text-white">
     <nav aria-label="Principal" class="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-6 py-6 lg:px-8 lg:py-8 xl:px-12">
       <a href="index.html" class="logo">
-        <img src="imagens/geral/logo.png" alt="Apartamentos 7 Saias" class="w-20 lg:w-28">
+        <img src="imagens/geral/logo.svg" alt="Apartamentos 7 Saias" width="1443" height="1090" class="w-20 lg:w-28">
       </a>
 
       <div class="flex items-center gap-3 lg:order-last lg:gap-4 xl:gap-6">
-        <a href="reservar.html" class="border border-white px-4 py-2.5 text-xs uppercase tracking-widest transition-colors hover:border-[#e5c89c] hover:text-[#e5c89c] lg:px-6 lg:py-3" data-idiomas="menu.reservar">Reservar</a>
+        <a href="reservar.html" aria-current="page" class="border border-acento-claro px-4 py-2.5 text-xs uppercase tracking-widest text-acento-claro lg:px-6 lg:py-3" data-idiomas="menu.reservar">Reservar</a>
 
         <div class="seletor-idioma relative">
           <button type="button" id="botao-idioma" aria-label="Escolher idioma" aria-expanded="false" class="flex size-9 items-center justify-center rounded-full border border-white transition-colors hover:bg-white/15"><span class="icone icone-globo"></span></button>
-          <div id="opcoes-idioma" class="absolute right-0 top-full z-20 mt-2 hidden min-w-40 bg-white p-1.5 text-sm text-[#14245d] shadow-lg [&.aberto]:block">
-            <button type="button" data-idioma="pt" class="w-full px-3 py-2.5 text-left hover:bg-[#f4f1eb]">🇵🇹 Português</button>
-            <button type="button" data-idioma="en" class="w-full px-3 py-2.5 text-left hover:bg-[#f4f1eb]">🇬🇧 English</button>
+          <div id="opcoes-idioma" class="absolute right-0 top-full z-20 mt-2 hidden min-w-40 bg-white p-1.5 text-sm text-primaria-escura shadow-lg [&.aberto]:block">
+            <button type="button" data-idioma="pt" class="w-full px-3 py-2.5 text-left hover:bg-fundo">🇵🇹 Português</button>
+            <button type="button" data-idioma="en" class="w-full px-3 py-2.5 text-left hover:bg-fundo">🇬🇧 English</button>
           </div>
         </div>
 
@@ -37,45 +42,46 @@
         </button>
       </div>
 
-      <div id="menu-principal" class="hidden fixed inset-0 -z-10 flex-col justify-center gap-2 bg-[#14245d] px-8 text-lg uppercase tracking-widest lg:static lg:z-auto lg:flex lg:w-auto lg:flex-row lg:gap-5 min-[1100px]:gap-8 xl:gap-12 lg:bg-transparent lg:p-0 lg:text-[13px]">
-        <a href="index.html" class="py-2 transition-colors hover:text-[#e5c89c] lg:py-0" data-idiomas="menu.inicio">Início</a>
-        <a href="alojamentos.html" class="py-2 transition-colors hover:text-[#e5c89c] lg:py-0" data-idiomas="menu.alojamentos">Alojamentos</a>
-        <a href="experiencia.html" class="py-2 transition-colors hover:text-[#e5c89c] lg:py-0" data-idiomas="menu.experiencia">A Experiência</a>
-        <a href="nazare.html" class="py-2 transition-colors hover:text-[#e5c89c] lg:py-0" data-idiomas="menu.nazare">Nazaré</a>
-        <a href="avaliacoes.html" class="py-2 transition-colors hover:text-[#e5c89c] lg:py-0" data-idiomas="menu.avaliacoes">Avaliações</a> <a href="contactos.html" class="py-2 transition-colors hover:text-[#e5c89c] lg:py-0" data-idiomas="menu.contactos">Contactos</a>
-      </div>
+      <ul id="menu-principal" class="hidden fixed inset-0 -z-10 flex-col justify-center gap-2 bg-primaria-escura px-8 text-lg uppercase tracking-widest lg:static lg:z-auto lg:flex lg:w-auto lg:flex-row lg:gap-5 min-[1100px]:gap-8 xl:gap-12 lg:bg-transparent lg:p-0 lg:text-sm">
+        <li><a href="index.html" class="border-b-2 border-transparent py-2 transition-colors hover:text-acento-claro lg:py-1" data-idiomas="menu.inicio">Início</a></li>
+        <li><a href="alojamentos.html" class="border-b-2 border-transparent py-2 transition-colors hover:text-acento-claro lg:py-1" data-idiomas="menu.alojamentos">Alojamentos</a></li>
+        <li><a href="experiencia.html" class="border-b-2 border-transparent py-2 transition-colors hover:text-acento-claro lg:py-1" data-idiomas="menu.experiencia">A Experiência</a></li>
+        <li><a href="nazare.html" class="border-b-2 border-transparent py-2 transition-colors hover:text-acento-claro lg:py-1" data-idiomas="menu.nazare">Nazaré</a></li>
+        <li><a href="avaliacoes.html" class="border-b-2 border-transparent py-2 transition-colors hover:text-acento-claro lg:py-1" data-idiomas="menu.avaliacoes">Avaliações</a></li>
+        <li><a href="contactos.html" class="border-b-2 border-transparent py-2 transition-colors hover:text-acento-claro lg:py-1" data-idiomas="menu.contactos">Contactos</a></li>
+      </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="conteudo">
 
     <!-- Topo da página -->
-    <section class="relative h-[60vh] min-h-[420px] bg-[url('imagens/geral/foto_reservas.jpeg')] bg-cover bg-center">
+    <section class="relative flex min-h-[60svh] items-end bg-[url('imagens/geral/foto_reservas.jpeg')] bg-cover bg-center px-6 pb-28 pt-40 md:px-20 lg:px-24 xl:px-32 2xl:px-40">
       <div class="absolute inset-0 bg-black/45"></div>
-      <div class="absolute bottom-28 left-6 right-6 text-white md:left-20 lg:left-24 xl:left-32 2xl:left-40">
-        <h1 class="mb-5 whitespace-pre-line font-['Georgia',serif] text-5xl leading-none md:text-7xl" data-idiomas="res.titulo">Encontre o seu<br>alojamento.</h1>
+      <div class="relative text-white">
+        <h1 class="mb-5 whitespace-pre-line font-['Georgia',serif] text-4xl leading-none md:text-6xl" data-idiomas="res.titulo">Encontre o seu<br>alojamento.</h1>
         <p class="max-w-xl text-base leading-relaxed md:text-lg" data-idiomas="res.sub">Selecione as datas da sua estadia e indique quem vai viajar.</p>
       </div>
     </section>
 
     <!-- Pesquisa -->
     <section class="mx-auto max-w-screen-2xl pesquisa-reserva relative z-10 -mt-20 px-4 pb-16 md:pb-24 md:px-16 lg:px-20 xl:px-28">
-      <form id="form-pesquisa" class="grid gap-5 rounded-3xl border border-[#e8e1d7] bg-white p-5 shadow-xl md:grid-cols-2 md:p-9 lg:grid-cols-[1fr_1fr_1fr_1.4fr]">
+      <form id="form-pesquisa" class="grid gap-5 rounded-3xl border border-borda bg-white p-5 shadow-xl md:grid-cols-2 md:p-9 lg:grid-cols-[1fr_1fr_1fr_1.4fr]">
 
         <div class="flex flex-col gap-2.5">
-          <label for="check-in" class="text-[10px] tracking-[0.3em] text-[#666]" data-idiomas="res.checkin">CHECK-IN</label>
-          <input type="date" id="check-in" name="check_in" required class="h-[58px] w-full border border-[#ccc] bg-white px-4 text-sm focus:border-[#1d2d78] focus:outline-none">
+          <label for="check-in" class="text-xs tracking-[0.3em] text-texto-suave" data-idiomas="res.checkin">CHECK-IN</label>
+          <input type="date" id="check-in" name="check_in" required class="h-[58px] w-full border border-borda bg-white px-4 text-sm focus:border-primaria focus:outline-none">
         </div>
 
         <div class="flex flex-col gap-2.5">
-          <label for="check-out" class="text-[10px] tracking-[0.3em] text-[#666]" data-idiomas="res.checkout">CHECK-OUT</label>
-          <input type="date" id="check-out" name="check_out" required class="h-[58px] w-full border border-[#ccc] bg-white px-4 text-sm focus:border-[#1d2d78] focus:outline-none">
+          <label for="check-out" class="text-xs tracking-[0.3em] text-texto-suave" data-idiomas="res.checkout">CHECK-OUT</label>
+          <input type="date" id="check-out" name="check_out" required class="h-[58px] w-full border border-borda bg-white px-4 text-sm focus:border-primaria focus:outline-none">
         </div>
 
                 <!-- Tipo de alojamento -->
         <div class="flex flex-col gap-2.5">
-          <label for="tipo-alojamento" class="text-[10px] tracking-[0.3em] text-[#666]" data-idiomas="res.tipo">TIPO</label>
-          <select id="tipo-alojamento" class="h-[58px] w-full border border-[#ccc] bg-white px-4 text-sm focus:border-[#1d2d78] focus:outline-none">
+          <label for="tipo-alojamento" class="text-xs tracking-[0.3em] text-texto-suave" data-idiomas="res.tipo">TIPO</label>
+          <select id="tipo-alojamento" class="h-[58px] w-full border border-borda bg-white px-4 text-sm focus:border-primaria focus:outline-none">
             <option value="" data-idiomas="res.tipo_todos">Todos</option>
             <option value="Quarto" data-idiomas="res.tipo_quarto">Quarto</option>
             <optgroup label="Apartamentos">
@@ -90,60 +96,60 @@
 
         <!-- Ocupação -->
         <div class="relative flex flex-col gap-2.5">
-          <span class="text-[10px] tracking-[0.3em] text-[#666]" data-idiomas="res.ocupacao">OCUPAÇÃO</span>
+          <span class="text-xs tracking-[0.3em] text-texto-suave" data-idiomas="res.ocupacao">OCUPAÇÃO</span>
 
-          <button type="button" id="botao-ocupacao" class="relative min-h-[58px] w-full border border-[#ccc] bg-white py-2 pl-4 pr-11 text-left">
-            <span class="mb-1 block text-[11px] text-[#777]" data-idiomas="res.ocupacao_sel">Selecione a ocupação</span>
+          <button type="button" id="botao-ocupacao" class="relative min-h-[58px] w-full border border-borda bg-white py-2 pl-4 pr-11 text-left">
+            <span class="mb-1 block text-xs text-texto-suave" data-idiomas="res.ocupacao_sel">Selecione a ocupação</span>
             <strong id="resumo-ocupacao" class="block text-sm font-normal"></strong>
-            <span class="icone icone-abaixo absolute right-4 top-1/2 size-5 -translate-y-1/2 text-[#1d2d78]"></span>
+            <span class="icone icone-abaixo absolute right-4 top-1/2 size-5 -translate-y-1/2 text-primaria"></span>
           </button>
 
-          <div id="menu-ocupacao" class="absolute right-0 top-full z-50 mt-2 hidden w-full border border-[#ddd] bg-white p-5 shadow-xl md:w-[430px] md:p-7 [&.aberto]:block">
+          <div id="menu-ocupacao" class="absolute right-0 top-full z-50 mt-2 hidden w-full border border-borda bg-white p-5 shadow-xl md:w-[430px] md:p-7 [&.aberto]:block">
             <div class="flex items-center justify-between py-3.5">
-              <span class="text-[17px]" data-idiomas="res.adultos">Adultos</span>
+              <span class="text-lg" data-idiomas="res.adultos">Adultos</span>
               <div class="flex items-center gap-4">
-                <button type="button" class="menos flex size-9 items-center justify-center border border-[#1d2d78] bg-white text-xl text-[#1d2d78] hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d]" data-tipo="adultos"><span class="icone icone-menos"></span></button>
-                <span id="valor-adultos" class="min-w-5 text-center text-[17px]">2</span>
-                <button type="button" class="mais flex size-9 items-center justify-center border border-[#1d2d78] bg-white text-xl text-[#1d2d78] hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d]" data-tipo="adultos"><span class="icone icone-mais"></span></button>
+                <button type="button" class="menos flex size-9 items-center justify-center border border-primaria bg-white text-xl text-primaria hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura" data-tipo="adultos"><span class="icone icone-menos"></span></button>
+                <span id="valor-adultos" class="min-w-5 text-center text-lg">2</span>
+                <button type="button" class="mais flex size-9 items-center justify-center border border-primaria bg-white text-xl text-primaria hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura" data-tipo="adultos"><span class="icone icone-mais"></span></button>
               </div>
             </div>
             <div class="flex items-center justify-between py-3.5">
-              <span class="text-[17px]" data-idiomas="res.criancas">Crianças</span>
+              <span class="text-lg" data-idiomas="res.criancas">Crianças</span>
               <div class="flex items-center gap-4">
-                <button type="button" class="menos flex size-9 items-center justify-center border border-[#1d2d78] bg-white text-xl text-[#1d2d78] hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d]" data-tipo="criancas"><span class="icone icone-menos"></span></button>
-                <span id="valor-criancas" class="min-w-5 text-center text-[17px]">0</span>
-                <button type="button" class="mais flex size-9 items-center justify-center border border-[#1d2d78] bg-white text-xl text-[#1d2d78] hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d]" data-tipo="criancas"><span class="icone icone-mais"></span></button>
+                <button type="button" class="menos flex size-9 items-center justify-center border border-primaria bg-white text-xl text-primaria hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura" data-tipo="criancas"><span class="icone icone-menos"></span></button>
+                <span id="valor-criancas" class="min-w-5 text-center text-lg">0</span>
+                <button type="button" class="mais flex size-9 items-center justify-center border border-primaria bg-white text-xl text-primaria hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura" data-tipo="criancas"><span class="icone icone-mais"></span></button>
               </div>
             </div>
-            <p id="maximo-pessoas" class="text-xs text-[#666]"></p>
+            <p id="maximo-pessoas" class="text-xs text-texto-suave"></p>
             <div class="flex items-center justify-between py-3.5">
-              <span class="text-[17px]" data-idiomas="res.quartos">Quartos</span>
+              <span class="text-lg" data-idiomas="res.quartos">Quartos</span>
               <div class="flex items-center gap-4">
-                <button type="button" class="menos flex size-9 items-center justify-center border border-[#1d2d78] bg-white text-xl text-[#1d2d78] hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d]" data-tipo="quartos"><span class="icone icone-menos"></span></button>
-                <span id="valor-quartos" class="min-w-5 text-center text-[17px]">1</span>
-                <button type="button" class="mais flex size-9 items-center justify-center border border-[#1d2d78] bg-white text-xl text-[#1d2d78] hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d]" data-tipo="quartos"><span class="icone icone-mais"></span></button>
+                <button type="button" class="menos flex size-9 items-center justify-center border border-primaria bg-white text-xl text-primaria hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura" data-tipo="quartos"><span class="icone icone-menos"></span></button>
+                <span id="valor-quartos" class="min-w-5 text-center text-lg">1</span>
+                <button type="button" class="mais flex size-9 items-center justify-center border border-primaria bg-white text-xl text-primaria hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura" data-tipo="quartos"><span class="icone icone-mais"></span></button>
               </div>
             </div>
 
-            <div class="mt-5 flex items-center justify-between gap-6 border-t border-[#ddd] pt-6">
+            <div class="mt-5 flex items-center justify-between gap-6 border-t border-borda pt-6">
               <div>
-                <strong class="mb-2 block text-sm" data-idiomas="res.animal_titulo">Viaja com animal de estimação?</strong>
-                <p class="max-w-[280px] text-xs leading-normal text-[#777]" data-idiomas="res.animal_texto">Os animais de assistência não são considerados animais de estimação.</p>
+                <strong id="animal-titulo" class="mb-2 block text-sm" data-idiomas="res.animal_titulo">Viaja com animal de estimação?</strong>
+                <p class="max-w-[280px] text-xs leading-normal text-texto-suave" data-idiomas="res.animal_texto">Os animais de assistência não são considerados animais de estimação.</p>
               </div>
 
               <!-- Animal de estimação -->
               <label class="relative h-[26px] w-12 shrink-0 cursor-pointer">
-                <input type="checkbox" id="animal" class="peer sr-only">
-                <span class="absolute inset-0 rounded-full bg-[#ccc] transition peer-checked:bg-[#1d2d78]"></span>
+                <input type="checkbox" id="animal" name="animal" aria-labelledby="animal-titulo" class="peer sr-only">
+                <span class="absolute inset-0 rounded-full bg-borda transition peer-checked:bg-primaria"></span>
                 <span class="absolute left-[3px] top-[3px] size-5 rounded-full bg-white transition peer-checked:translate-x-[22px]"></span>
               </label>
             </div>
 
-            <button type="button" id="confirmar-ocupacao" class="mt-6 w-full border border-[#1d2d78] bg-[#1d2d78] p-4 text-[11px] tracking-[0.3em] text-white hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d]" data-idiomas="res.ok">OK</button>
+            <button type="button" id="confirmar-ocupacao" class="mt-6 w-full border border-primaria bg-primaria p-4 text-xs tracking-[0.3em] text-white hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura" data-idiomas="res.ok">OK</button>
           </div>
         </div>
 
-        <button type="submit" class="mt-2.5 w-fit border border-[#1d2d78] bg-[#1d2d78] px-9 py-[18px] text-[11px] tracking-[0.3em] text-white transition hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d] lg:col-span-full" data-idiomas="res.pesquisar">PESQUISAR DISPONIBILIDADE</button>
+        <button type="submit" class="mt-2.5 w-fit border border-primaria bg-primaria px-9 py-4 text-xs tracking-[0.3em] text-white transition hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura lg:col-span-full" data-idiomas="res.pesquisar">PESQUISAR DISPONIBILIDADE</button>
       </form>
     </section>
 
@@ -152,33 +158,33 @@
 
     <!-- Dados do cliente -->
     <section id="dados-reserva" class="px-4 pb-20 pt-16 md:px-6" hidden>
-      <div class="mx-auto max-w-2xl rounded-3xl border border-[#e8e1d7] bg-white px-5 py-8 shadow-sm md:px-10 md:py-10">
-        <p class="mb-2 text-xs tracking-[0.25em] text-[#1d2d78]" data-idiomas="res.dados_label">OS SEUS DADOS</p>
-        <h2 class="mb-5 font-['Georgia',serif] text-3xl text-[#14245d]" data-idiomas="res.dados_titulo">Complete a sua reserva.</h2>
+      <div class="mx-auto max-w-2xl rounded-3xl border border-borda bg-white px-5 py-8 shadow-sm md:px-10 md:py-10">
+        <p class="mb-2 text-xs tracking-[0.25em] text-primaria" data-idiomas="res.dados_label">OS SEUS DADOS</p>
+        <h2 class="mb-5 font-['Georgia',serif] text-3xl text-primaria-escura" data-idiomas="res.dados_titulo">Complete a sua reserva.</h2>
 
-        <div id="resumo-escolha" class="mb-6 grid gap-1 bg-[#f4f1eb] px-5 py-4 [&_h3]:font-['Georgia',serif] [&_h3]:text-xl [&_h3]:text-[#14245d]"></div>
+        <div id="resumo-escolha" class="mb-6 grid gap-1 bg-fundo px-5 py-4 [&_h3]:font-['Georgia',serif] [&_h3]:text-xl [&_h3]:text-primaria-escura"></div>
 
         <!-- Validação do formulário -->
         <form id="form-reserva" class="flex flex-col gap-4">
-          <p class="text-[13px] text-[#666]"><span data-idiomas="res.obrigatorios">Os campos com</span> <span class="text-[#b42318]" aria-hidden="true">*</span> <span data-idiomas="res.obrigatorios2">são obrigatórios.</span></p>
+          <p class="text-sm text-texto-suave"><span data-idiomas="res.obrigatorios">Os campos com</span> <span class="text-erro" aria-hidden="true">*</span> <span data-idiomas="res.obrigatorios2">são obrigatórios.</span></p>
 
           <div class="grid gap-1.5">
-            <label for="cliente-nome" class="text-[13px] font-bold text-[#666]"><span data-idiomas="res.nome">Nome completo</span> <span class="text-[#b42318]" aria-hidden="true">*</span></label>
-            <input type="text" id="cliente-nome" name="nome" placeholder="Ex: Maria Silva" minlength="3" maxlength="120" autocomplete="name" required aria-describedby="ajuda-nome" class="peer w-full border border-[#ddd] p-3 transition placeholder:text-[#aaa] focus:border-[#1d2d78] focus:outline-none focus:ring-2 focus:ring-[#1d2d78]/20 [&:user-valid]:border-[#2f7a46] [&:user-invalid]:border-[#b42318]">
-            <small id="ajuda-nome" class="invisible text-[13px] text-[#b42318] opacity-0 transition-opacity peer-[:user-invalid]:visible peer-[:user-invalid]:opacity-100" data-idiomas="res.ajuda_nome">Escreva pelo menos 3 letras.</small>
+            <label for="cliente-nome" class="text-sm font-bold text-texto-suave"><span data-idiomas="res.nome">Nome completo</span> <span class="text-erro" aria-hidden="true">*</span></label>
+            <input type="text" id="cliente-nome" name="nome" placeholder="Ex: Maria Silva" minlength="3" maxlength="120" autocomplete="name" required aria-describedby="ajuda-nome" class="peer w-full border border-borda p-3 transition placeholder:text-texto-suave focus:border-primaria focus:outline-none focus:ring-2 focus:ring-foco [&:user-valid]:border-sucesso [&:user-invalid]:border-erro">
+            <small id="ajuda-nome" class="invisible text-sm text-erro opacity-0 transition-opacity peer-[:user-invalid]:visible peer-[:user-invalid]:opacity-100" data-idiomas="res.ajuda_nome">Escreva pelo menos 3 letras.</small>
           </div>
 
           <div class="grid gap-1.5">
-            <label for="cliente-email" class="text-[13px] font-bold text-[#666]"><span data-idiomas="res.email">E-mail</span> <span class="text-[#b42318]" aria-hidden="true">*</span></label>
-            <input type="email" id="cliente-email" name="email" placeholder="nome@exemplo.pt" maxlength="160" autocomplete="email" required aria-describedby="ajuda-email" class="peer w-full border border-[#ddd] p-3 transition placeholder:text-[#aaa] focus:border-[#1d2d78] focus:outline-none focus:ring-2 focus:ring-[#1d2d78]/20 [&:user-valid]:border-[#2f7a46] [&:user-invalid]:border-[#b42318]">
-            <small id="ajuda-email" class="invisible text-[13px] text-[#b42318] opacity-0 transition-opacity peer-[:user-invalid]:visible peer-[:user-invalid]:opacity-100" data-idiomas="res.ajuda_email">Formato esperado: nome@dominio.pt</small>
+            <label for="cliente-email" class="text-sm font-bold text-texto-suave"><span data-idiomas="res.email">E-mail</span> <span class="text-erro" aria-hidden="true">*</span></label>
+            <input type="email" id="cliente-email" name="email" placeholder="nome@exemplo.pt" maxlength="160" autocomplete="email" required aria-describedby="ajuda-email" class="peer w-full border border-borda p-3 transition placeholder:text-texto-suave focus:border-primaria focus:outline-none focus:ring-2 focus:ring-foco [&:user-valid]:border-sucesso [&:user-invalid]:border-erro">
+            <small id="ajuda-email" class="invisible text-sm text-erro opacity-0 transition-opacity peer-[:user-invalid]:visible peer-[:user-invalid]:opacity-100" data-idiomas="res.ajuda_email">Formato esperado: nome@dominio.pt</small>
           </div>
 
           <!-- Telefone com indicativo do país -->
           <div class="group grid gap-1.5">
-            <label for="cliente-telefone" class="text-[13px] font-bold text-[#666]" data-idiomas="res.telefone">Telefone</label>
+            <label for="cliente-telefone" class="text-sm font-bold text-texto-suave" data-idiomas="res.telefone">Telefone</label>
             <div class="flex min-w-0 gap-2">
-              <select id="cliente-indicativo" aria-label="Indicativo do país" data-idiomas-aria="res.indicativo" class="shrink-0 border border-[#ddd] bg-white p-3 transition focus:border-[#1d2d78] focus:outline-none focus:ring-2 focus:ring-[#1d2d78]/20">
+              <select id="cliente-indicativo" aria-label="Indicativo do país" data-idiomas-aria="res.indicativo" class="shrink-0 border border-borda bg-white p-3 transition focus:border-primaria focus:outline-none focus:ring-2 focus:ring-foco">
                 <option value="+351" selected>PT +351</option>
                 <option value="+34">ES +34</option>
                 <option value="+33">FR +33</option>
@@ -193,33 +199,33 @@
                 <option value="+55">BR +55</option>
                 <option value="+244">AO +244</option>
               </select>
-              <input type="tel" id="cliente-telefone" name="telefone" placeholder="912345678" pattern="(9[1236][0-9]{7}|2[0-9]{8})" maxlength="15" inputmode="numeric" autocomplete="tel-national" aria-describedby="ajuda-telefone" class="w-full min-w-0 flex-1 border border-[#ddd] p-3 transition placeholder:text-[#aaa] focus:border-[#1d2d78] focus:outline-none focus:ring-2 focus:ring-[#1d2d78]/20 [&:user-valid]:border-[#2f7a46] [&:user-invalid]:border-[#b42318]">
+              <input type="tel" id="cliente-telefone" name="telefone" placeholder="912345678" pattern="(9[1236][0-9]{7}|2[0-9]{8})" maxlength="15" inputmode="numeric" autocomplete="tel-national" aria-describedby="ajuda-telefone" class="w-full min-w-0 flex-1 border border-borda p-3 transition placeholder:text-texto-suave focus:border-primaria focus:outline-none focus:ring-2 focus:ring-foco [&:user-valid]:border-sucesso [&:user-invalid]:border-erro">
             </div>
-            <small id="ajuda-telefone" class="invisible text-[13px] text-[#b42318] opacity-0 transition-opacity group-has-[:user-invalid]:visible group-has-[:user-invalid]:opacity-100" data-idiomas="res.ajuda_telefone">Só números, sem o indicativo (ex: 912345678).</small>
+            <small id="ajuda-telefone" class="invisible text-sm text-erro opacity-0 transition-opacity group-has-[:user-invalid]:visible group-has-[:user-invalid]:opacity-100" data-idiomas="res.ajuda_telefone">Só números, sem o indicativo (ex: 912345678).</small>
           </div>
 
           <div class="grid gap-1.5">
-            <label for="cliente-notas" class="text-[13px] font-bold text-[#666]" data-idiomas="res.notas">Pedidos especiais (opcional)</label>
-            <textarea id="cliente-notas" name="notas" rows="3" maxlength="500" placeholder="Ex: chegamos depois das 20h" aria-describedby="ajuda-notas" class="w-full resize-y border border-[#ddd] p-3 transition placeholder:text-[#aaa] focus:border-[#1d2d78] focus:outline-none focus:ring-2 focus:ring-[#1d2d78]/20"></textarea>
-            <small id="ajuda-notas" class="text-[13px] text-[#666]" data-idiomas="res.ajuda_notas">Máximo de 500 caracteres.</small>
+            <label for="cliente-notas" class="text-sm font-bold text-texto-suave" data-idiomas="res.notas">Pedidos especiais (opcional)</label>
+            <textarea id="cliente-notas" name="notas" rows="3" maxlength="500" placeholder="Ex: chegamos depois das 20h" aria-describedby="ajuda-notas" class="w-full resize-y border border-borda p-3 transition placeholder:text-texto-suave focus:border-primaria focus:outline-none focus:ring-2 focus:ring-foco"></textarea>
+            <small id="ajuda-notas" class="text-sm text-texto-suave" data-idiomas="res.ajuda_notas">Máximo de 500 caracteres.</small>
           </div>
 
           <!-- Código promocional -->
           <div class="grid gap-1.5">
-            <label for="cliente-codigo" class="text-[13px] font-bold text-[#666]" data-idiomas="res.codigo">Código promocional (opcional)</label>
+            <label for="cliente-codigo" class="text-sm font-bold text-texto-suave" data-idiomas="res.codigo">Código promocional (opcional)</label>
             <div class="flex gap-2">
-              <input type="text" id="cliente-codigo" maxlength="20" autocomplete="off" class="w-full border border-[#ddd] p-3 uppercase focus:outline focus:outline-2 focus:outline-offset-1 focus:outline-[#1d2d78]">
-              <button type="button" id="aplicar-codigo" class="shrink-0 border border-[#1d2d78] px-5 text-[13px] tracking-wider text-[#1d2d78] hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d]" data-idiomas="res.aplicar">APLICAR</button>
+              <input type="text" id="cliente-codigo" name="codigo" maxlength="20" autocomplete="off" class="w-full border border-borda p-3 uppercase focus:outline focus:outline-2 focus:outline-offset-1 focus:outline-primaria">
+              <button type="button" id="aplicar-codigo" class="shrink-0 border border-primaria px-5 text-sm tracking-wider text-primaria hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura" data-idiomas="res.aplicar">APLICAR</button>
             </div>
-            <p id="mensagem-codigo" class="text-sm text-[#8a1c13] [&.ok]:text-[#1c5a2b]" hidden></p>
-            <p class="text-xs leading-relaxed text-[#666]" data-idiomas="res.habitual_info">Já ficou connosco? Clientes habituais têm 10% de desconto, aplicado automaticamente ao confirmar.</p>
+            <p id="mensagem-codigo" class="text-sm text-erro-escuro [&.ok]:text-sucesso-escuro" hidden></p>
+            <p class="text-xs leading-relaxed text-texto-suave" data-idiomas="res.habitual_info">Já ficou connosco? Clientes habituais têm 10% de desconto, aplicado automaticamente ao confirmar.</p>
           </div>
 
-          <p id="erro-reserva" class="border border-[#f3b7b1] bg-[#fdecea] px-3 py-2.5 text-[#8a1c13]" role="alert" hidden></p>
+          <p id="erro-reserva" class="border border-erro bg-erro-fundo px-3 py-2.5 text-erro-escuro" role="alert" hidden></p>
 
           <div class="flex flex-wrap items-center gap-3">
-            <button type="button" id="voltar-resultados" class="border border-[#1d2d78] px-5 py-3 text-[13px] tracking-wider text-[#1d2d78] hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d]" data-idiomas="res.voltar">VOLTAR AOS RESULTADOS</button>
-            <button type="submit" id="botao-confirmar" class="border border-[#1d2d78] bg-[#1d2d78] px-5 py-3 text-[13px] tracking-wider text-white hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d] disabled:opacity-50" data-idiomas="res.confirmar">CONFIRMAR RESERVA</button>
+            <button type="button" id="voltar-resultados" class="border border-primaria px-5 py-3 text-sm tracking-wider text-primaria hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura" data-idiomas="res.voltar">VOLTAR AOS RESULTADOS</button>
+            <button type="submit" id="botao-confirmar" class="border border-primaria bg-primaria px-5 py-3 text-sm tracking-wider text-white hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura disabled:opacity-50" data-idiomas="res.confirmar">CONFIRMAR RESERVA</button>
           </div>
         </form>
       </div>
@@ -231,29 +237,29 @@
   </main>
 
   <!-- Rodapé -->
-  <footer class="mx-auto max-w-screen-2xl grid justify-items-center gap-6 px-6 pb-5 pt-10 text-center text-sm text-[#14245d] md:grid-cols-[1fr_1.5fr_1fr] md:items-start md:justify-items-start md:text-left md:px-16 lg:px-20 xl:px-28">
-    <img src="imagens/geral/logo_azul.png" alt="Apartamentos 7 Saias" class="w-24">
+  <footer class="mx-auto max-w-screen-2xl grid justify-items-center gap-6 px-6 pb-5 pt-10 text-center text-sm text-primaria-escura md:grid-cols-[1fr_1.5fr_1fr] md:items-start md:justify-items-start md:text-left md:px-16 lg:px-20 xl:px-28">
+    <img src="imagens/geral/logo_azul.svg" alt="Apartamentos 7 Saias" width="255" height="212" loading="lazy" class="w-24">
 
     <div class="flex flex-col items-center gap-1.5 md:items-start">
       <h3 class="mb-2 text-xs font-semibold uppercase tracking-widest">Onde estamos</h3>
       <p>Avenida do Município, n.º 4</p>
       <p>2450 Nazaré, Portugal</p>
-      <a href="tel:+351965214539" class="mt-1 hover:text-[#b49468]">+351 965 214 539</a>
-      <a href="mailto:apartamentos7saias@gmail.com" class="break-all hover:text-[#b49468]">apartamentos7saias@gmail.com</a>
+      <a href="tel:+351965214539" class="mt-1 hover:text-acento">+351 965 214 539</a>
+      <a href="mailto:apartamentos7saias@gmail.com" class="break-all hover:text-acento">apartamentos7saias@gmail.com</a>
     </div>
 
     <div class="grid grid-cols-2 justify-items-center gap-x-10 gap-y-2 md:justify-items-start">
       <h3 class="col-span-2 mb-2 text-xs font-semibold uppercase tracking-widest">Explorar</h3>
-      <a href="index.html" class="hover:text-[#b49468]" data-idiomas="menu.inicio">Início</a>
-      <a href="alojamentos.html" class="hover:text-[#b49468]" data-idiomas="menu.alojamentos">Alojamentos</a>
-      <a href="index.html#experiencia" class="hover:text-[#b49468]">Experiência</a>
-      <a href="avaliacoes.html" class="hover:text-[#b49468]" data-idiomas="menu.avaliacoes">Avaliações</a> <a href="contactos.html" class="hover:text-[#b49468]" data-idiomas="menu.contactos">Contactos</a>
-      <a href="reservar.html" class="hover:text-[#b49468]" data-idiomas="menu.reservar">Reservar</a>
+      <a href="index.html" class="hover:text-acento" data-idiomas="menu.inicio">Início</a>
+      <a href="alojamentos.html" class="hover:text-acento" data-idiomas="menu.alojamentos">Alojamentos</a>
+      <a href="index.html#experiencia" class="hover:text-acento">Experiência</a>
+      <a href="avaliacoes.html" class="hover:text-acento" data-idiomas="menu.avaliacoes">Avaliações</a> <a href="contactos.html" class="hover:text-acento" data-idiomas="menu.contactos">Contactos</a>
+      <a href="reservar.html" class="hover:text-acento" data-idiomas="menu.reservar">Reservar</a>
     </div>
 
-    <div class="flex w-full flex-col items-center gap-2.5 border-t border-[#ded8ce] pt-4 text-xs md:col-span-full md:flex-row md:justify-between">
-      <p>© 2026 Apartamentos 7 Saias · Licença n.º 50668 · <a href="admin.html" class="opacity-50 hover:opacity-100">Área reservada</a></p>
-      <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-[#b49468]">Livro de Reclamações</a>
+    <div class="flex w-full flex-col items-center gap-2.5 border-t border-borda pt-4 text-xs md:col-span-full md:flex-row md:justify-between">
+      <p>© 2026 Apartamentos 7 Saias · Licença n.º 50668 · <a href="admin/" class="opacity-50 hover:opacity-100">Área reservada</a></p>
+      <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-acento">Livro de Reclamações<span class="sr-only"> (abre numa nova janela)</span></a>
     </div>
   </footer>
 

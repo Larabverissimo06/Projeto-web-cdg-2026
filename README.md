@@ -42,7 +42,7 @@ Início ......................... apresentação, alojamentos em destaque e aces
 ├── Contactos .................. telefone, e-mail, mapa da receção e perguntas frequentes
 └── Reservar ................... pesquisa por datas e pessoas, dados do cliente e confirmação
 
-Administração (admin.html) ..... área reservada, acessível pelo rodapé
+Administração (admin/) ......... área reservada, acessível pelo rodapé
 ```
 
 ## Funcionalidades
@@ -103,10 +103,11 @@ Os esquemas da Entrega 1 foram feitos no [draw.io](https://app.diagrams.net) e e
 
 - **HTML5**: estrutura das páginas (`header`, `main`, `section`, `footer`)
 - **Tailwind CSS 3.4.17** (CDN): estilos e responsividade
+- **Variáveis CSS** (`css/tema.css`): as cores do site, usadas no Tailwind através de `js/tailwind.config.js` (ex.: `bg-primaria`, `text-acento`)
 - **JavaScript**: menu, idiomas, filtros, favoritos, galeria, pesquisa e reserva
 - **PHP + SQLite**: alojamentos, disponibilidade, reservas e avaliações
 - **PHPMailer**: e-mails de confirmação e cancelamento pelo Gmail
-- **Iconify** (Heroicons e Lucide): ícones, em `icones.css`
+- **Iconify** (Heroicons e Lucide): ícones, em `css/icones.css`
 
 ### Como abrir
 
@@ -119,6 +120,14 @@ php -S localhost:8000
 ```
 
 Depois abrir http://localhost:8000. Assim aparecem todos os alojamentos, as avaliações e as reservas.
+
+A base de dados está em `bd/reservas.db`. Para a criar de novo a partir de `bd/esquema.sql` e `bd/dados.sql` (apaga as reservas, avaliações e códigos que existirem):
+
+```
+php bd/criar-bd.php
+```
+
+A administração abre em http://localhost:8000/admin/.
 
 ### Organização das pastas
 
@@ -133,14 +142,16 @@ projeto-web/
 ├── avaliacoes.html                  Avaliações
 ├── contactos.html                   Contactos
 ├── reservar.html                    Reservar
-├── admin.html                       Administração
-├── icones.css                       ícones (Iconify)
+├── css/tema.css                     variáveis CSS com as cores do site
+├── css/icones.css                   ícones (Iconify)
+├── js/tailwind.config.js            liga as variáveis de cor ao Tailwind
 ├── tailwind.css                     só para as sugestões do Tailwind no VS Code
-├── reservas.db                      base de dados SQLite
 ├── alojamentos-em-destaque/         páginas estáticas dos 3 alojamentos em destaque (com formulário de avaliação)
 ├── js/                              JavaScript de cada página
+├── admin/                           administração em PHP (login em 2 passos, reservas, alojamentos, fotografias)
 ├── api/                             ficheiros PHP (base de dados, reservas, e-mails)
-├── imagens/                         fotografias, logótipo e alojamentos
+├── bd/                              base de dados SQLite: reservas.db, esquema.sql, dados.sql e criar-bd.php
+├── imagens/                         fotografias (JPG otimizado), logótipo (SVG) e alojamentos
 └── esquemas/                        esquemas da Entrega 1
 ```
 

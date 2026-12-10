@@ -40,8 +40,9 @@ if (!$idAlojamento || !$hospedes) {
     erro(400, 'HOSPEDES_INVALIDOS', 'O alojamento ou o número de hóspedes é inválido.');
 }
 
-$consulta = $db->prepare('SELECT * FROM alojamentos WHERE id = ?');
-$consulta->execute([$idAlojamento]);
+// Não se reserva um alojamento arquivado
+$consulta = $bd->prepare('SELECT * FROM alojamentos WHERE id = :id AND arquivado_em IS NULL');
+$consulta->execute(['id' => $idAlojamento]);
 $alojamento = $consulta->fetch();
 
 if (!$alojamento) {
@@ -55,14 +56,13 @@ if ($hospedes > $alojamento['capacidade']) {
 $noites = calcularNoites($entrada, $saida);
 $precoTotal = calcularTotalPorEpoca($alojamento, $entrada, $saida);
 
-
 // Código promocional (opcional)
 $codigoUsado = null;
 $percentagem = 0;
 $textoCodigo = texto($b['codigo'] ?? '');
 
 if ($textoCodigo !== '') {
-    $codigo = procurarCodigo($db, $textoCodigo);
+    $codigo = procurarCodigo($bd, $textoCodigo);
 
     if (!$codigo) {
         erro(400, 'CODIGO_INVALIDO', 'Este código não é válido ou já expirou.');
@@ -73,8 +73,8 @@ if ($textoCodigo !== '') {
 }
 
 // Cliente habitual
-$anteriores = $db->prepare("SELECT COUNT(*) FROM reservas WHERE LOWER(email) = LOWER(?) AND estado = 'confirmada'");
-$anteriores->execute([$email]);
+$anteriores = $bd->prepare("SELECT COUNT(*) FROM reservas WHERE LOWER(email) = LOWER(:email) AND estado = 'confirmada'");
+$anteriores->execute(['email' => $email]);
 
 // Fica o maior desconto
 if ($anteriores->fetchColumn() > 0 && DESCONTO_HABITUAL > $percentagem) {
@@ -84,25 +84,36 @@ if ($anteriores->fetchColumn() > 0 && DESCONTO_HABITUAL > $percentagem) {
 
 $desconto = round($precoTotal * $percentagem / 100, 2);
 $precoTotal = round($precoTotal - $desconto, 2);
-$referencia = gerarReferencia($db);
-$inserir = $db->prepare("INSERT INTO reservas
+$referencia = gerarReferencia($bd);
+// Só insere se, no mesmo instante, ninguém tiver reservado essas datas (WHERE NOT EXISTS)
+$inserir = $bd->prepare("INSERT INTO reservas
     (nome, email, telefone, alojamento_id, check_in, check_out, hospedes, preco_total, estado, notas, idioma, criado_em, codigo, desconto, referencia)
-    SELECT ?, ?, ?, ?, ?, ?, ?, ?, 'confirmada', ?, ?, ?, ?, ?, ?
+    SELECT :nome, :email, :telefone, :alojamento, :entrada, :saida, :hospedes, :preco_total, 'confirmada', :notas, :idioma, :criado_em, :codigo, :desconto, :referencia
     WHERE NOT EXISTS (
         SELECT 1 FROM reservas
-        WHERE alojamento_id = ? AND estado = 'confirmada' AND check_in < ? AND check_out > ?
+        WHERE alojamento_id = :alojamento AND estado = 'confirmada' AND check_in < :saida AND check_out > :entrada
     )");
 
 $inserir->execute([
-    $nome, $email, $telefone, $idAlojamento, $entrada, $saida, $hospedes, $precoTotal, $notas, $idioma, date('c'), $codigoUsado, $desconto, $referencia,
-    $idAlojamento, $saida, $entrada
+    'nome'        => $nome,
+    'email'       => $email,
+    'telefone'    => $telefone,
+    'alojamento'  => $idAlojamento,
+    'entrada'     => $entrada,
+    'saida'       => $saida,
+    'hospedes'    => $hospedes,
+    'preco_total' => $precoTotal,
+    'notas'       => $notas,
+    'idioma'      => $idioma,
+    'criado_em'   => date('c'),
+    'codigo'      => $codigoUsado,
+    'desconto'    => $desconto,
+    'referencia'  => $referencia,
 ]);
 
 if ($inserir->rowCount() === 0) {
     erro(409, 'INDISPONIVEL', 'O alojamento já está reservado para essas datas.');
 }
-
-$reservaId = (int) $db->lastInsertId();
 
 // E-mail de confirmação
 $emailEnviado = enviarEmailReserva([

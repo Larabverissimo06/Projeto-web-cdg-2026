@@ -205,12 +205,12 @@ document.addEventListener("DOMContentLoaded", function () {
     if (estado.tipo === "vazio") return;
 
     if (estado.tipo === "carregando") {
-      resultados.appendChild(criar("div", "py-10 text-center text-[#666]", t("res.a_procurar")));
+      resultados.appendChild(criar("div", "py-10 text-center text-texto-suave", t("res.a_procurar")));
       return;
     }
 
     if (estado.tipo === "erro") {
-      const caixa = criar("div", "rounded-3xl border border-[#e8e1d7] bg-white p-8 text-center text-[#666] [&_h2]:mb-3 [&_h2]:font-['Georgia',serif] [&_h2]:text-3xl [&_h2]:text-[#14245d]");
+      const caixa = criar("div", "rounded-3xl border border-borda bg-white p-8 text-center text-texto-suave [&_h2]:mb-3 [&_h2]:font-['Georgia',serif] [&_h2]:text-3xl [&_h2]:text-primaria-escura");
       caixa.appendChild(criar("h2", "", t("res.falha_pesquisa")));
       caixa.appendChild(criar("p", "", estado.mensagem));
       resultados.appendChild(caixa);
@@ -224,15 +224,15 @@ document.addEventListener("DOMContentLoaded", function () {
     }) : [];
 
     if (filtrados.length === 0) {
-      const caixa = criar("div", "rounded-3xl border border-[#e8e1d7] bg-white p-8 text-center text-[#666] [&_h2]:mb-3 [&_h2]:font-['Georgia',serif] [&_h2]:text-3xl [&_h2]:text-[#14245d]");
-      caixa.appendChild(criar("p", "mb-2 text-xs tracking-[0.25em] text-[#1d2d78]", t("res.disp_label")));
+      const caixa = criar("div", "rounded-3xl border border-borda bg-white p-8 text-center text-texto-suave [&_h2]:mb-3 [&_h2]:font-['Georgia',serif] [&_h2]:text-3xl [&_h2]:text-primaria-escura");
+      caixa.appendChild(criar("p", "mb-2 text-xs tracking-[0.25em] text-primaria", t("res.disp_label")));
       caixa.appendChild(criar("h2", "", t("res.sem_resultados")));
       caixa.appendChild(criar("p", "", t("res.sem_resultados_p")));
       resultados.appendChild(caixa);
       return;
     }
 
-    const titulo = criar("div", "mb-8 [&_h2]:font-['Georgia',serif] [&_h2]:text-3xl [&_h2]:text-[#14245d] md:[&_h2]:text-4xl [&_p]:mb-3 [&_p]:text-xs [&_p]:tracking-[0.25em] [&_p]:text-[#1d2d78]");
+    const titulo = criar("div", "mb-8 [&_h2]:font-['Georgia',serif] [&_h2]:text-3xl [&_h2]:text-primaria-escura md:[&_h2]:text-4xl [&_p]:mb-3 [&_p]:text-xs [&_p]:tracking-[0.25em] [&_p]:text-primaria");
     titulo.appendChild(criar("p", "", t("res.resultados_label")));
     titulo.appendChild(criar("h2", "", t("res.resultados_titulo")));
 
@@ -244,36 +244,36 @@ document.addEventListener("DOMContentLoaded", function () {
     );
 
     lista.forEach(function (alojamento) {
-      const cartao = criar("article", "flex flex-col overflow-hidden rounded-3xl border border-[#e8e1d7] bg-white [&.destacado]:outline [&.destacado]:outline-2 [&.destacado]:outline-[#1d2d78]");
+      const cartao = criar("article", "flex flex-col overflow-hidden rounded-3xl border border-borda bg-white [&.destacado]:outline [&.destacado]:outline-2 [&.destacado]:outline-primaria");
 
       if (alojamento.id === alojamentoPedido) cartao.classList.add("destacado");
 
-      const caixaImagem = criar("div", "h-60 overflow-hidden");
+      const caixaImagem = criar("div", "overflow-hidden");
       const imagem = document.createElement("img");
       imagem.src = alojamento.imagem;
       imagem.alt = alojamento.nome;
       imagem.loading = "lazy";
-      imagem.className = "size-full object-cover";
+      imagem.className = "aspect-[16/10] w-full object-cover";
       caixaImagem.appendChild(imagem);
 
-      const info = criar("div", "flex grow flex-col gap-1 px-6 pb-7 pt-6 [&>p:first-child]:text-xs [&>p:first-child]:tracking-[0.2em] [&>p:first-child]:text-[#1d2d78] [&_h3]:font-['Georgia',serif] [&_h3]:text-2xl [&_h3]:text-[#14245d] [&_span]:text-sm [&_span]:text-[#666]");
+      const info = criar("div", "flex grow flex-col gap-1 px-6 pb-7 pt-6 [&>p:first-child]:text-xs [&>p:first-child]:tracking-[0.2em] [&>p:first-child]:text-primaria [&_h3]:font-['Georgia',serif] [&_h3]:text-2xl [&_h3]:text-primaria-escura [&_span]:text-sm [&_span]:text-texto-suave");
       info.appendChild(criar("p", "", alojamento.tipologia.toUpperCase()));
       info.appendChild(criar("h3", "", nomeCurto(alojamento.nome)));
       info.appendChild(criar("span", "", t("res.ate_hospedes", { n: alojamento.capacidade })));
 
-      const preco = criar("p", "my-3 font-bold text-[#14245d]", t("res.total_estadia", {
+      const preco = criar("p", "my-3 font-bold text-primaria-escura", t("res.total_estadia", {
         total: formatarEuros(alojamento.preco_total),
         noites: plural("comum.noites", alojamento.noites)
       }));
       info.appendChild(preco);
 
-      const botao = criar("button", "mt-auto w-fit border border-[#1d2d78] bg-[#1d2d78] px-6 py-3 text-xs tracking-[0.2em] text-white transition-colors hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d]", t("res.reservar"));
+      const botao = criar("button", "mt-auto w-fit border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0.2em] text-white transition-colors hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura", t("res.reservar"));
       botao.type = "button";
       botao.addEventListener("click", function () {
         escolher(alojamento);
       });
 
-      const detalhes = criar("a", "mt-3 w-fit text-sm text-[#1d2d78] underline transition-colors hover:text-[#b49468]", t("res.ver_detalhes"));
+      const detalhes = criar("a", "mt-3 w-fit text-sm text-primaria underline transition-colors hover:text-acento", t("res.ver_detalhes"));
       detalhes.href = "detalhes.html?id=" + alojamento.id + "&" + parametrosPesquisa();
 
       info.append(botao, detalhes);
@@ -366,7 +366,7 @@ document.addEventListener("DOMContentLoaded", function () {
     })));
     resumoEscolha.appendChild(criar("p", "", plural("comum.hospedes", busca.hospedes)));
     if (codigoAplicado) {
-      resumoEscolha.appendChild(criar("p", "text-[#1c5a2b]", t("res.desconto", {
+      resumoEscolha.appendChild(criar("p", "text-sucesso-escuro", t("res.desconto", {
         codigo: codigoAplicado.codigo,
         pct: codigoAplicado.percentagem,
         valor: formatarEuros(calcularDesconto())
@@ -564,11 +564,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
     if (!confirmacao) return;
 
-    const caixa = criar("div", "mx-auto grid max-w-2xl gap-2.5 rounded-3xl border border-[#e8e1d7] bg-white px-6 py-10 text-center shadow-sm md:px-10 [&_h2]:mb-3 [&_h2]:font-['Georgia',serif] [&_h2]:text-3xl [&_h2]:text-[#14245d]");
+    const caixa = criar("div", "mx-auto grid max-w-2xl gap-2.5 rounded-3xl border border-borda bg-white px-6 py-10 text-center shadow-sm md:px-10 [&_h2]:mb-3 [&_h2]:font-['Georgia',serif] [&_h2]:text-3xl [&_h2]:text-primaria-escura");
 
-    caixa.appendChild(criar("p", "mb-2 text-xs tracking-[0.25em] text-[#1d2d78]", t("res.conf_label")));
+    caixa.appendChild(criar("p", "mb-2 text-xs tracking-[0.25em] text-primaria", t("res.conf_label")));
     caixa.appendChild(criar("h2", "", t("res.conf_titulo", { nome: confirmacao.nome })));
-    caixa.appendChild(criar("p", "text-xl font-bold text-[#1d2d78]", t("res.conf_numero", { id: confirmacao.referencia }))); 
+    caixa.appendChild(criar("p", "text-xl font-bold text-primaria", t("res.conf_numero", { id: confirmacao.referencia }))); 
     caixa.appendChild(criar("p", "", confirmacao.alojamento));
     caixa.appendChild(criar("p", "", t("res.resumo_datas", {
       de: formatarData(busca.check_in),
@@ -577,7 +577,7 @@ document.addEventListener("DOMContentLoaded", function () {
     })));
     
     if (confirmacao.desconto > 0) {
-      caixa.appendChild(criar("p", "text-[#1c5a2b]", t("res.desconto", {
+      caixa.appendChild(criar("p", "text-sucesso-escuro", t("res.desconto", {
         codigo: confirmacao.codigo === "CLIENTE HABITUAL" ? t("res.cliente_habitual") : confirmacao.codigo,
         pct: confirmacao.percentagem,
         valor: formatarEuros(confirmacao.desconto)
@@ -588,16 +588,16 @@ document.addEventListener("DOMContentLoaded", function () {
       total: formatarEuros(confirmacao.preco_total)
     })));
 
-    caixa.appendChild(criar("p", "text-sm text-[#666]", confirmacao.email_real
+    caixa.appendChild(criar("p", "text-sm text-texto-suave", confirmacao.email_real
       ? t("res.conf_email", { email: confirmacao.email })
       : t("res.conf_email_simulado")));
 
     const acoes = criar("div", "mt-3 flex flex-wrap items-center justify-center gap-3");
 
-    const nova = criar("a", "border border-[#1d2d78] bg-[#1d2d78] px-6 py-3 text-xs tracking-[0.2em] text-white transition-colors hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d]", t("res.conf_nova"));
+    const nova = criar("a", "border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0.2em] text-white transition-colors hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura", t("res.conf_nova"));
     nova.href = "reservar.html";
 
-    const inicio = criar("a", "border border-[#1d2d78] px-6 py-3 text-xs tracking-[0.2em] text-[#1d2d78] transition-colors hover:border-[#e5c89c] hover:bg-[#e5c89c] hover:text-[#14245d]", t("res.conf_inicio"));
+    const inicio = criar("a", "border border-primaria px-6 py-3 text-xs tracking-[0.2em] text-primaria transition-colors hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura", t("res.conf_inicio"));
     inicio.href = "index.html";
 
     acoes.append(nova, inicio);

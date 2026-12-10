@@ -1,0 +1,30 @@
+/* Cores do site (usadas pelo Tailwind através do js/tailwind.config.js) */
+:root {
+  --cor-primaria: #1d2d78;
+  --cor-primaria-escura: #14245d;
+  --cor-acento: #b49468;
+  --cor-acento-claro: #e5c89c;
+  --cor-texto: #222222;
+  --cor-texto-suave: #666666;
+  --cor-fundo: #f4f1eb;
+  --cor-fundo-alt: #faf9f6;
+  --cor-borda: #ded8ce;
+  --cor-azul-claro: #e2eaf1;
+  --cor-azul-medio: #b8c8d9;
+  --cor-sucesso: #2f7a46;
+  --cor-sucesso-escuro: #1c5a2b;
+  --cor-sucesso-fundo: #e7f4ea;
+  --cor-erro: #b42318;
+  --cor-erro-escuro: #8a1c13;
+  --cor-erro-fundo: #fdecea;
+  --cor-foco: rgb(29 45 120 / 0.2);
+  --cor-sobreposicao: rgb(15 15 15 / 0.95);
+}
+
+/* Quem pede menos movimento nas definições do sistema não vê animações nem transições */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

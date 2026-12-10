@@ -45,11 +45,11 @@
         const botao = document.createElement("button");
         botao.type = "button";
         botao.dataset.estrelas = n;
-        botao.className = "grid w-full grid-cols-[2.5rem_1fr_2rem] items-center gap-4 rounded-full px-4 py-2 text-left text-sm text-[#14245d] transition-colors hover:bg-white aria-pressed:bg-white disabled:opacity-40 disabled:hover:bg-transparent";
+        botao.className = "grid w-full grid-cols-[2.5rem_1fr_2rem] items-center gap-4 rounded-full px-4 py-2 text-left text-sm text-primaria-escura transition-colors hover:bg-white aria-pressed:bg-white disabled:opacity-40 disabled:hover:bg-transparent";
         botao.disabled = quantas === 0;
         botao.innerHTML = `<span class="inline-flex items-center gap-1">${n} ${window.icone("estrela-cheia", "size-3.5")}</span>
-          <span class="h-2 overflow-hidden rounded-full bg-[#e8e1d7]"><span class="block h-full rounded-full bg-[#b49468]" style="width: ${(quantas / dados.total) * 100}%"></span></span>
-          <span class="text-right text-[#666]">${quantas}</span>`;
+          <span class="h-2 overflow-hidden rounded-full bg-borda"><span class="block h-full rounded-full bg-acento" style="width: ${(quantas / dados.total) * 100}%"></span></span>
+          <span class="text-right text-texto-suave">${quantas}</span>`;
 
         botao.addEventListener("click", () => mostrar(filtro === n ? 0 : n));
 

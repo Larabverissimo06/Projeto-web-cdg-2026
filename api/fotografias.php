@@ -7,7 +7,7 @@ if (!$id) {
     erro(400, 'ID_INVALIDO', 'O identificador do alojamento é inválido.');
 }
 
-$consulta = $db->prepare('SELECT id, caminho, divisao, ordem FROM fotografias_alojamento WHERE alojamento_id = ? ORDER BY ordem, id');
-$consulta->execute([$id]);
+$consulta = $bd->prepare('SELECT id, caminho, divisao, ordem FROM fotografias_alojamento WHERE alojamento_id = :id ORDER BY ordem, id');
+$consulta->execute(['id' => $id]);
 
 responder(['fotografias' => $consulta->fetchAll()]);
