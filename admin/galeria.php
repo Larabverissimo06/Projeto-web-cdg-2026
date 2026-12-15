@@ -38,7 +38,7 @@ if ($alojamento !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $fotoId = filter_var($_POST['foto'] ?? '', FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]);
 
     try {
-        // Envio maior do que o post_max_size: o PHP deita fora todo o $_POST.
+        // Envio maior do que o post_max_size.
         if (empty($_POST) && (int) ($_SERVER['CONTENT_LENGTH'] ?? 0) > 0) {
             $_SESSION['flash_erro'] = 'O envio é demasiado grande e o servidor recusou-o (máximo '
                                     . ini_get('post_max_size') . ' no total). Carregue menos fotografias de cada vez.';
@@ -62,7 +62,7 @@ if ($alojamento !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
             $carregadas = 0;
             $falhas     = [];
 
-            // $_FILES['fotos'] tem uma lista por campo: junta-se o que cada uma tem na posição $i.
+            // Juntar os dados de cada fotografia.
             foreach (array_keys($campo['name']) as $i) {
                 $ficheiro = [
                     'name'     => $campo['name'][$i],
@@ -74,7 +74,6 @@ if ($alojamento !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
                     continue;
                 }
 
-                // Cada fotografia é independente: se uma falhar, as outras continuam.
                 $resultado = carregarFoto($bd, $alojamento['id'], $ficheiro);
                 if (is_int($resultado)) {
                     $carregadas++;
@@ -89,7 +88,7 @@ if ($alojamento !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
             if ($carregadas > 0) {
                 $_SESSION['flash'] = $carregadas . ($carregadas === 1 ? ' fotografia carregada.' : ' fotografias carregadas.');
             }
-            // O PHP ignora, sem avisar, os ficheiros acima de max_file_uploads.
+            // Ficheiros acima de max_file_uploads.
             $limite = (int) ini_get('max_file_uploads');
             if (count($campo['name']) >= $limite) {
                 $falhas[] = "o servidor só recebe $limite ficheiros de cada vez; se escolheu mais, os restantes foram ignorados";
@@ -99,7 +98,7 @@ if ($alojamento !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
             }
 
         } elseif ($acao === 'capa' && $fotoId !== false) {
-            // "AND alojamento_id": a fotografia tem de ser DESTE alojamento.
+            // A fotografia tem de ser deste alojamento.
             $consulta = $bd->prepare('UPDATE alojamentos SET imagem =
                                         (SELECT caminho FROM fotografias_alojamento WHERE id = :foto AND alojamento_id = :id)
                                       WHERE id = :id
@@ -132,7 +131,6 @@ if ($alojamento !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 $bd->commit();
 
-                // O ficheiro só depois de a base confirmar.
                 apagarFicheiro($caminho);
                 $_SESSION['flash'] = 'Fotografia apagada.';
             }

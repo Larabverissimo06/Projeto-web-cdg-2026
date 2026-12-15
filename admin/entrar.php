@@ -1,5 +1,5 @@
 <?php
-// Login, passo 1: email + palavra-passe. Se estiverem certos, gera o código e passa para verificar.php.
+// Login, passo 1: email e palavra-passe.
 
 require __DIR__ . '/config.php';
 require __DIR__ . '/inc/sessao.php';
@@ -13,7 +13,7 @@ if (!empty($_SESSION['admin'])) {
 $email = '';
 $erro  = '';
 
-// Aviso deixado por outra página (ex.: código expirado), mostrado uma só vez.
+// Aviso de outra página (ex.: código expirado).
 $aviso = $_SESSION['aviso'] ?? '';
 unset($_SESSION['aviso']);
 if (isset($_GET['saiu'])) {

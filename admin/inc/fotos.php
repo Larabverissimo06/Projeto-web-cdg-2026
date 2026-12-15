@@ -1,6 +1,5 @@
 <?php
-// Funções das fotografias: carregar, gravar (grande + miniatura) e apagar.
-// Ficheiros em imagens/alojamentos/uploads/<id>.jpg e <id>-mini.jpg. Precisa da extensão GD.
+// Fotografias: carregar, gravar (grande + miniatura) e apagar. Precisa da extensão GD.
 
 const PASTA_UPLOADS   = __DIR__ . '/../../imagens/alojamentos/uploads';
 const CAMINHO_UPLOADS = '/imagens/alojamentos/uploads/';
@@ -11,8 +10,7 @@ const MINI_LARGURA    = 400;
 const MINI_ALTURA     = 300;
 const QUALIDADE_JPEG  = 82;
 
-// Valida e grava UMA fotografia.
-// Devolve o id da fotografia, ou a mensagem de erro.
+// Valida e grava uma fotografia; devolve o id ou o erro.
 function carregarFoto(PDO $bd, int $alojamentoId, array $ficheiro): int|string
 {
     if (!function_exists('imagecreatetruecolor')) {
@@ -38,7 +36,7 @@ function carregarFoto(PDO $bd, int $alojamentoId, array $ficheiro): int|string
         return 'tem demasiados píxeis (' . $info[0] . ' × ' . $info[1] . ').';
     }
 
-    // Linha na base + ficheiro numa transação: se o ficheiro falhar, o rollBack() apaga a linha.
+    // Transação: se o ficheiro falhar, a linha é anulada.
     $novaFoto = null;
     $bd->beginTransaction();
     try {
@@ -46,7 +44,7 @@ function carregarFoto(PDO $bd, int $alojamentoId, array $ficheiro): int|string
         $consulta->execute(['id' => $alojamentoId]);
         $ordem = (int) $consulta->fetchColumn();
 
-        // O caminho só se sabe depois de ter o id: entra um provisório (único) e corrige-se a seguir.
+        // Caminho provisório até haver id.
         $consulta = $bd->prepare('INSERT INTO fotografias_alojamento (alojamento_id, caminho, divisao, ordem)
                                   VALUES (:id, :caminho, :divisao, :ordem)');
         $consulta->execute([
@@ -80,7 +78,7 @@ function carregarFoto(PDO $bd, int $alojamentoId, array $ficheiro): int|string
     }
 }
 
-// Grava <id>.jpg (cabe em 1200 × 1200) e <id>-mini.jpg (400 × 300, cortada ao centro).
+// Grava a grande (1200 px) e a miniatura (400 × 300).
 function gravarFoto(string $temporario, string $tipo, int $id): bool
 {
     if (!is_dir(PASTA_UPLOADS) && !mkdir(PASTA_UPLOADS, 0755, true)) {
@@ -133,8 +131,7 @@ function gravarFoto(string $temporario, string $tipo, int $id): bool
         && imagejpeg($mini, PASTA_UPLOADS . "/$id-mini.jpg", QUALIDADE_JPEG);
 }
 
-// Apaga os ficheiros de uma fotografia, só se for da pasta uploads/:
-// as originais do site também são usadas nas páginas estáticas.
+// Apaga os ficheiros (só os da pasta uploads/).
 function apagarFicheiro(string $caminho): void
 {
     if (!str_starts_with($caminho, CAMINHO_UPLOADS)) {
@@ -148,7 +145,7 @@ function apagarFicheiro(string $caminho): void
     }
 }
 
-// Miniatura para as listas do admin (as fotografias originais do site não têm).
+// Miniatura para as listas do admin.
 function miniatura(string $caminho): string
 {
     if (str_starts_with($caminho, CAMINHO_UPLOADS)) {

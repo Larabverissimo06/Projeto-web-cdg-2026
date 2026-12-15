@@ -1,5 +1,5 @@
 <?php
-// Caixa de confirmação para apagar. Os formulários de apagar levam data-apagar="o que se apaga".
+// Caixa de confirmação para apagar.
 ?>
 <dialog id="confirmar-apagar" aria-labelledby="confirmar-titulo"
         class="w-full max-w-md p-0 text-texto shadow-xl backdrop:bg-primaria-escura/60">

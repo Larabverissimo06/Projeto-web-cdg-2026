@@ -35,7 +35,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $erroBd === '') {
             $_SESSION['flash_erro'] = 'Alojamento não encontrado. Pode já ter sido apagado.';
 
         } elseif ($acao === 'arquivar') {
-            // "AND arquivado_em IS NULL": se já estava arquivado, não substitui a data.
             $consulta = $bd->prepare("UPDATE alojamentos SET arquivado_em = datetime('now', 'localtime')
                                       WHERE id = :id AND arquivado_em IS NULL");
             $consulta->execute(['id' => $id]);
@@ -64,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $erroBd === '') {
             $consulta->execute(['id' => $id]);
             $caminhos = $consulta->fetchAll(PDO::FETCH_COLUMN);
 
-            // Primeiro as fotografias: a FOREIGN KEY não deixa apagar o alojamento antes.
+            // Primeiro as fotografias (FOREIGN KEY).
             $bd->beginTransaction();
             $bd->prepare('DELETE FROM fotografias_alojamento WHERE alojamento_id = :id')->execute(['id' => $id]);
             $bd->prepare('DELETE FROM alojamentos WHERE id = :id')->execute(['id' => $id]);
@@ -93,7 +92,6 @@ unset($_SESSION['flash'], $_SESSION['flash_erro']);
 
 if ($erroBd === '') {
     try {
-        // Subconsultas (e não JOINs), porque vários LEFT JOIN multiplicavam as contagens.
         // Ativos primeiro, arquivados no fim.
         $alojamentos = $bd->query("SELECT a.id, a.nome, a.tipologia, a.capacidade, a.quartos, a.imagem, a.arquivado_em,
                                           COALESCE(a.preco_baixa, a.preco_noite) AS preco_baixa,

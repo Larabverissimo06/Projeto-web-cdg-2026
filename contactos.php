@@ -1,56 +1,12 @@
-<!DOCTYPE html>
-<html lang="pt-PT" data-titulo="cont.titulo_pagina">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Telefone, e-mail e localização da receção dos Apartamentos 7 Saias, na Nazaré.">
-  <title>Contactos | Apartamentos 7 Saias</title>
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="js/tailwind.config.js"></script>
-  <link rel="stylesheet" href="css/tema.css">
-  <link rel="icon" href="imagens/geral/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="css/icones.css">
-  <script src="js/idiomas.js" defer></script>
-  <script src="js/comum.js" defer></script>
-  <script src="js/menu.js" defer></script>
-</head>
-<body class="bg-fundo font-['Arial',sans-serif] text-texto">
-  <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-primaria focus:px-4 focus:py-2 focus:text-white">Saltar para o conteúdo</a>
+<?php
+// Contactos.
+require __DIR__ . '/inc/funcoes.php';
 
-  <!-- Cabeçalho -->
-  <header class="absolute inset-x-0 top-0 z-40 text-white">
-    <nav aria-label="Principal" class="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-6 py-6 lg:px-8 lg:py-8 xl:px-12">
-      <a href="index.html" class="logo">
-        <img src="imagens/geral/logo.svg" alt="Apartamentos 7 Saias" width="1443" height="1090" class="w-20 lg:w-28">
-      </a>
-
-      <div class="flex items-center gap-3 lg:order-last lg:gap-4 xl:gap-6">
-        <a href="reservar.html" class="border border-white px-4 py-2.5 text-xs uppercase tracking-widest transition-colors hover:border-acento-claro hover:text-acento-claro lg:px-6 lg:py-3" data-idiomas="menu.reservar">Reservar</a>
-
-        <div class="seletor-idioma relative">
-          <button type="button" id="botao-idioma" aria-label="Escolher idioma" aria-expanded="false" class="flex size-9 items-center justify-center rounded-full border border-white transition-colors hover:bg-white/15"><span class="icone icone-globo"></span></button>
-          <div id="opcoes-idioma" class="absolute right-0 top-full z-20 mt-2 hidden min-w-40 bg-white p-1.5 text-sm text-primaria-escura shadow-lg [&.aberto]:block">
-            <button type="button" data-idioma="pt" class="w-full px-3 py-2.5 text-left hover:bg-fundo">🇵🇹 Português</button>
-            <button type="button" data-idioma="en" class="w-full px-3 py-2.5 text-left hover:bg-fundo">🇬🇧 English</button>
-          </div>
-        </div>
-
-        <!-- Botão do menu -->
-        <button type="button" id="menu-botao" aria-expanded="false" aria-controls="menu-principal" aria-label="Menu" class="flex size-9 items-center justify-center text-xl lg:hidden">
-          <span id="menu-icone" aria-hidden="true" class="icone icone-menu size-6"></span>
-        </button>
-      </div>
-
-      <ul id="menu-principal" class="hidden fixed inset-0 -z-10 flex-col justify-center gap-2 bg-primaria-escura px-8 text-lg uppercase tracking-widest lg:static lg:z-auto lg:flex lg:w-auto lg:flex-row lg:gap-5 min-[1100px]:gap-8 xl:gap-12 lg:bg-transparent lg:p-0 lg:text-sm">
-        <li><a href="index.html" class="border-b-2 border-transparent py-2 transition-colors hover:text-acento-claro lg:py-1" data-idiomas="menu.inicio">Início</a></li>
-        <li><a href="alojamentos.html" class="border-b-2 border-transparent py-2 transition-colors hover:text-acento-claro lg:py-1" data-idiomas="menu.alojamentos">Alojamentos</a></li>
-        <li><a href="experiencia.html" class="border-b-2 border-transparent py-2 transition-colors hover:text-acento-claro lg:py-1" data-idiomas="menu.experiencia">A Experiência</a></li>
-        <li><a href="nazare.html" class="border-b-2 border-transparent py-2 transition-colors hover:text-acento-claro lg:py-1" data-idiomas="menu.nazare">Nazaré</a></li>
-        <li><a href="avaliacoes.html" class="border-b-2 border-transparent py-2 transition-colors hover:text-acento-claro lg:py-1" data-idiomas="menu.avaliacoes">Avaliações</a></li>
-        <li><a href="contactos.html" aria-current="page" class="border-b-2 border-acento-claro py-2 text-acento-claro lg:py-1" data-idiomas="menu.contactos">Contactos</a></li>
-      </ul>
-    </nav>
-  </header>
+$titulo      = 'Contactos | Apartamentos 7 Saias';
+$descricao   = 'Telefone, e-mail e localização da receção dos Apartamentos 7 Saias, na Nazaré.';
+$paginaAtual = 'contactos';
+require __DIR__ . '/inc/cabecalho.php';
+?>
 
   <main id="conteudo">
     <!-- Topo da página -->
@@ -64,7 +20,7 @@
     </section>
 
     <!-- Como falar connosco -->
-    <section class="mx-auto max-w-screen-2xl px-6 py-20 md:py-28 md:px-16 lg:px-20 xl:px-28">
+    <section class="mx-auto max-w-screen-2xl px-6 py-12 md:py-16 md:px-16 lg:px-20 xl:px-28">
       <p class="mb-6 text-xs tracking-[0.25em] text-primaria">FALE CONNOSCO</p>
       <h2 class="mb-8 font-['Georgia',serif] text-4xl leading-tight text-primaria-escura lg:text-5xl" data-idiomas="cont.info_titulo">Como falar connosco</h2>
       <div class="grid gap-6 md:grid-cols-3">
@@ -90,7 +46,7 @@
     </section>
 
     <!-- Receção -->
-    <section class="mx-auto max-w-screen-2xl grid gap-10 border-t border-borda px-6 py-20 md:grid-cols-[1fr_1.4fr] md:gap-x-16 md:gap-y-8 md:py-28 md:px-16 lg:px-20 xl:px-28">
+    <section class="mx-auto max-w-screen-2xl grid gap-10 border-t border-borda px-6 py-12 md:grid-cols-[1fr_1.4fr] md:gap-x-16 md:gap-y-8 md:py-16 md:px-16 lg:px-20 xl:px-28">
       <div>
         <p class="mb-6 text-xs tracking-[0.25em] text-primaria">ONDE NOS ENCONTRA</p>
         <h2 class="mb-8 font-['Georgia',serif] text-4xl leading-tight text-primaria-escura lg:text-5xl">A nossa receção.</h2>
@@ -119,7 +75,7 @@
     </section>
 
     <!-- Perguntas frequentes -->
-    <section class="mx-auto max-w-screen-2xl grid gap-10 border-t border-borda px-6 py-20 md:grid-cols-[1fr_1.4fr] md:gap-16 md:py-28 md:px-16 lg:px-20 xl:px-28">
+    <section class="mx-auto max-w-screen-2xl grid gap-10 border-t border-borda px-6 py-12 md:grid-cols-[1fr_1.4fr] md:gap-16 md:py-16 md:px-16 lg:px-20 xl:px-28">
       <div>
         <p class="mb-6 text-xs tracking-[0.25em] text-primaria">PERGUNTAS FREQUENTES</p>
         <h2 class="mb-8 font-['Georgia',serif] text-4xl leading-tight text-primaria-escura lg:text-5xl">Antes de reservar.</h2>
@@ -165,39 +121,11 @@
     </section>
 
     <!-- Reservar -->
-    <section class="flex flex-col items-center bg-primaria px-6 py-20 text-center text-white md:py-28">
+    <section class="flex flex-col items-center bg-primaria px-6 py-12 text-center text-white md:py-16">
       <p class="mb-6 text-xs tracking-[0.25em]">APARTAMENTOS 7 SAIAS</p>
       <h2 class="mb-8 max-w-3xl font-['Georgia',serif] text-4xl leading-snug lg:text-6xl lg:leading-tight">Pronto para reservar?</h2>
-      <a href="reservar.html" class="border border-white px-9 py-4 text-xs tracking-[0.2em] transition-colors hover:border-acento-claro hover:text-acento-claro" data-idiomas="cont.cta">FAZER UMA RESERVA</a>
+      <a href="reservar.php" class="border border-white px-9 py-4 text-xs tracking-[0.2em] transition-colors hover:border-acento-claro hover:text-acento-claro" data-idiomas="cont.cta">FAZER UMA RESERVA</a>
     </section>
   </main>
 
-  <!-- Rodapé -->
-  <footer class="mx-auto max-w-screen-2xl grid justify-items-center gap-6 px-6 pb-5 pt-10 text-center text-sm text-primaria-escura md:grid-cols-[1fr_1.5fr_1fr] md:items-start md:justify-items-start md:text-left md:px-16 lg:px-20 xl:px-28">
-    <img src="imagens/geral/logo_azul.svg" alt="Apartamentos 7 Saias" width="255" height="212" loading="lazy" class="w-24">
-
-    <div class="flex flex-col items-center gap-1.5 md:items-start">
-      <h3 class="mb-2 text-xs font-semibold uppercase tracking-widest">Onde estamos</h3>
-      <p>Avenida do Município, n.º 4</p>
-      <p>2450 Nazaré, Portugal</p>
-      <a href="tel:+351965214539" class="mt-1 hover:text-acento">+351 965 214 539</a>
-      <a href="mailto:apartamentos7saias@gmail.com" class="break-all hover:text-acento">apartamentos7saias@gmail.com</a>
-    </div>
-
-    <div class="grid grid-cols-2 justify-items-center gap-x-10 gap-y-2 md:justify-items-start">
-      <h3 class="col-span-2 mb-2 text-xs font-semibold uppercase tracking-widest">Explorar</h3>
-      <a href="index.html" class="hover:text-acento" data-idiomas="menu.inicio">Início</a>
-      <a href="alojamentos.html" class="hover:text-acento" data-idiomas="menu.alojamentos">Alojamentos</a>
-      <a href="index.html#experiencia" class="hover:text-acento">Experiência</a>
-      <a href="avaliacoes.html" class="hover:text-acento" data-idiomas="menu.avaliacoes">Avaliações</a> <a href="contactos.html" class="hover:text-acento" data-idiomas="menu.contactos">Contactos</a>
-      <a href="reservar.html" class="hover:text-acento" data-idiomas="menu.reservar">Reservar</a>
-    </div>
-
-    <div class="flex w-full flex-col items-center gap-2.5 border-t border-borda pt-4 text-xs md:col-span-full md:flex-row md:justify-between">
-      <p>© 2026 Apartamentos 7 Saias · Licença n.º 50668 · <a href="admin/" class="opacity-50 hover:opacity-100">Área reservada</a></p>
-      <a href="https://www.livroreclamacoes.pt/" target="_blank" rel="noopener noreferrer" class="underline underline-offset-4 hover:text-acento">Livro de Reclamações<span class="sr-only"> (abre numa nova janela)</span></a>
-    </div>
-  </footer>
-
-</body>
-</html>
+<?php require __DIR__ . '/inc/rodape.php'; ?>

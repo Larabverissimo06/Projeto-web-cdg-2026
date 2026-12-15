@@ -17,13 +17,13 @@ Os Apartamentos 7 Saias têm quartos e apartamentos (T1 a T4) no centro da Nazar
 
 O website permite conhecer os alojamentos, a vila e a forma de funcionamento da receção, e fazer a reserva diretamente, sem passar por plataformas externas.
 
-## Páginas principais (Entrega 2)
+## Páginas principais
 
 Para esta entrega, as páginas a avaliar são:
 
-- **Início** (`index.html`)
-- **A Experiência** (`experiencia.html`)
-- **Nazaré** (`nazare.html`)
+- **Início** (`index.php`)
+- **A Experiência** (`experiencia.php`)
+- **Nazaré** (`nazare.php`)
 
 As restantes páginas também estão completas e fazem parte do projeto.
 
@@ -101,25 +101,19 @@ Os esquemas da Entrega 1 foram feitos no [draw.io](https://app.diagrams.net) e e
 
 ### Tecnologias
 
-- **HTML5**: estrutura das páginas (`header`, `main`, `section`, `footer`)
-- **Tailwind CSS 3.4.17** (CDN): estilos e responsividade
-- **Variáveis CSS** (`css/tema.css`): as cores do site, usadas no Tailwind através de `js/tailwind.config.js` (ex.: `bg-primaria`, `text-acento`)
-- **JavaScript**: menu, idiomas, filtros, favoritos, galeria, pesquisa e reserva
-- **PHP + SQLite**: alojamentos, disponibilidade, reservas e avaliações
-- **PHPMailer**: e-mails de confirmação e cancelamento pelo Gmail
-- **Iconify** (Heroicons e Lucide): ícones, em `css/icones.css`
+- **PHP + SQLite**: as páginas são geradas em PHP a partir da base de dados (alojamentos, fotografias, disponibilidade, reservas e avaliações). Os formulários enviam os dados por GET (pesquisas) e POST (reservas e avaliações)
+- **HTML5**: estrutura das páginas (`header`, `main`, `section`, `footer`), com o cabeçalho e o rodapé em `inc/`
+- **JavaScript**: só para a interação na página (menu, idiomas, filtros, favoritos, galeria, escolha de pessoas e validação do telefone)
 
 ### Como abrir
 
-**Duplo clique no `index.html`:** abre o website sem precisar de instalar nada. As páginas estáticas aparecem completas: Início, Nazaré, A Experiência, Contactos e as páginas dos 3 alojamentos em destaque. A página Alojamentos mostra esses 3 alojamentos, com filtro e favoritos.
-
-**Com servidor PHP (opcional, para as funcionalidades com base de dados):** com o PHP instalado e as extensões `pdo_sqlite`, `sqlite3` e `mbstring` ativas, correr na pasta do projeto:
+O website é feito em PHP, por isso precisa de um servidor (não abre com duplo clique). Com o PHP instalado e as extensões `pdo_sqlite`, `sqlite3` e `mbstring` ativas, correr na pasta do projeto:
 
 ```
 php -S localhost:8000
 ```
 
-Depois abrir http://localhost:8000. Assim aparecem todos os alojamentos, as avaliações e as reservas.
+Depois abrir http://localhost:8000.
 
 A base de dados está em `bd/reservas.db`. Para a criar de novo a partir de `bd/esquema.sql` e `bd/dados.sql` (apaga as reservas, avaliações e códigos que existirem):
 
@@ -133,24 +127,24 @@ A administração abre em http://localhost:8000/admin/.
 
 ```
 projeto-web/
-├── index.html                       Início
-├── alojamentos.html                 Alojamentos
-├── detalhes.html                    Detalhes de um alojamento (com PHP)
-├── espacos-comuns-millennium.html   Espaços comuns
-├── experiencia.html                 A Experiência
-├── nazare.html                      Nazaré
-├── avaliacoes.html                  Avaliações
-├── contactos.html                   Contactos
-├── reservar.html                    Reservar
+├── index.php                        Início
+├── alojamentos.php                  Alojamentos
+├── alojamento.php                   Página de um alojamento (alojamento.php?id=...)
+├── espacos-comuns-millennium.php    Espaços comuns
+├── experiencia.php                  A Experiência
+├── nazare.php                       Nazaré
+├── avaliacoes.php                   Avaliações
+├── contactos.php                    Contactos
+├── reservar.php                     Reservar (pesquisa, resultados, dados do cliente e confirmação)
+├── inc/                             partes comuns: cabeçalho, rodapé, cartão de alojamento e funções
 ├── css/tema.css                     variáveis CSS com as cores do site
 ├── css/icones.css                   ícones (Iconify)
 ├── js/tailwind.config.js            liga as variáveis de cor ao Tailwind
 ├── tailwind.css                     só para as sugestões do Tailwind no VS Code
-├── alojamentos-em-destaque/         páginas estáticas dos 3 alojamentos em destaque (com formulário de avaliação)
 ├── js/                              JavaScript de cada página
 ├── admin/                           administração em PHP (login em 2 passos, reservas, alojamentos, fotografias)
-├── api/                             ficheiros PHP (base de dados, reservas, e-mails)
-├── bd/                              base de dados SQLite: reservas.db, esquema.sql, dados.sql e criar-bd.php
+├── email/                           envio de e-mails (PHPMailer)
+├── bd/                              base de dados SQLite: ligacao.php, reservas.db, esquema.sql, dados.sql e criar-bd.php
 ├── imagens/                         fotografias (JPG otimizado), logótipo (SVG) e alojamentos
 └── esquemas/                        esquemas da Entrega 1
 ```

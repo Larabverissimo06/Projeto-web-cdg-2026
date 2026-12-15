@@ -39,7 +39,7 @@ function erroCampo(array $erros, string $campo): string
     return '<p id="erro-' . $campo . '" class="mt-1 text-sm text-erro-escuro">' . htmlspecialchars($erros[$campo]) . '</p>';
 }
 
-// aria-invalid + aria-describedby: o leitor de ecrã lê o erro junto do campo.
+// Erro junto do campo (também para leitores de ecrã).
 function ariaErro(array $erros, string $campo): string
 {
     return isset($erros[$campo]) ? 'aria-invalid="true" aria-describedby="erro-' . $campo . '"' : '';
@@ -149,7 +149,7 @@ if ($mostrarFormulario) {
                     $valores['id'] = $id;
                     $mensagem = 'Alojamento "' . $dados['nome'] . '" atualizado.';
                 } else {
-                    // A capa (imagem) fica vazia: passa a ser a primeira fotografia carregada.
+                    // A capa será a primeira fotografia carregada.
                     $sql = "INSERT INTO alojamentos (nome, tipologia, tipo, capacidade, quartos, imagem,
                                                      preco_noite, preco_baixa, preco_media, preco_alta,
                                                      comodidades, descricao, descricao_en, detalhes, localizacao, link_mapa)
@@ -166,7 +166,7 @@ if ($mostrarFormulario) {
                 header('Location: ' . ($aEditar ? 'alojamentos.php' : 'galeria.php?id=' . $bd->lastInsertId()));
                 exit;
             } catch (PDOException $e) {
-                // 23000 = violação de uma restrição; aqui é o UNIQUE do nome.
+                // 23000: nome repetido (UNIQUE).
                 if ($e->getCode() === '23000') {
                     $erros['nome'] = 'Já existe um alojamento com este nome.';
                 } else {

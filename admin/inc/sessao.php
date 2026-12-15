@@ -1,6 +1,5 @@
 <?php
 // Inicia a sessão do admin e define ADMIN_URL e RAIZ_URL.
-// O servidor tem de ser arrancado na pasta do projeto (php -S localhost:8000).
 
 date_default_timezone_set('Europe/Lisbon');
 

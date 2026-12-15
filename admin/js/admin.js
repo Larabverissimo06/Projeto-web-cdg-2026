@@ -1,4 +1,4 @@
-// JavaScript do admin. Cada parte só corre se a página tiver os elementos dela.
+// JavaScript do admin.
 
 
 // Confirmação antes de apagar (formulários com data-apagar)

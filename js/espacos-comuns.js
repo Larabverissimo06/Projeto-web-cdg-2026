@@ -1,3 +1,2 @@
-// Espaços comuns do Millennium
-// Abre as fotografias da galeria em tamanho grande (biblioteca GLightbox, carregada no <head>).
+// Galeria em tamanho grande (GLightbox).
 GLightbox({ selector: '.glightbox' });

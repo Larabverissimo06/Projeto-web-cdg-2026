@@ -2,7 +2,7 @@
 // Reservas: filtros (GET) e cancelar, reativar, apagar (POST → PRG).
 
 require __DIR__ . '/inc/so-admin.php';
-require __DIR__ . '/../api/email.php';
+require __DIR__ . '/../email/email.php';
 
 // Para voltar com os mesmos filtros depois de uma ação.
 $filtrosUrl = $_SERVER['QUERY_STRING'] ?? '';

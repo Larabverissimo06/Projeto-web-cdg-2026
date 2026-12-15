@@ -45,11 +45,12 @@ function enviarEmail($para, $nome, $assunto, $html) {
     }
 }
 
-// Ajudas
-function h($texto) {
-    return htmlspecialchars((string) $texto, ENT_QUOTES, 'UTF-8');
+// h() só se ainda não existir
+if (!function_exists('h')) {
+    function h($texto) {
+        return htmlspecialchars((string) $texto, ENT_QUOTES, 'UTF-8');
+    }
 }
-
 function dataEmail($iso) {
     return date('d/m/Y', strtotime($iso));
 }
@@ -58,7 +59,7 @@ function eurosEmail($valor) {
     return number_format($valor, 2, ',', ' ') . ' €';
 }
 
-// Tabela 
+// Tabela
 function tabelaEmail($linhas) {
     $html = '<table style="width:100%;border-collapse:collapse;border-top:1px solid #ded8ce;border-bottom:1px solid #ded8ce;margin:20px 0;">';
 

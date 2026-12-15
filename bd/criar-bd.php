@@ -1,12 +1,6 @@
 <?php
-// Cria (ou recria) a base de dados bd/reservas.db a partir dos ficheiros SQL.
-//
-// Duas formas de correr:
-//   no terminal, na pasta do site:  php bd/criar-bd.php
-//   no browser, com o servidor PHP a correr:  http://localhost:8000/bd/criar-bd.php
-//
-// ATENÇÃO: apaga as tabelas e volta a pôr só os dados iniciais.
-// As reservas, avaliações e códigos que existirem perdem-se.
+// Cria a base de dados a partir de esquema.sql e dados.sql: php bd/criar-bd.php
+// ATENÇÃO: apaga as reservas, avaliações e códigos que existirem.
 
 $ficheiroBD = __DIR__ . '/reservas.db';
 
@@ -16,11 +10,10 @@ try {
     $bd->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
     $bd->exec('PRAGMA foreign_keys = ON');
 
-    // exec() aceita vários comandos SQL separados por ponto e vírgula
     $bd->exec(file_get_contents(__DIR__ . '/esquema.sql'));
     $bd->exec(file_get_contents(__DIR__ . '/dados.sql'));
 
-    // Contar o que ficou, para confirmar
+    // Contar o que ficou
     $alojamentos = $bd->query('SELECT COUNT(*) FROM alojamentos')->fetchColumn();
     $fotografias = $bd->query('SELECT COUNT(*) FROM fotografias_alojamento')->fetchColumn();
 
@@ -30,7 +23,7 @@ try {
     $mensagem = 'Erro ao criar a base de dados: ' . $erro->getMessage();
 }
 
-// No terminal mostra texto simples; no browser, uma página mínima
+// Resultado
 if (PHP_SAPI === 'cli') {
     echo $mensagem . PHP_EOL;
 } else {

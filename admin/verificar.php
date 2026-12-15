@@ -1,5 +1,5 @@
 <?php
-// Login, passo 2: código de 6 algarismos (o SMS é simulado nesta página).
+// Login, passo 2: código de 6 algarismos (SMS simulado).
 
 require __DIR__ . '/config.php';
 require __DIR__ . '/inc/sessao.php';

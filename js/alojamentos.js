@@ -1,131 +1,55 @@
-
-// Lista de alojamentos com filtros por tipo.
+// Alojamentos: filtros por tipo e favoritos.
 (function () {
   const { t, aoMudar } = window.idiomas;
 
-  const grelha = document.getElementById("alojamentos-grid");
-  const mensagem = document.getElementById("mensagem-lista");
+  const cartoes = document.querySelectorAll("#alojamentos-grid article[data-id]");
+  const cartaoEspacos = document.getElementById("cartao-espacos-comuns");
   const botoes = document.querySelectorAll("#filtros button");
+  const mensagem = document.getElementById("mensagem-lista");
 
-  let alojamentos = [];
-  let carregado = false;
-  let falhou = false;
+  // Filtro vindo do endereço (ex.: alojamentos.php?tipo=Quarto)
   let filtro = new URLSearchParams(location.search).get("tipo") || "todos";
-  
-  // Cartões fixos do HTML
-  const cartoesFixos = [...grelha.children];
 
-  // Coração dos favoritos nos cartões fixos
-  cartoesFixos.forEach((cartao) => {
-    const caixaImagem = cartao.firstElementChild;
-    caixaImagem.classList.add("relative");
-    caixaImagem.appendChild(window.botaoFavorito(Number(cartao.dataset.id)));
+  // Coração dos favoritos em cada cartão
+  cartoes.forEach((cartao) => {
+    cartao.firstElementChild.appendChild(window.botaoFavorito(Number(cartao.dataset.id)));
   });
 
-  // Cartão dos espaços comuns
-  function cartaoEspacosComuns() {
-    const cartao = document.createElement("article");
-    cartao.className = "alojamento-card group flex flex-col overflow-hidden rounded-3xl border border-borda bg-white transition duration-300 hover:-translate-y-1 hover:shadow-xl";
-
-    cartao.innerHTML = `
-      <div class="overflow-hidden">
-        <img
-          src="imagens/alojamentos/espacos_comuns_millennium/4.jpeg"
-          alt="Terraço dos Espaços Comuns do Millennium"
-          loading="lazy"
-          class="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-105"
-        >
-      </div>
-
-      <div class="flex grow flex-col px-6 pb-7 pt-6">
-        <h3 class="mb-4 font-['Georgia',serif] text-2xl leading-snug text-primaria-escura">Espaços Comuns (Cozinha e Terraço)</h3>
-
-        <p class="mb-6 text-sm leading-relaxed text-texto-suave">
-          Acesso exclusivo aos hóspedes de alojamentos selecionados.
-        </p>
-
-        <a href="espacos-comuns-millennium.html" class="mt-auto inline-flex w-fit items-center gap-2 border-b border-primaria-escura pb-1 text-xs tracking-wider text-primaria-escura transition-all hover:gap-3.5 hover:border-acento hover:text-acento">
-          VER ESPAÇOS
-          ${window.icone("seta", "size-4")}
-        </a>
-      </div>
-    `;
-
-    return cartao;
-  }
-
-  function desenhar() {
-    grelha.replaceChildren();
+  function filtrar() {
+    let visiveis = 0;
 
     botoes.forEach((botao) => {
-      const ativo = botao.dataset.filtro === filtro;
-      botao.classList.toggle("ativo", ativo);
-      botao.setAttribute("aria-pressed", ativo ? "true" : "false");
+      botao.setAttribute("aria-pressed", botao.dataset.filtro === filtro);
     });
 
-    // Sem servidor: cartões fixos; com servidor: base de dados
-    const semServidor = falhou || !carregado;
-    const lista = semServidor
-      ? cartoesFixos.map((cartao) => ({ id: Number(cartao.dataset.id), tipologia: cartao.dataset.tipologia, cartao }))
-      : alojamentos;
+    cartoes.forEach((cartao) => {
+      const mostrar = filtro === "favoritos"
+        ? window.favoritos.tem(cartao.dataset.id)
+        : filtro === "todos" || cartao.dataset.tipologia === filtro;
 
-    const visiveis = lista.filter((a) => {
-      if (filtro === "favoritos") return window.favoritos.tem(a.id);
-      return filtro === "todos" || a.tipologia === filtro;
+      cartao.classList.toggle("hidden", !mostrar);
+      if (mostrar) visiveis++;
     });
 
-    // Primeiro aparecem os alojamentos normais
-    visiveis.forEach((alojamento) => {
-      grelha.appendChild(
-        semServidor ? alojamento.cartao : window.cartaoAlojamento("alojamento", alojamento)
-      );
-    });
+    cartaoEspacos.classList.toggle("hidden", filtro !== "Quarto");
+    cartaoEspacos.classList.toggle("flex", filtro === "Quarto");
 
-    // Só aparece nos Quartos e sempre no final
-    if (filtro === "Quarto") {
-      grelha.appendChild(cartaoEspacosComuns());
-    }
-
-    mensagem.textContent = filtro === "favoritos"
-      ? t("aloj.sem_favoritos")
-      : t("aloj.vazio");
-    mensagem.hidden = visiveis.length > 0 || filtro === "Quarto";
+    mensagem.textContent = filtro === "favoritos" ? t("aloj.sem_favoritos") : t("aloj.vazio");
+    mensagem.hidden = visiveis > 0;
   }
 
   botoes.forEach((botao) => {
     botao.addEventListener("click", () => {
       filtro = botao.dataset.filtro;
-      desenhar();
+      filtrar();
     });
   });
 
-  // Atualizar os favoritos
+  // Ao tirar um favorito, a lista de favoritos atualiza-se
   document.addEventListener("favoritos-mudaram", () => {
-    if (filtro === "favoritos") desenhar();
-  });  
+    if (filtro === "favoritos") filtrar();
+  });
 
-  fetch("api/alojamentos.php")
-    .then((resposta) => {
-      if (!resposta.ok) throw new Error("HTTP " + resposta.status);
-      return resposta.json();
-    })
-    .then((dados) => {
-      alojamentos = (dados.alojamentos || [])
-        .filter((alojamento, indice, lista) =>
-          indice === lista.findIndex(
-            (item) => item.nome === alojamento.nome
-          )
-        )
-        .sort((a, b) => a.id - b.id);
-
-      carregado = true;
-      desenhar();
-    })
-    .catch((erro) => {
-      console.error("Erro ao carregar os alojamentos:", erro);
-      falhou = true;
-      desenhar();
-    });
-
-  aoMudar(desenhar);
+  aoMudar(filtrar);
+  filtrar();
 })();

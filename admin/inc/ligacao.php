@@ -3,7 +3,7 @@
 
 $caminhoBd = __DIR__ . '/../../bd/reservas.db';
 
-// Sem esta verificação, o PDO criava um ficheiro vazio no lugar da base.
+// Sem isto, o PDO criava uma base vazia.
 if (!file_exists($caminhoBd)) {
     throw new RuntimeException('A base de dados não existe. Corra bd/criar-bd.php.');
 }
