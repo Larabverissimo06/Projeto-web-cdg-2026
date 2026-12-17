@@ -1,28 +1,27 @@
 // Favoritos (guardados no localStorage) e menu de idiomas.
 
-const favoritos = {
-  lista() {
-    return JSON.parse(localStorage.getItem('favoritos')) || [];
-  },
+function lerFavoritos() {
+  return JSON.parse(localStorage.getItem('favoritos')) || [];
+}
 
-  tem(id) {
-    return this.lista().includes(Number(id));
-  },
+function eFavorito(id) {
+  return lerFavoritos().includes(Number(id));
+}
 
-  alternar(id) {
-    id = Number(id);
-    let lista = this.lista();
+// Junta o alojamento aos favoritos ou tira-o, se já lá estiver
+function alternarFavorito(id) {
+  const lista = lerFavoritos();
+  const posicao = lista.indexOf(Number(id));
 
-    if (lista.includes(id)) {
-      lista = lista.filter((item) => item !== id);
-    } else {
-      lista.push(id);
-    }
+  if (posicao === -1) {
+    lista.push(Number(id));
+  } else {
+    lista.splice(posicao, 1);
+  }
 
-    localStorage.setItem('favoritos', JSON.stringify(lista));
-    document.dispatchEvent(new Event('favoritos-mudaram'));
-  },
-};
+  localStorage.setItem('favoritos', JSON.stringify(lista));
+  document.dispatchEvent(new Event('favoritos-mudaram'));
+}
 
 // Botão do coração de um alojamento
 function botaoFavorito(id) {
@@ -32,13 +31,13 @@ function botaoFavorito(id) {
   coracao.innerHTML = '<span class="icone icone-coracao size-6" aria-hidden="true"></span>';
 
   function atualizar() {
-    const guardado = favoritos.tem(id);
+    const guardado = eFavorito(id);
     coracao.setAttribute('aria-pressed', guardado);
     coracao.setAttribute('aria-label', traduzir(guardado ? 'Remover dos favoritos' : 'Guardar nos favoritos'));
   }
 
   coracao.addEventListener('click', () => {
-    favoritos.alternar(id);
+    alternarFavorito(id);
     atualizar();
   });
 

@@ -71,7 +71,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $erroBd === '') {
             if ($consulta->fetch()) {
                 $_SESSION['flash_erro'] = 'Não é possível reativar a reserva n.º ' . $id . ': existe outra reserva confirmada nessas datas.';
             } else {
-                $bd->prepare("UPDATE reservas SET estado = 'confirmada' WHERE id = :id")->execute(['id' => $id]);
+                $consulta = $bd->prepare("UPDATE reservas SET estado = 'confirmada' WHERE id = :id");
+                $consulta->execute(['id' => $id]);
                 $_SESSION['flash'] = 'Reserva n.º ' . $id . ' reativada.';
             }
 
@@ -79,7 +80,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $erroBd === '') {
             if ($reserva['estado'] === 'confirmada') {
                 $_SESSION['flash_erro'] = 'Uma reserva confirmada não se apaga: cancele-a primeiro.';
             } else {
-                $bd->prepare('DELETE FROM reservas WHERE id = :id')->execute(['id' => $id]);
+                $consulta = $bd->prepare('DELETE FROM reservas WHERE id = :id');
+                $consulta->execute(['id' => $id]);
                 $_SESSION['flash'] = 'Reserva n.º ' . $id . ' de ' . $reserva['nome'] . ' apagada.';
             }
         }
@@ -139,7 +141,12 @@ if ($erroBd === '') {
     }
 }
 
-$totalConfirmadas = array_sum(array_column(array_filter($reservas, fn($r) => $r['estado'] === 'confirmada'), 'preco_total'));
+$totalConfirmadas = 0;
+foreach ($reservas as $r) {
+    if ($r['estado'] === 'confirmada') {
+        $totalConfirmadas += $r['preco_total'];
+    }
+}
 
 function euros(float $valor): string
 {

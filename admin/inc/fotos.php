@@ -56,12 +56,12 @@ function carregarFoto(PDO $bd, int $alojamentoId, array $ficheiro): int|string
         $novaFoto = (int) $bd->lastInsertId();
         $caminho  = CAMINHO_UPLOADS . $novaFoto . '.jpg';
 
-        $bd->prepare('UPDATE fotografias_alojamento SET caminho = :caminho WHERE id = :foto')
-           ->execute(['caminho' => $caminho, 'foto' => $novaFoto]);
+        $consulta = $bd->prepare('UPDATE fotografias_alojamento SET caminho = :caminho WHERE id = :foto');
+        $consulta->execute(['caminho' => $caminho, 'foto' => $novaFoto]);
 
         // A primeira fotografia de um alojamento sem capa passa a ser a capa.
-        $bd->prepare("UPDATE alojamentos SET imagem = :caminho WHERE id = :id AND imagem = ''")
-           ->execute(['caminho' => $caminho, 'id' => $alojamentoId]);
+        $consulta = $bd->prepare("UPDATE alojamentos SET imagem = :caminho WHERE id = :id AND imagem = ''");
+        $consulta->execute(['caminho' => $caminho, 'id' => $alojamentoId]);
 
         if (!gravarFoto($ficheiro['tmp_name'], $info['mime'], $novaFoto)) {
             throw new RuntimeException('ficheiro');

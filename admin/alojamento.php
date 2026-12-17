@@ -17,7 +17,13 @@ $alojamento = null;
 // Comodidades e características: uma por linha no formulário, lista JSON na base.
 function linhasParaLista(string $texto): array
 {
-    return array_values(array_filter(array_map('trim', explode("\n", $texto))));
+    $lista = [];
+    foreach (explode("\n", $texto) as $linha) {
+        if (trim($linha) !== '') {
+            $lista[] = trim($linha);
+        }
+    }
+    return $lista;
 }
 function jsonParaLinhas(string $json): string
 {
@@ -97,9 +103,9 @@ if ($mostrarFormulario) {
             $erros['tipologia'] = 'Escolha a tipologia.';
         }
 
-        $capacidade = filter_var($dados['capacidade'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 20]]);
+        $capacidade = filter_var($dados['capacidade'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 8]]);
         if ($capacidade === false) {
-            $erros['capacidade'] = 'Indique um número de hóspedes entre 1 e 20.';
+            $erros['capacidade'] = 'Indique um número de hóspedes entre 1 e 8.';
         }
 
         $quartos = filter_var($dados['quartos'], FILTER_VALIDATE_INT, ['options' => ['min_range' => 1, 'max_range' => 10]]);
@@ -110,8 +116,8 @@ if ($mostrarFormulario) {
         $precos = [];
         foreach (['preco_baixa', 'preco_media', 'preco_alta'] as $campo) {
             $precos[$campo] = filter_var(str_replace(',', '.', $dados[$campo]), FILTER_VALIDATE_FLOAT);
-            if ($precos[$campo] === false || $precos[$campo] < 0) {
-                $erros[$campo] = 'Indique um preço válido (ex.: 85 ou 85,50).';
+            if ($precos[$campo] === false || $precos[$campo] <= 0) {
+                $erros[$campo] = 'Indique um preço maior do que 0 (ex.: 85 ou 85,50).';
             }
         }
 
@@ -240,7 +246,7 @@ $classesRotulo = 'mb-1.5 block text-sm text-texto-suave';
 
           <div>
             <label for="capacidade" class="<?= $classesRotulo ?>">Capacidade (hóspedes)</label>
-            <input type="number" id="capacidade" name="capacidade" min="1" max="20" value="<?= htmlspecialchars($dados['capacidade']) ?>"
+            <input type="number" id="capacidade" name="capacidade" min="1" max="8" value="<?= htmlspecialchars($dados['capacidade']) ?>"
                    class="<?= classesCampo(isset($erros['capacidade'])) ?>" <?= ariaErro($erros, 'capacidade') ?>>
             <?= erroCampo($erros, 'capacidade') ?>
           </div>

@@ -4,7 +4,7 @@ require __DIR__ . '/bd/ligacao.php';
 require __DIR__ . '/inc/funcoes.php';
 require __DIR__ . '/email/email.php';
 
-// 1. pesquisa  2. resultados (GET)  3. dados do cliente  4. reserva (POST → PRG)
+// Passos: 1. pesquisa  2. resultados  3. dados do cliente  4. confirmação
 
 // Pesquisa (GET)
 $entrada  = $_GET['check_in'] ?? '';
@@ -22,7 +22,7 @@ $escolhido    = null;
 $confirmacao  = null;
 $dados = ['nome' => '', 'email' => '', 'indicativo' => '+351', 'telefone' => '', 'notas' => '', 'codigo' => ''];
 
-// 4. Reserva (POST)
+// Formulário dos dados do cliente enviado (POST)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     foreach ($dados as $campo => $valor) {
         $dados[$campo] = trim($_POST[$campo] ?? $valor);
@@ -48,7 +48,7 @@ if ($idEscolhido && $erroPesquisa === '' && $entrada !== '') {
     $escolhido = $consulta->fetch() ?: null;
 
     // Confirmar que cabe e que está livre
-    if ($escolhido !== null && $_SERVER['REQUEST_METHOD'] !== 'POST') {
+    if ($escolhido !== null) {
         $consulta = $bd->prepare("SELECT 1 FROM reservas
             WHERE alojamento_id = :id AND estado = 'confirmada' AND check_in < :saida AND check_out > :entrada");
         $consulta->execute(['id' => $escolhido['id'], 'saida' => $saida, 'entrada' => $entrada]);
@@ -60,19 +60,19 @@ if ($idEscolhido && $erroPesquisa === '' && $entrada !== '') {
     }
 }
 
+// Validar os dados e gravar a reserva
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    $telefone = $dados['telefone'] !== '' ? $dados['indicativo'] . ' ' . $dados['telefone'] : '';
+    $telefone     = $dados['telefone'] !== '' ? $dados['indicativo'] . ' ' . $dados['telefone'] : '';
+    $erroTelefone = validarTelefone($dados['indicativo'], $dados['telefone']);
 
     if ($escolhido === null || $erroPesquisa !== '') {
         $erroReserva = $erroPesquisa ?: 'O alojamento escolhido não existe.';
-    } elseif (mb_strlen($dados['nome']) < 3 || mb_strlen($dados['nome']) > 120) {
-        $erroReserva = 'Escreva o nome completo (pelo menos 3 letras).';
-    } elseif (!filter_var($dados['email'], FILTER_VALIDATE_EMAIL)) {
+    } elseif (!preg_match("/^\p{L}+([ '-]\p{L}+)+$/u", $dados['nome']) || mb_strlen($dados['nome']) > 120) {
+        $erroReserva = 'Escreva o nome e o apelido, só com letras.';
+    } elseif (!filter_var($dados['email'], FILTER_VALIDATE_EMAIL) || mb_strlen($dados['email']) > 160) {
         $erroReserva = 'O e-mail indicado não é válido.';
-    } elseif ($dados['telefone'] !== '' && !preg_match('/^[0-9 ]{6,15}$/', $dados['telefone'])) {
-        $erroReserva = 'O telefone só pode ter números (6 a 15).';
-    } elseif ($hospedes > $escolhido['capacidade']) {
-        $erroReserva = 'O alojamento não tem capacidade para tantos hóspedes.';
+    } elseif ($erroTelefone !== '') {
+        $erroReserva = $erroTelefone;
     } else {
         $precoTotal  = calcularTotalPorEpoca($escolhido, $entrada, $saida);
         $codigoUsado = null;
@@ -103,15 +103,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $precoTotal = round($precoTotal - $desconto, 2);
             $referencia = gerarReferencia($bd);
 
-            // Só insere se as datas continuarem livres
-            $inserir = $bd->prepare("INSERT INTO reservas
+            $consulta = $bd->prepare("INSERT INTO reservas
                 (referencia, alojamento_id, nome, email, telefone, check_in, check_out, hospedes, preco_total, codigo, desconto, estado, notas, idioma, criado_em)
-                SELECT :referencia, :alojamento, :nome, :email, :telefone, :entrada, :saida, :hospedes, :preco_total, :codigo, :desconto, 'confirmada', :notas, :idioma, :criado_em
-                WHERE NOT EXISTS (
-                    SELECT 1 FROM reservas
-                    WHERE alojamento_id = :alojamento AND estado = 'confirmada' AND check_in < :saida AND check_out > :entrada
-                )");
-            $inserir->execute([
+                VALUES (:referencia, :alojamento, :nome, :email, :telefone, :entrada, :saida, :hospedes, :preco_total, :codigo, :desconto, 'confirmada', :notas, :idioma, :criado_em)");
+            $consulta->execute([
                 'referencia'  => $referencia,
                 'alojamento'  => $escolhido['id'],
                 'nome'        => $dados['nome'],
@@ -128,39 +123,35 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'criado_em'   => date('c'),
             ]);
 
-            if ($inserir->rowCount() === 0) {
-                $erroReserva = 'O alojamento já está reservado para essas datas.';
-            } else {
-                enviarEmailReserva([
-                    'referencia'  => $referencia,
-                    'nome'        => $dados['nome'],
-                    'email'       => $dados['email'],
-                    'idioma'      => $idioma,
-                    'alojamento'  => $escolhido['nome'],
-                    'check_in'    => $entrada,
-                    'check_out'   => $saida,
-                    'noites'      => calcularNoites($entrada, $saida),
-                    'hospedes'    => $hospedes,
-                    'desconto'    => $desconto,
-                    'preco_total' => $precoTotal,
-                ]);
+            enviarEmailReserva([
+                'referencia'  => $referencia,
+                'nome'        => $dados['nome'],
+                'email'       => $dados['email'],
+                'idioma'      => $idioma,
+                'alojamento'  => $escolhido['nome'],
+                'check_in'    => $entrada,
+                'check_out'   => $saida,
+                'noites'      => calcularNoites($entrada, $saida),
+                'hospedes'    => $hospedes,
+                'desconto'    => $desconto,
+                'preco_total' => $precoTotal,
+            ]);
 
-                // PRG
-                header('Location: reservar.php?confirmada=' . urlencode($referencia));
-                exit;
-            }
+            // PRG
+            header('Location: reservar.php?confirmada=' . urlencode($referencia));
+            exit;
         }
     }
 }
 
-// Confirmação
+// 4. Confirmação (depois de gravar, a página abre com ?confirmada=referência)
 if (isset($_GET['confirmada'])) {
     $consulta = $bd->prepare('SELECT r.*, a.nome AS alojamento_nome FROM reservas r JOIN alojamentos a ON a.id = r.alojamento_id WHERE r.referencia = :referencia');
     $consulta->execute(['referencia' => $_GET['confirmada']]);
     $confirmacao = $consulta->fetch() ?: null;
 }
 
-// 2. Alojamentos livres
+// 2. Resultados: alojamentos livres, do mais pequeno para o maior
 if ($confirmacao === null && $escolhido === null && $entrada !== '' && validarDatas($entrada, $saida) === '') {
     $consulta = $bd->prepare("SELECT * FROM alojamentos
         WHERE capacidade >= :hospedes AND quartos >= :quartos AND arquivado_em IS NULL
@@ -168,7 +159,7 @@ if ($confirmacao === null && $escolhido === null && $entrada !== '' && validarDa
             SELECT alojamento_id FROM reservas
             WHERE estado = 'confirmada' AND check_in < :saida AND check_out > :entrada
         )
-        ORDER BY id");
+        ORDER BY capacidade, nome");
     $consulta->execute(['hospedes' => $hospedes, 'quartos' => $quartos, 'saida' => $saida, 'entrada' => $entrada]);
 
     // Filtro do tipo
@@ -177,6 +168,14 @@ if ($confirmacao === null && $escolhido === null && $entrada !== '' && validarDa
             $resultados[] = $alojamento;
         }
     }
+}
+
+// Veio de "Consultar disponibilidade" de um alojamento: mostra qual é
+$nomeConsultado = '';
+if ($idEscolhido && $entrada === '') {
+    $consulta = $bd->prepare('SELECT nome FROM alojamentos WHERE id = :id AND arquivado_em IS NULL');
+    $consulta->execute(['id' => $idEscolhido]);
+    $nomeConsultado = $consulta->fetchColumn() ?: '';
 }
 
 // Pesquisa atual, para os links
@@ -237,6 +236,7 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
             <h3 class="font-['Georgia',serif] text-xl text-primaria-escura"><?= h($escolhido['nome']) ?></h3>
             <p>De <?= dataCurta($entrada) ?> a <?= dataCurta($saida) ?> · <?= plural(calcularNoites($entrada, $saida), 'noite', 'noites') ?> · <?= plural($hospedes, 'hóspede', 'hóspedes') ?></p>
             <strong>Total: <?= euros(calcularTotalPorEpoca($escolhido, $entrada, $saida)) ?></strong>
+            <p class="text-sm text-texto-suave">Pagamento na totalidade no check-in, em Multibanco ou dinheiro.</p>
           </div>
 
           <form action="reservar.php" method="post" class="flex flex-col gap-4">
@@ -251,8 +251,8 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
 
             <div class="grid gap-1.5">
               <label for="cliente-nome" class="text-sm font-bold text-texto-suave">Nome completo <span class="text-erro" aria-hidden="true">*</span></label>
-              <input type="text" id="cliente-nome" name="nome" value="<?= h($dados['nome']) ?>" placeholder="Ex: Maria Silva" minlength="3" maxlength="120" autocomplete="name" required aria-describedby="ajuda-nome" class="peer w-full border border-borda p-3 transition placeholder:text-texto-suave focus:border-primaria focus:outline-none focus:ring-2 focus:ring-foco [&:user-valid]:border-sucesso [&:user-invalid]:border-erro">
-              <small id="ajuda-nome" class="invisible text-sm text-erro opacity-0 transition-opacity peer-[:user-invalid]:visible peer-[:user-invalid]:opacity-100">Escreva pelo menos 3 letras.</small>
+              <input type="text" id="cliente-nome" name="nome" value="<?= h($dados['nome']) ?>" placeholder="Ex: Maria Silva" pattern="\p{L}+([ '\-]\p{L}+)+" maxlength="120" autocomplete="name" required aria-describedby="ajuda-nome" class="peer w-full border border-borda p-3 transition placeholder:text-texto-suave focus:border-primaria focus:outline-none focus:ring-2 focus:ring-foco [&:user-valid]:border-sucesso [&:user-invalid]:border-erro">
+              <small id="ajuda-nome" class="invisible text-sm text-erro opacity-0 transition-opacity peer-[:user-invalid]:visible peer-[:user-invalid]:opacity-100">Escreva o nome e o apelido, só com letras.</small>
             </div>
 
             <div class="grid gap-1.5">
@@ -266,13 +266,13 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
               <label for="cliente-telefone" class="text-sm font-bold text-texto-suave">Telefone</label>
               <div class="flex min-w-0 gap-2">
                 <select id="cliente-indicativo" name="indicativo" aria-label="Indicativo do país" class="shrink-0 border border-borda bg-white p-3 transition focus:border-primaria focus:outline-none focus:ring-2 focus:ring-foco">
-                  <?php foreach (['PT' => '+351', 'ES' => '+34', 'FR' => '+33', 'GB' => '+44', 'DE' => '+49', 'IT' => '+39', 'NL' => '+31', 'BE' => '+32', 'CH' => '+41', 'LU' => '+352', 'US' => '+1', 'BR' => '+55', 'AO' => '+244'] as $pais => $indicativo): ?>
+                  <?php foreach (INDICATIVOS as $pais => $indicativo): ?>
                     <option value="<?= $indicativo ?>" <?= $dados['indicativo'] === $indicativo ? 'selected' : '' ?>><?= $pais ?> <?= $indicativo ?></option>
                   <?php endforeach; ?>
                 </select>
                 <input type="tel" id="cliente-telefone" name="telefone" value="<?= h($dados['telefone']) ?>" placeholder="912345678" pattern="(9[1236][0-9]{7}|2[0-9]{8})" maxlength="15" inputmode="numeric" autocomplete="tel-national" aria-describedby="ajuda-telefone" class="w-full min-w-0 flex-1 border border-borda p-3 transition placeholder:text-texto-suave focus:border-primaria focus:outline-none focus:ring-2 focus:ring-foco [&:user-valid]:border-sucesso [&:user-invalid]:border-erro">
               </div>
-              <small id="ajuda-telefone" class="invisible text-sm text-erro opacity-0 transition-opacity group-has-[:user-invalid]:visible group-has-[:user-invalid]:opacity-100">Só números, sem o indicativo (ex: 912345678).</small>
+              <small id="ajuda-telefone" class="invisible text-sm text-erro opacity-0 transition-opacity group-has-[:user-invalid]:visible group-has-[:user-invalid]:opacity-100">9 algarismos, a começar por 91, 92, 93, 96 ou 2 (ex: 912345678).</small>
             </div>
 
             <div class="grid gap-1.5">
@@ -305,16 +305,19 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
         <form action="reservar.php" method="get" class="grid gap-5 rounded-3xl border border-borda bg-white p-5 shadow-xl md:grid-cols-2 md:p-9 lg:grid-cols-[1fr_1fr_1fr_1.4fr]">
           <?php if ($idEscolhido && $entrada === ''): ?>
             <input type="hidden" name="alojamento" value="<?= $idEscolhido ?>">
+            <?php if ($nomeConsultado !== ''): ?>
+              <p class="text-sm text-texto-suave md:col-span-full">A consultar a disponibilidade de <strong class="text-primaria-escura"><?= h($nomeConsultado) ?></strong></p>
+            <?php endif; ?>
           <?php endif; ?>
 
           <div class="flex flex-col gap-2.5">
             <label for="check-in" class="text-xs tracking-[0.3em] text-texto-suave">CHECK-IN</label>
-            <input type="date" id="check-in" name="check_in" value="<?= h($entrada) ?>" min="<?= date('Y-m-d') ?>" required class="<?= $classeCampo ?>">
+            <input type="date" id="check-in" name="check_in" value="<?= h($entrada) ?>" min="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d', strtotime('+1 year')) ?>" required class="<?= $classeCampo ?>">
           </div>
 
           <div class="flex flex-col gap-2.5">
             <label for="check-out" class="text-xs tracking-[0.3em] text-texto-suave">CHECK-OUT</label>
-            <input type="date" id="check-out" name="check_out" value="<?= h($saida) ?>" min="<?= date('Y-m-d') ?>" required class="<?= $classeCampo ?>">
+            <input type="date" id="check-out" name="check_out" value="<?= h($saida) ?>" min="<?= date('Y-m-d') ?>" max="<?= date('Y-m-d', strtotime('+1 year')) ?>" required class="<?= $classeCampo ?>">
           </div>
 
           <div class="flex flex-col gap-2.5">

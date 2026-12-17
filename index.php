@@ -39,7 +39,7 @@ require __DIR__ . '/inc/cabecalho.php';
     </section>
 
     <!-- Experiência -->
-    <section id="experiencia" class="grid border-t border-borda md:grid-cols-2">
+    <section class="grid border-t border-borda md:grid-cols-2">
       <img src="imagens/geral/imagem_2.jpg" alt="Vista da Nazaré" width="1200" height="1680" loading="lazy" class="order-last aspect-[4/3] w-full object-cover object-bottom md:order-first md:h-full">
       <div class="flex flex-col justify-center px-6 py-12 md:px-10 lg:px-12 xl:px-16 2xl:px-20">
         <p class="mb-6 text-xs tracking-[0.25em] text-primaria">A EXPERIÊNCIA</p>
@@ -66,7 +66,7 @@ require __DIR__ . '/inc/cabecalho.php';
     </section>
 
     <!-- Nazaré -->
-    <section id="nazare" class="grid border-t border-borda md:grid-cols-2">
+    <section class="grid border-t border-borda md:grid-cols-2">
       <div class="flex flex-col justify-center px-6 py-12 md:px-10 lg:px-12 xl:px-16 2xl:px-20">
         <p class="mb-6 text-xs tracking-[0.25em] text-primaria">A NAZARÉ</p>
         <h2 class="mb-8 whitespace-pre-line font-['Georgia',serif] text-4xl leading-tight text-primaria-escura lg:text-5xl lg:leading-none">Entre o mar, a tradição e a história.</h2>

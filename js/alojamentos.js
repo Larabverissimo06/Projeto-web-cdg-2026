@@ -20,9 +20,12 @@ function filtrar() {
   });
 
   cartoes.forEach((cartao) => {
-    const mostrar = filtro === 'favoritos'
-      ? favoritos.tem(cartao.dataset.id)
-      : filtro === 'todos' || cartao.dataset.tipologia === filtro;
+    let mostrar;
+    if (filtro === 'favoritos') {
+      mostrar = eFavorito(cartao.dataset.id);
+    } else {
+      mostrar = filtro === 'todos' || cartao.dataset.tipologia === filtro;
+    }
 
     cartao.classList.toggle('hidden', !mostrar);
     if (mostrar) visiveis++;
@@ -32,9 +35,11 @@ function filtrar() {
   cartaoEspacos.classList.toggle('hidden', filtro !== 'Quarto');
   cartaoEspacos.classList.toggle('flex', filtro === 'Quarto');
 
-  mensagem.textContent = traduzir(filtro === 'favoritos'
-    ? 'Ainda não tem favoritos. Toque no coração de um alojamento para o guardar.'
-    : 'Não há alojamentos deste tipo.');
+  if (filtro === 'favoritos') {
+    mensagem.textContent = traduzir('Ainda não tem favoritos. Toque no coração de um alojamento para o guardar.');
+  } else {
+    mensagem.textContent = traduzir('Não há alojamentos deste tipo.');
+  }
   mensagem.hidden = visiveis > 0;
 }
 

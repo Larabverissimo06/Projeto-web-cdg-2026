@@ -40,20 +40,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($classificacao === false) {
         $erroAvaliacao = 'Escolha de 1 a 5 estrelas.';
-    } elseif (mb_strlen($nome) < 2 || mb_strlen($nome) > 60) {
-        $erroAvaliacao = 'Escreva o seu nome (2 a 60 caracteres).';
+    } elseif (!preg_match("/^\p{L}+([ '-]\p{L}+)*$/u", $nome) || mb_strlen($nome) < 2 || mb_strlen($nome) > 60) {
+        $erroAvaliacao = 'Escreva o seu nome, só com letras (2 a 60).';
     } elseif (mb_strlen($comentario) > 1000) {
         $erroAvaliacao = 'O comentário tem no máximo 1000 caracteres.';
     } else {
-        $bd->prepare('INSERT INTO avaliacoes (alojamento_id, nome, classificacao, comentario, criado_em)
-                      VALUES (:alojamento, :nome, :classificacao, :comentario, :criado_em)')
-           ->execute([
-               'alojamento'    => $alojamento['id'],
-               'nome'          => $nome,
-               'classificacao' => $classificacao,
-               'comentario'    => $comentario,
-               'criado_em'     => date('c'),
-           ]);
+        $consulta = $bd->prepare('INSERT INTO avaliacoes (alojamento_id, nome, classificacao, comentario, criado_em)
+                                 VALUES (:alojamento, :nome, :classificacao, :comentario, :criado_em)');
+        $consulta->execute([
+            'alojamento'    => $alojamento['id'],
+            'nome'          => $nome,
+            'classificacao' => $classificacao,
+            'comentario'    => $comentario,
+            'criado_em'     => date('c'),
+        ]);
 
         header('Location: alojamento.php?id=' . $alojamento['id'] . '&avaliado=1#avaliar');
         exit;
@@ -61,7 +61,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 
 // Fotografias, datas já reservadas e avaliações deste alojamento
-$consulta = $bd->prepare('SELECT caminho, divisao FROM fotografias_alojamento WHERE alojamento_id = :id ORDER BY ordem, id');
+$consulta = $bd->prepare('SELECT caminho FROM fotografias_alojamento WHERE alojamento_id = :id ORDER BY ordem, id');
 $consulta->execute(['id' => $alojamento['id']]);
 $fotografias = $consulta->fetchAll();
 
@@ -74,15 +74,27 @@ $ocupacao = $consulta->fetchAll();
 $consulta = $bd->prepare('SELECT nome, classificacao, comentario, criado_em FROM avaliacoes WHERE alojamento_id = :id ORDER BY id DESC');
 $consulta->execute(['id' => $alojamento['id']]);
 $avaliacoes = $consulta->fetchAll();
-$media = count($avaliacoes) > 0 ? round(array_sum(array_column($avaliacoes, 'classificacao')) / count($avaliacoes), 1) : 0;
+
+// Média das avaliações
+$soma = 0;
+foreach ($avaliacoes as $avaliacao) {
+    $soma += $avaliacao['classificacao'];
+}
+$media = count($avaliacoes) > 0 ? round($soma / count($avaliacoes), 1) : 0;
 
 // Preço mais baixo: o da época baixa
 $precoDesde = $alojamento['preco_baixa'] ?? $alojamento['preco_noite'];
 
 // Veio da pesquisa do Reservar: mantém as datas
-$pesquisa = array_intersect_key($_GET, array_flip(['check_in', 'check_out', 'adultos', 'criancas', 'quartos']));
+$pesquisa = [];
+foreach (['check_in', 'check_out', 'adultos', 'criancas', 'quartos'] as $campo) {
+    if (isset($_GET[$campo])) {
+        $pesquisa[$campo] = $_GET[$campo];
+    }
+}
 $veioDaPesquisa = isset($pesquisa['check_in'], $pesquisa['check_out']);
 
+// Capa: a imagem principal ou, se não houver, a primeira fotografia
 $capa = ltrim($alojamento['imagem'] ?: ($fotografias[0]['caminho'] ?? ''), '/');
 
 $titulo      = $alojamento['nome'] . ' | Apartamentos 7 Saias';
@@ -122,10 +134,9 @@ require __DIR__ . '/inc/cabecalho.php';
       </div>
 
       <div id="galeria-fotografias" class="grid gap-2.5 sm:grid-cols-2 md:gap-4 lg:grid-cols-3 xl:grid-cols-4">
-        <?php foreach ($fotografias as $foto): ?>
-          <button type="button" data-src="<?= h(ltrim($foto['caminho'], '/')) ?>" data-legenda="<?= h($foto['divisao']) ?>" aria-label="Ampliar <?= h($foto['divisao']) ?>" class="group relative cursor-zoom-in overflow-hidden rounded-md bg-borda">
-            <img src="<?= h(ltrim($foto['caminho'], '/')) ?>" alt="<?= h($foto['divisao'] . ' - ' . $alojamento['nome']) ?>" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105">
-            <span class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/55 to-transparent px-3.5 pb-3 pt-7 text-left text-sm text-white transition-opacity md:opacity-0 md:group-hover:opacity-100 md:group-focus-visible:opacity-100"><?= h($foto['divisao']) ?></span>
+        <?php foreach ($fotografias as $n => $foto): ?>
+          <button type="button" data-src="<?= h(ltrim($foto['caminho'], '/')) ?>" aria-label="Ampliar a fotografia <?= $n + 1 ?>" class="group relative cursor-zoom-in overflow-hidden rounded-md bg-borda">
+            <img src="<?= h(ltrim($foto['caminho'], '/')) ?>" alt="<?= h($alojamento['nome']) ?> - fotografia <?= $n + 1 ?>" width="800" height="600" loading="lazy" class="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-105">
           </button>
         <?php endforeach; ?>
       </div>
@@ -227,7 +238,7 @@ require __DIR__ . '/inc/cabecalho.php';
           </div>
 
           <label for="nome-avaliacao" class="mb-1.5 block text-sm text-texto-suave">Nome *</label>
-          <input type="text" id="nome-avaliacao" name="nome" minlength="2" maxlength="60" required value="<?= h($nome) ?>" class="mb-3 block w-full rounded-md border border-borda bg-fundo-alt px-3.5 py-3 text-base focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-primaria-escura">
+          <input type="text" id="nome-avaliacao" name="nome" pattern="\p{L}+([ '\-]\p{L}+)*" minlength="2" maxlength="60" required value="<?= h($nome) ?>" class="mb-3 block w-full rounded-md border border-borda bg-fundo-alt px-3.5 py-3 text-base focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-primaria-escura">
 
           <label for="comentario-avaliacao" class="mb-1.5 block text-sm text-texto-suave">Comentário (opcional)</label>
           <textarea id="comentario-avaliacao" name="comentario" rows="4" maxlength="1000" class="block w-full resize-y rounded-md border border-borda bg-fundo-alt px-3.5 py-3 text-base focus:outline focus:outline-2 focus:outline-offset-2 focus:outline-primaria-escura"><?= h($comentario) ?></textarea>
@@ -288,7 +299,7 @@ require __DIR__ . '/inc/cabecalho.php';
     <button type="button" id="visualizador-fechar" class="absolute right-7 top-5 text-white" aria-label="Fechar"><span class="icone icone-fechar size-10" aria-hidden="true"></span></button>
     <button type="button" id="visualizador-anterior" class="absolute left-2 top-1/2 -translate-y-1/2 px-5 py-3 text-white" aria-label="Fotografia anterior"><span class="icone icone-anterior size-12" aria-hidden="true"></span></button>
     <figure class="max-w-[90vw] text-center text-white">
-      <img id="visualizador-imagem" src="" alt="" class="mx-auto max-h-[82vh] max-w-full">
+      <img id="visualizador-imagem" src="<?= h($capa) ?>" alt="<?= h($alojamento['nome']) ?>" class="mx-auto max-h-[82vh] max-w-full">
       <figcaption id="visualizador-legenda" class="mt-3.5 text-base tracking-wide"></figcaption>
     </figure>
     <button type="button" id="visualizador-seguinte" class="absolute right-2 top-1/2 -translate-y-1/2 px-5 py-3 text-white" aria-label="Fotografia seguinte"><span class="icone icone-seguinte size-12" aria-hidden="true"></span></button>

@@ -29,7 +29,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $erroBd === '') {
         if ($nome === false || ($_POST['acao'] ?? '') !== 'apagar') {
             $_SESSION['flash_erro'] = 'Avaliação não encontrada. Pode já ter sido apagada.';
         } else {
-            $bd->prepare('DELETE FROM avaliacoes WHERE id = :id')->execute(['id' => $id]);
+            $consulta = $bd->prepare('DELETE FROM avaliacoes WHERE id = :id');
+            $consulta->execute(['id' => $id]);
             $_SESSION['flash'] = 'Avaliação de ' . $nome . ' apagada.';
         }
     } catch (PDOException $e) {

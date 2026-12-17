@@ -6,12 +6,9 @@ const legenda = document.querySelector('#visualizador-legenda');
 let atual = 0;
 
 function mostrarFotografia() {
-  const fotografia = fotografias[atual];
-  const texto = traduzir(fotografia.dataset.legenda);
-
-  imagemGrande.src = fotografia.dataset.src;
-  imagemGrande.alt = texto;
-  legenda.textContent = texto + ' - ' + (atual + 1) + ' / ' + fotografias.length;
+  imagemGrande.src = fotografias[atual].dataset.src;
+  imagemGrande.alt = fotografias[atual].querySelector('img').alt;
+  legenda.textContent = (atual + 1) + ' / ' + fotografias.length;
 }
 
 function abrir(indice) {

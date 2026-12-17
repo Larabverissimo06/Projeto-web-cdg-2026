@@ -8,6 +8,9 @@ const MAXIMO_PESSOAS = ['Quarto' => 4, 'T1' => 4, 'T2' => 6, 'T3' => 8, 'T4' => 
 
 const DESCONTO_HABITUAL = 10; // % para clientes que já reservaram
 
+const INDICATIVOS = ['PT' => '+351', 'ES' => '+34', 'FR' => '+33', 'GB' => '+44', 'DE' => '+49', 'IT' => '+39', 'NL' => '+31',
+                     'BE' => '+32', 'CH' => '+41', 'LU' => '+352', 'US' => '+1', 'BR' => '+55', 'AO' => '+244'];
+
 // Texto seguro no HTML
 function h($texto) {
     return htmlspecialchars((string) $texto, ENT_QUOTES, 'UTF-8');
@@ -37,6 +40,31 @@ function validarDatas($entrada, $saida) {
     if ($entrada < date('Y-m-d')) {
         return 'A data de entrada não pode ser anterior a hoje.';
     }
+    if ($saida > date('Y-m-d', strtotime('+1 year'))) {
+        return 'Só é possível reservar até um ano de antecedência.';
+    }
+    return '';
+}
+
+// Devolve o erro, ou '' se o telefone estiver certo (o telefone é opcional)
+function validarTelefone($indicativo, $telefone) {
+    $numeros = str_replace(' ', '', $telefone);
+
+    if ($numeros === '') {
+        return '';
+    }
+    if (!in_array($indicativo, INDICATIVOS, true)) {
+        return 'Escolha o indicativo do país.';
+    }
+    if (preg_match('/^(\d)\1+$/', $numeros)) {
+        return 'Indique um número de telefone verdadeiro.';
+    }
+    if ($indicativo === '+351' && !preg_match('/^(9[1236]\d{7}|2\d{8})$/', $numeros)) {
+        return 'O número português tem 9 algarismos e começa por 91, 92, 93, 96 ou 2.';
+    }
+    if (!preg_match('/^\d{6,15}$/', $numeros)) {
+        return 'O telefone tem de ter entre 6 e 15 algarismos.';
+    }
     return '';
 }
 
@@ -50,7 +78,7 @@ function epocaDoMes($mes) {
     return 'baixa';
 }
 
-// Soma o preço de cada noite conforme a época (em cêntimos)
+// Soma o preço de cada noite conforme a época
 function calcularTotalPorEpoca($alojamento, $entrada, $saida) {
     $precos = [
         'baixa' => $alojamento['preco_baixa'] ?? $alojamento['preco_noite'],
@@ -60,13 +88,13 @@ function calcularTotalPorEpoca($alojamento, $entrada, $saida) {
 
     $data = new DateTime($entrada);
     $fim = new DateTime($saida);
-    $centimos = 0;
+    $total = 0;
 
     while ($data < $fim) {
-        $centimos += round($precos[epocaDoMes((int) $data->format('n'))] * 100);
+        $total += $precos[epocaDoMes((int) $data->format('n'))];
         $data->modify('+1 day');
     }
-    return $centimos / 100;
+    return round($total, 2);
 }
 
 // Lista guardada em JSON

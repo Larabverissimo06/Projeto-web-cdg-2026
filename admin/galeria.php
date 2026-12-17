@@ -120,14 +120,15 @@ if ($alojamento !== null && $_SERVER['REQUEST_METHOD'] === 'POST') {
                 $_SESSION['flash_erro'] = 'Fotografia não encontrada. Pode já ter sido apagada.';
             } else {
                 $bd->beginTransaction();
-                $bd->prepare('DELETE FROM fotografias_alojamento WHERE id = :foto')->execute(['foto' => $fotoId]);
+                $consulta = $bd->prepare('DELETE FROM fotografias_alojamento WHERE id = :foto');
+                $consulta->execute(['foto' => $fotoId]);
 
                 // Se era a capa, passa a ser a primeira que sobrar.
                 if ($caminho === $alojamento['imagem']) {
-                    $bd->prepare("UPDATE alojamentos SET imagem = COALESCE(
-                                     (SELECT caminho FROM fotografias_alojamento WHERE alojamento_id = :id ORDER BY ordem LIMIT 1), '')
-                                  WHERE id = :id")
-                       ->execute(['id' => $alojamento['id']]);
+                    $consulta = $bd->prepare("UPDATE alojamentos SET imagem = COALESCE(
+                                                (SELECT caminho FROM fotografias_alojamento WHERE alojamento_id = :id ORDER BY ordem LIMIT 1), '')
+                                             WHERE id = :id");
+                    $consulta->execute(['id' => $alojamento['id']]);
                 }
                 $bd->commit();
 

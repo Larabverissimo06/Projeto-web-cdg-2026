@@ -46,18 +46,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $erroBd === '') {
             $data = DateTime::createFromFormat('!Y-m-d', $novo['valido_ate']);
             if ($novo['valido_ate'] !== '' && ($data === false || $data->format('Y-m-d') !== $novo['valido_ate'])) {
                 $erros['valido_ate'] = 'A data de validade não é válida.';
+            } elseif ($novo['valido_ate'] !== '' && $novo['valido_ate'] < date('Y-m-d')) {
+                $erros['valido_ate'] = 'A data de validade já passou.';
             }
 
             // Com erros, a página mostra o formulário outra vez com eles.
             if (count($erros) === 0) {
-                $bd->prepare('INSERT INTO codigos (codigo, percentagem, valido_ate, ativo, criado_em)
-                              VALUES (:codigo, :percentagem, :valido_ate, 1, :criado_em)')
-                   ->execute([
-                       'codigo'      => $novo['codigo'],
-                       'percentagem' => $percentagem,
-                       'valido_ate'  => $novo['valido_ate'] ?: null,
-                       'criado_em'   => date('c'),
-                   ]);
+                $consulta = $bd->prepare('INSERT INTO codigos (codigo, percentagem, valido_ate, ativo, criado_em)
+                                         VALUES (:codigo, :percentagem, :valido_ate, 1, :criado_em)');
+                $consulta->execute([
+                    'codigo'      => $novo['codigo'],
+                    'percentagem' => $percentagem,
+                    'valido_ate'  => $novo['valido_ate'] ?: null,
+                    'criado_em'   => date('c'),
+                ]);
                 $_SESSION['flash'] = 'Código ' . $novo['codigo'] . ' criado.';
                 header('Location: codigos.php');
                 exit;
@@ -72,11 +74,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $erroBd === '') {
             if ($codigo === false) {
                 $_SESSION['flash_erro'] = 'Código não encontrado. Pode já ter sido apagado.';
             } elseif ($acao === 'ativar' || $acao === 'desativar') {
-                $bd->prepare('UPDATE codigos SET ativo = :ativo WHERE id = :id')
-                   ->execute(['ativo' => $acao === 'ativar' ? 1 : 0, 'id' => $id]);
+                $consulta = $bd->prepare('UPDATE codigos SET ativo = :ativo WHERE id = :id');
+                $consulta->execute(['ativo' => $acao === 'ativar' ? 1 : 0, 'id' => $id]);
                 $_SESSION['flash'] = 'Código ' . $codigo['codigo'] . ($acao === 'ativar' ? ' ativado.' : ' desativado.');
             } elseif ($acao === 'apagar') {
-                $bd->prepare('DELETE FROM codigos WHERE id = :id')->execute(['id' => $id]);
+                $consulta = $bd->prepare('DELETE FROM codigos WHERE id = :id');
+                $consulta->execute(['id' => $id]);
                 $_SESSION['flash'] = 'Código ' . $codigo['codigo'] . ' apagado.';
             }
 
@@ -145,7 +148,7 @@ function classesCampo(bool $temErro): string
 
           <div class="flex flex-col gap-1.5">
             <label for="valido_ate">Válido até (opcional)</label>
-            <input type="date" id="valido_ate" name="valido_ate" value="<?= htmlspecialchars($novo['valido_ate']) ?>"
+            <input type="date" id="valido_ate" name="valido_ate" min="<?= date('Y-m-d') ?>" value="<?= htmlspecialchars($novo['valido_ate']) ?>"
                    class="<?= classesCampo(isset($erros['valido_ate'])) ?>" <?= isset($erros['valido_ate']) ? 'aria-invalid="true" aria-describedby="erro-valido_ate"' : '' ?>>
             <?php if (isset($erros['valido_ate'])): ?><p id="erro-valido_ate" class="max-w-56 text-erro-escuro"><?= htmlspecialchars($erros['valido_ate']) ?></p><?php endif; ?>
           </div>

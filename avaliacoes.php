@@ -9,14 +9,15 @@ $avaliacoes = $bd->query('SELECT v.*, a.nome AS alojamento_nome
     JOIN alojamentos a ON a.id = v.alojamento_id
     ORDER BY v.id DESC')->fetchAll();
 
+// Média e quantas há de cada número de estrelas
 $total = count($avaliacoes);
-$media = $total > 0 ? array_sum(array_column($avaliacoes, 'classificacao')) / $total : 0;
-
-// Quantas há de cada número de estrelas
+$soma  = 0;
 $porEstrelas = [5 => 0, 4 => 0, 3 => 0, 2 => 0, 1 => 0];
 foreach ($avaliacoes as $avaliacao) {
+    $soma += $avaliacao['classificacao'];
     $porEstrelas[$avaliacao['classificacao']]++;
 }
+$media = $total > 0 ? $soma / $total : 0;
 
 $titulo      = 'Avaliações | Apartamentos 7 Saias';
 $descricao   = 'O que dizem os hóspedes que já ficaram nos Apartamentos 7 Saias.';

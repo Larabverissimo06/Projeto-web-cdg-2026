@@ -21,21 +21,37 @@ try {
     $erroBd = 'Não foi possível ler a base de dados. ' . $e->getMessage();
 }
 
-$anos = array_unique(array_map(fn($r) => substr($r['check_in'], 0, 4), $reservas));
+// Anos com reservas (para escolher o período)
+$anos = [];
+foreach ($reservas as $r) {
+    $anos[] = substr($r['check_in'], 0, 4);
+}
+$anos = array_unique($anos);
 rsort($anos);
 $ano = $_GET['ano'] ?? '';
 if (!in_array($ano, $anos, true)) {
     $ano = '';
 }
 
-$doPeriodo   = array_filter($reservas, fn($r) => $ano === '' || str_starts_with($r['check_in'], $ano));
-$confirmadas = array_filter($doPeriodo, fn($r) => $r['estado'] === 'confirmada');
-$canceladas  = count($doPeriodo) - count($confirmadas);
+// Reservas do ano escolhido (ou de todos)
+$doPeriodo   = [];
+$confirmadas = [];
+foreach ($reservas as $r) {
+    if ($ano !== '' && substr($r['check_in'], 0, 4) !== $ano) {
+        continue;
+    }
+    $doPeriodo[] = $r;
+    if ($r['estado'] === 'confirmada') {
+        $confirmadas[] = $r;
+    }
+}
+$canceladas = count($doPeriodo) - count($confirmadas);
 
-$receita = array_sum(array_column($confirmadas, 'preco_total'));
+$receita = 0;
 $noites  = 0;
 foreach ($confirmadas as $r) {
-    $noites += (int) round((strtotime($r['check_out']) - strtotime($r['check_in'])) / 86400);
+    $receita += $r['preco_total'];
+    $noites  += (int) round((strtotime($r['check_out']) - strtotime($r['check_in'])) / 86400);
 }
 $notaMedia = count($avaliacoes) > 0 ? array_sum($avaliacoes) / count($avaliacoes) : 0;
 

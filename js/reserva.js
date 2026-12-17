@@ -90,7 +90,7 @@ if (indicativo) {
     telefone.placeholder = portugal ? '912345678' : '';
     telefone.pattern = portugal ? '(9[1236][0-9]{7}|2[0-9]{8})' : '[0-9 ]{6,15}';
     ajudaTelefone.textContent = traduzir(portugal
-      ? 'Só números, sem o indicativo (ex: 912345678).'
+      ? '9 algarismos, a começar por 91, 92, 93, 96 ou 2 (ex: 912345678).'
       : 'Só números, entre 6 e 15 algarismos.');
   });
 }

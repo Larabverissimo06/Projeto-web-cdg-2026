@@ -42,7 +42,7 @@ $menu = [
   <a href="#conteudo" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:bg-primaria focus:px-4 focus:py-2 focus:text-white">Saltar para o conteúdo</a>
 
   <header class="<?= $claro ? 'relative text-primaria-escura' : 'absolute inset-x-0 top-0 text-white' ?> z-40">
-    <nav aria-label="Principal" class="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-6 py-6 lg:px-8 lg:py-8 xl:px-12">
+    <nav aria-label="Principal" class="mx-auto flex max-w-screen-2xl flex-wrap items-center justify-between gap-x-6 gap-y-4 lg:gap-x-4 xl:gap-x-6 px-6 py-6 lg:px-8 lg:py-8 xl:px-12">
       <a href="index.php" class="logo">
         <?php if ($claro): ?>
           <img src="imagens/geral/logo_azul.svg" alt="Apartamentos 7 Saias" width="255" height="212" class="w-20 lg:w-28">
@@ -51,7 +51,7 @@ $menu = [
         <?php endif; ?>
       </a>
 
-      <div class="flex items-center gap-3 lg:order-last lg:gap-4 xl:gap-6">
+      <div class="flex items-center gap-3 lg:order-last lg:gap-3 xl:gap-6">
         <?php if ($paginaAtual === 'reservar'): ?>
           <a href="reservar.php" aria-current="page" class="border <?= $corDestaque ?> px-4 py-2.5 text-xs uppercase tracking-widest lg:px-6 lg:py-3">Reservar</a>
         <?php else: ?>
@@ -71,13 +71,13 @@ $menu = [
         </button>
       </div>
 
-      <ul id="menu-principal" class="hidden fixed inset-0 -z-10 flex-col justify-center gap-2 <?= $claro ? 'bg-fundo' : 'bg-primaria-escura' ?> px-8 text-lg uppercase tracking-widest lg:static lg:z-auto lg:flex lg:w-auto lg:flex-row lg:gap-5 min-[1100px]:gap-8 xl:gap-12 lg:bg-transparent lg:p-0 lg:text-sm">
-        <?php foreach ($menu as $chave => [$endereco, $nome]): ?>
+      <ul id="menu-principal" class="hidden fixed inset-0 -z-10 flex-col justify-center gap-2 <?= $claro ? 'bg-fundo' : 'bg-primaria-escura' ?> px-8 text-lg uppercase tracking-widest lg:static lg:z-auto lg:flex lg:w-auto lg:flex-row lg:gap-3 min-[1100px]:gap-8 xl:gap-12 lg:bg-transparent lg:p-0 lg:text-sm">
+        <?php foreach ($menu as $chave => [$endereco, $nomePagina]): ?>
           <li>
             <?php if ($chave === $paginaAtual): ?>
-              <a href="<?= $endereco ?>" aria-current="page" class="border-b-2 <?= $corDestaque ?> py-2 lg:py-1"><?= $nome ?></a>
+              <a href="<?= $endereco ?>" aria-current="page" class="border-b-2 <?= $corDestaque ?> py-2 lg:py-1"><?= $nomePagina ?></a>
             <?php else: ?>
-              <a href="<?= $endereco ?>" class="border-b-2 border-transparent py-2 transition-colors <?= $claro ? 'hover:text-acento' : 'hover:text-acento-claro' ?> lg:py-1"><?= $nome ?></a>
+              <a href="<?= $endereco ?>" class="border-b-2 border-transparent py-2 transition-colors <?= $claro ? 'hover:text-acento' : 'hover:text-acento-claro' ?> lg:py-1"><?= $nomePagina ?></a>
             <?php endif; ?>
           </li>
         <?php endforeach; ?>

@@ -3,8 +3,8 @@
 require __DIR__ . '/bd/ligacao.php';
 require __DIR__ . '/inc/funcoes.php';
 
-// Alojamentos ativos (sem os arquivados)
-$alojamentos = $bd->query('SELECT * FROM alojamentos WHERE arquivado_em IS NULL ORDER BY id')->fetchAll();
+// Alojamentos ativos (sem os arquivados): primeiro os quartos, depois T1 a T4
+$alojamentos = $bd->query('SELECT * FROM alojamentos WHERE arquivado_em IS NULL ORDER BY tipologia, nome')->fetchAll();
 
 $titulo      = 'Alojamentos | Apartamentos 7 Saias';
 $descricao   = 'Quartos e apartamentos T1 a T4 na Nazaré, com preços, fotografias e disponibilidade.';

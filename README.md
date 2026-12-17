@@ -33,6 +33,8 @@ Depois abrir http://localhost:8000 (a administração está em http://localhost:
 
 A base de dados está em `bd/reservas.db`. Para a criar de novo: `php bd/criar-bd.php`.
 
+O e-mail de confirmação precisa do ficheiro `email/email-config.php` (palavra-passe do Gmail), que não está no GitHub. Sem ele, a reserva faz-se na mesma, mas o e-mail não é enviado.
+
 ## Pastas
 
 - `bd/` base de dados

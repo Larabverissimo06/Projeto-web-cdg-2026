@@ -65,8 +65,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $erroBd === '') {
 
             // Primeiro as fotografias (FOREIGN KEY).
             $bd->beginTransaction();
-            $bd->prepare('DELETE FROM fotografias_alojamento WHERE alojamento_id = :id')->execute(['id' => $id]);
-            $bd->prepare('DELETE FROM alojamentos WHERE id = :id')->execute(['id' => $id]);
+            $consulta = $bd->prepare('DELETE FROM fotografias_alojamento WHERE alojamento_id = :id');
+            $consulta->execute(['id' => $id]);
+            $consulta = $bd->prepare('DELETE FROM alojamentos WHERE id = :id');
+            $consulta->execute(['id' => $id]);
             $bd->commit();
 
             foreach ($caminhos as $caminho) {
@@ -106,7 +108,12 @@ if ($erroBd === '') {
     }
 }
 
-$totalArquivados = count(array_filter($alojamentos, fn($a) => $a['arquivado_em'] !== null));
+$totalArquivados = 0;
+foreach ($alojamentos as $a) {
+    if ($a['arquivado_em'] !== null) {
+        $totalArquivados++;
+    }
+}
 $totalAtivos     = count($alojamentos) - $totalArquivados;
 
 $jaMostrouSeparador = false;
