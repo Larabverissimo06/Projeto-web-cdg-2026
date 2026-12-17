@@ -97,6 +97,7 @@ function enviarEmailReserva($r) {
         'referencia' => 'Booking reference', 'alojamento' => 'Accommodation', 'entrada' => 'Check-in',
         'saida' => 'Check-out', 'noites' => 'Nights', 'hospedes' => 'Guests', 'desconto' => 'Discount', 'total' => 'Total',
         'pagamento' => 'Payment', 'pagamento_valor' => 'Full amount at check-in (Multibanco or cash)',
+        'cancelamento' => 'Cancellation', 'cancelamento_valor' => 'Free of charge up to 7 days before arrival',
         'rececao_titulo' => 'Where to go when you arrive',
         'rececao' => 'Our reception is at Edifício Alimentícia, Av. do Município 4, 2450-108 Nazaré, behind the Nazaré Cultural Centre. Check-in from 14:00, check-out until 11:00.',
         'duvidas' => 'Any questions? Reply to this e-mail or call +351 965 214 539.',
@@ -108,6 +109,7 @@ function enviarEmailReserva($r) {
         'referencia' => 'Referência da reserva', 'alojamento' => 'Alojamento', 'entrada' => 'Entrada',
         'saida' => 'Saída', 'noites' => 'Noites', 'hospedes' => 'Hóspedes', 'desconto' => 'Desconto', 'total' => 'Total',
         'pagamento' => 'Pagamento', 'pagamento_valor' => 'Na totalidade, no check-in (Multibanco ou dinheiro)',
+        'cancelamento' => 'Cancelamento', 'cancelamento_valor' => 'Sem custos até 7 dias antes da chegada',
         'rececao_titulo' => 'Onde se dirigir ao chegar',
         'rececao' => 'A nossa receção fica no Edifício Alimentícia, Av. do Município 4, 2450-108 Nazaré, por trás do Centro Cultural da Nazaré. Check-in a partir das 14h00, check-out até às 11h00.',
         'duvidas' => 'Alguma dúvida? Responda a este e-mail ou ligue para +351 965 214 539.',
@@ -129,6 +131,7 @@ function enviarEmailReserva($r) {
 
     $linhas[] = [$tx['total'], eurosEmail($r['preco_total'])];
     $linhas[] = [$tx['pagamento'], $tx['pagamento_valor']];
+    $linhas[] = [$tx['cancelamento'], $tx['cancelamento_valor']];
 
     $conteudo = paragrafoEmail($tx['intro'])
         . tabelaEmail($linhas)

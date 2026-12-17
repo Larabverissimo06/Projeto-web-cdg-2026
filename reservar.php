@@ -216,6 +216,7 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
             <p class="text-sucesso-escuro"><?= $confirmacao['codigo'] === 'CLIENTE HABITUAL' ? 'Desconto de cliente habitual' : 'Desconto ' . h($confirmacao['codigo']) ?>: −<?= euros($confirmacao['desconto']) ?></p>
           <?php endif; ?>
           <strong>Total: <?= euros($confirmacao['preco_total']) ?></strong>
+          <p>Pagamento na totalidade no check-in, em Multibanco ou dinheiro.</p>
           <p class="text-sm text-texto-suave">Enviámos os dados da reserva para <?= h($confirmacao['email']) ?>.</p>
           <div class="mt-3 flex flex-wrap items-center justify-center gap-3">
             <a href="reservar.php" class="<?= $classeBotao ?>">NOVA RESERVA</a>

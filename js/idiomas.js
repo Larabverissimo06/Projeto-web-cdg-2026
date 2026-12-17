@@ -194,6 +194,7 @@ const EN = {
   "CONFIRMAR RESERVA": "CONFIRM BOOKING",
   "RESERVA CONFIRMADA": "BOOKING CONFIRMED",
   "Desconto de cliente habitual": "Returning guest discount",
+  "Pagamento na totalidade no check-in, em Multibanco ou dinheiro.": "Full payment at check-in, by card (Multibanco) or cash.",
   "NOVA RESERVA": "NEW BOOKING",
   "VOLTAR AO INÍCIO": "BACK TO HOME",
   "Selecione datas de entrada e saída válidas.": "Please select valid check-in and check-out dates.",
