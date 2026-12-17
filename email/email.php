@@ -85,7 +85,7 @@ function paragrafoEmail($texto) {
     return '<p style="color:#444;line-height:1.6;">' . h($texto) . '</p>';
 }
 
-// ---------- RESERVA CONFIRMADA ----------
+// E-mail da reserva confirmada
 
 function enviarEmailReserva($r) {
     $en = $r['idioma'] === 'en';
@@ -140,7 +140,7 @@ function enviarEmailReserva($r) {
     return enviarEmail($r['email'], $r['nome'], $tx['assunto'], moldeEmail($tx['ola'], $conteudo));
 }
 
-// ---------- RESERVA CANCELADA ----------
+// E-mail da reserva cancelada
 
 function enviarEmailCancelamento($r) {
     $en = ($r['idioma'] ?? 'pt') === 'en';

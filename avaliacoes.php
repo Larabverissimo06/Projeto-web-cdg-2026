@@ -36,7 +36,7 @@ require __DIR__ . '/inc/cabecalho.php';
       </div>
     </section>
 
-        <?php if ($total > 0): ?>
+    <?php if ($total > 0): ?>
       <!-- Resumo -->
       <section class="mx-auto max-w-screen-2xl grid gap-12 px-6 py-12 md:grid-cols-[1fr_1.4fr] md:items-center md:gap-16 md:py-16 md:px-16 lg:px-20 xl:px-28">
         <div>
@@ -50,7 +50,7 @@ require __DIR__ . '/inc/cabecalho.php';
               <span class="icone <?= $n <= round($media) ? 'icone-estrela-cheia' : 'icone-estrela' ?> size-7" aria-hidden="true"></span>
             <?php endfor; ?>
           </p>
-          <p class="mt-2 text-texto-suave"><?= $total ?> <?= $total === 1 ? 'avaliação' : 'avaliações' ?></p>
+          <p class="mt-2 text-texto-suave"><?= plural($total, 'avaliação', 'avaliações') ?></p>
         </div>
         <div>
           <ul id="barras-avaliacoes" class="flex flex-col gap-1">
@@ -93,7 +93,7 @@ require __DIR__ . '/inc/cabecalho.php';
             <?php if ($avaliacao['comentario'] !== ''): ?>
               <p class="leading-relaxed text-texto-suave"><?= h($avaliacao['comentario']) ?></p>
             <?php endif; ?>
-            <span class="text-xs text-texto-suave"><?= date('d/m/Y', strtotime($avaliacao['criado_em'])) ?></span>
+            <span class="text-xs text-texto-suave"><?= dataCurta($avaliacao['criado_em']) ?></span>
           </li>
         <?php endforeach; ?>
       </ul>

@@ -17,13 +17,22 @@ function euros($valor) {
     return number_format((float) $valor, 2, ',', ' ') . ' €';
 }
 
+function dataCurta($iso) {
+    return date('d/m/Y', strtotime($iso));
+}
+
+// Número com a palavra no singular ou no plural: plural(3, 'noite', 'noites') → "3 noites"
+function plural($n, $singular, $plural) {
+    return $n . ' ' . ($n == 1 ? $singular : $plural);
+}
+
 // Devolve o erro, ou '' se as datas estiverem certas
 function validarDatas($entrada, $saida) {
     $a = DateTime::createFromFormat('!Y-m-d', $entrada);
     $b = DateTime::createFromFormat('!Y-m-d', $saida);
 
     if (!$a || !$b || $a->format('Y-m-d') !== $entrada || $b->format('Y-m-d') !== $saida || $b <= $a) {
-        return 'Seleciona datas de entrada e saída válidas.';
+        return 'Selecione datas de entrada e saída válidas.';
     }
     if ($entrada < date('Y-m-d')) {
         return 'A data de entrada não pode ser anterior a hoje.';
@@ -41,7 +50,7 @@ function epocaDoMes($mes) {
     return 'baixa';
 }
 
-// Preço de cada noite conforme a época (em cêntimos)
+// Soma o preço de cada noite conforme a época (em cêntimos)
 function calcularTotalPorEpoca($alojamento, $entrada, $saida) {
     $precos = [
         'baixa' => $alojamento['preco_baixa'] ?? $alojamento['preco_noite'],
@@ -87,4 +96,4 @@ function gerarReferencia($bd) {
     } while ($existe->fetch());
 
     return $referencia;
-}
+}

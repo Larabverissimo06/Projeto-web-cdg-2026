@@ -1,619 +1,494 @@
-// Idiomas PT / EN
-(function () {
-  const DICIONARIO = {
-    pt: {
-      "menu.inicio": "Início",
-      "menu.alojamentos": "Alojamentos",
-      "menu.experiencia": "A Experiência",
-      "menu.nazare": "Nazaré",
-      "menu.avaliacoes": "Avaliações",
-      "menu.contactos": "Contactos",
-      "menu.reservar": "Reservar",
-      "idioma.aria": "Mudar idioma",
+// Inglês: o site está escrito em português e, em inglês, os textos da página
+// são trocados pelos deste dicionário (português → inglês).
+// O idioma escolhido fica num cookie, que o PHP também lê (para o e-mail da reserva).
 
-      "comum.ver_detalhes": "VER DETALHES",
-      "comum.hospedes_1": "{n} hóspede",
-      "comum.hospedes_n": "{n} hóspedes",
-      "comum.quartos_1": "{n} quarto",
-      "comum.quartos_n": "{n} quartos",
-      "comum.noites_1": "{n} noite",
-      "comum.noites_n": "{n} noites",
-      "comum.por_noite": "/ noite",
-      "comum.sob_consulta": "Sob consulta",
-      "comum.carregando": "A carregar…",
-      "comum.erro_carregar": "Não foi possível carregar a informação. Tente novamente mais tarde.",
+const EN = {
+  // Menu e rodapé
+  "Saltar para o conteúdo": "Skip to content",
+  "Reservar": "Book",
+  "Início": "Home",
+  "Alojamentos": "Accommodation",
+  "A Experiência": "The Experience",
+  "Avaliações": "Reviews",
+  "Contactos": "Contact",
+  "Principal": "Main",
+  "Escolher idioma": "Choose language",
+  "Onde estamos": "Where we are",
+  "Explorar": "Explore",
+  "Licença n.º 50668 ·": "Licence no. 50668 ·",
+  "Área reservada": "Staff area",
+  "Livro de Reclamações": "Complaints Book",
+  "(abre numa nova janela)": "(opens in a new window)",
 
-      "rodape.local": "Nazaré, Portugal",
-      "rodape.nome": "Apartamentos 7 Saias",
+  // Cartões dos alojamentos
+  "Quarto": "Room",
+  "VER DETALHES": "VIEW DETAILS",
 
-      "inicio.hero_kicker": "APARTAMENTOS 7 SAIAS",
-      "inicio.hero_titulo": "Viva a Nazaré\na sua maneira.",
-      "inicio.descobrir": "DESCOBRIR ",
-      "inicio.desc_pequeno": "DESCUBRA OS 7 SAIAS",
-      "inicio.desc_titulo": "Uma estadia com\nidentidade.",
-      "inicio.desc_p1": "Os Apartamentos 7 Saias são o ponto de partida perfeito para descobrir a Nazaré.",
-      "inicio.desc_p2": "Criámos espaços confortáveis e acolhedores, pensados para que possa aproveitar a vila, o mar e tudo o que a Nazaré tem para oferecer.",
-      "inicio.desc_link": "DESCOBRIR MAIS",
-      "inicio.exp_pequeno": "A EXPERIÊNCIA",
-      "inicio.exp_titulo": "Mais do que\numa estadia.",
-      "inicio.exp_p": "Quer esteja na Nazaré para descansar, conhecer a cultura local ou simplesmente aproveitar o mar, os nossos apartamentos foram pensados para tornar a sua estadia simples e confortável.",
-      "inicio.exp_link": "CONHECER A EXPERIÊNCIA",
-      "inicio.dest_pequeno": "ALOJAMENTOS EM DESTAQUE",
-      "inicio.dest_titulo": "Encontre o seu\nespaço na Nazaré.",
-      "inicio.dest_p": "Conheça alguns dos espaços onde poderá ficar durante a sua estadia.",
-      "inicio.dest_todos": "VER TODOS OS ALOJAMENTOS",
-      "inicio.naz_pequeno": "A NAZARÉ",
-      "inicio.naz_titulo": "Entre o mar,\na tradição e a história.",
-      "inicio.naz_p": "Descubra uma das vilas mais emblemáticas de Portugal, conhecida pelas suas praias, tradições, gastronomia e pelas famosas ondas gigantes.",
-      "inicio.naz_link": "SABER MAIS SOBRE A NAZARÉ",
-      "inicio.cta_pequeno": "APARTAMENTOS 7 SAIAS",
-      "inicio.cta_titulo": "Comece a planear\na sua estadia.",
-      "inicio.cta_botao": "RESERVAR AGORA",
+  // Início
+  "Viva a Nazaré": "Experience Nazaré",
+  "à sua maneira.": "your way.",
+  "DESCOBRIR": "DISCOVER",
+  "DESCUBRA OS 7 SAIAS": "DISCOVER 7 SAIAS",
+  "Uma estadia com": "A stay with",
+  "identidade.": "character.",
+  "Os Apartamentos 7 Saias são o ponto de partida perfeito para descobrir a Nazaré.": "Apartamentos 7 Saias is the perfect starting point to discover Nazaré.",
+  "Criámos espaços confortáveis e acolhedores, pensados para que possa aproveitar a vila, o mar e tudo o que a Nazaré tem para oferecer.": "We have created comfortable, welcoming spaces so you can enjoy the town, the sea and everything Nazaré has to offer.",
+  "DESCOBRIR MAIS": "DISCOVER MORE",
+  "A EXPERIÊNCIA": "THE EXPERIENCE",
+  "Mais do que": "More than",
+  "uma estadia.": "a stay.",
+  "Quer esteja na Nazaré para descansar, conhecer a cultura local ou simplesmente aproveitar o mar, os nossos apartamentos foram pensados para tornar a sua estadia simples e confortável.": "Whether you come to Nazaré to rest, discover the local culture or simply enjoy the sea, our apartments are designed to make your stay easy and comfortable.",
+  "CONHECER A EXPERIÊNCIA": "EXPLORE THE EXPERIENCE",
+  "ALOJAMENTOS EM DESTAQUE": "FEATURED ACCOMMODATION",
+  "Encontre o seu": "Find your",
+  "espaço na Nazaré.": "place in Nazaré.",
+  "Conheça alguns dos espaços onde poderá ficar durante a sua estadia.": "Take a look at some of the places where you could stay.",
+  "VER TODOS OS ALOJAMENTOS": "SEE ALL ACCOMMODATION",
+  "A NAZARÉ": "NAZARÉ",
+  "Entre o mar, a tradição e a história.": "Between the sea, tradition and history.",
+  "Descubra uma das vilas mais emblemáticas de Portugal, conhecida pelas suas praias, tradições, gastronomia e pelas famosas ondas gigantes.": "Discover one of Portugal's most iconic towns, known for its beaches, traditions, food and its famous giant waves.",
+  "SABER MAIS SOBRE A NAZARÉ": "MORE ABOUT NAZARÉ",
+  "Comece a planear": "Start planning",
+  "a sua estadia.": "your stay.",
+  "RESERVAR AGORA": "BOOK NOW",
+  "Paisagem da Nazaré": "Nazaré landscape",
+  "Vista da Nazaré": "View of Nazaré",
+  "Barco tradicional na praia da Nazaré": "Traditional boat on Nazaré beach",
 
-      "aloj.titulo_pagina": "Alojamentos | Apartamentos 7 Saias",
-      "aloj.kicker": "APARTAMENTOS 7 SAIAS",
-      "aloj.titulo": "Alojamentos",
-      "aloj.sub": "Descubra os nossos apartamentos, perfeitos para uma estadia inesquecível na Nazaré.",
-      "aloj.filtro_todos": "Todos",
-      "aloj.filtro_quartos": "Quartos",
-      "aloj.vazio": "Não há alojamentos deste tipo neste momento.",
-      "aloj.filtro_favoritos": "Favoritos",
-      "aloj.sem_favoritos": "Ainda não tem favoritos. Toque no coração de um alojamento para o guardar.",
+  // Alojamentos
+  "Descubra os nossos apartamentos, perfeitos para uma estadia inesquecível na Nazaré.": "Discover our apartments, perfect for an unforgettable stay in Nazaré.",
+  "Lista de alojamentos": "Accommodation list",
+  "Filtrar por tipo": "Filter by type",
+  "Todos": "All",
+  "Quartos": "Rooms",
+  "Favoritos": "Favourites",
+  "Espaços Comuns (Cozinha e Terraço)": "Common Areas (Kitchen and Terrace)",
+  "Acesso exclusivo aos hóspedes de alojamentos selecionados.": "Exclusive access for guests of selected rooms.",
+  "VER ESPAÇOS": "SEE THE SPACES",
+  "Terraço dos Espaços Comuns do Millennium": "Terrace of the Millennium common areas",
+  "Não há alojamentos deste tipo.": "There is no accommodation of this type.",
+  "Ainda não tem favoritos. Toque no coração de um alojamento para o guardar.": "You have no favourites yet. Tap the heart on a place to save it.",
+  "Guardar nos favoritos": "Save to favourites",
+  "Remover dos favoritos": "Remove from favourites",
 
-      "det.titulo_pagina": "{nome} | Apartamentos 7 Saias",
-      "det.kicker": "APARTAMENTOS 7 SAIAS - NAZARÉ",
-      "det.voltar_pesquisa": "Voltar aos resultados",
-      "det.ver_galeria": "+ Ver galeria",
-      "det.galeria_label": "DESCUBRA O ALOJAMENTO",
-      "det.galeria_titulo": "Um espaço para descobrir.",
-      "det.caract": "Características",
-      "det.capacidade": "Capacidade:",
-      "det.quartos": "Quartos:",
-      "det.preco": "Preço:",
-      "det.comodidades": "Comodidades",
-      "det.titulo_desc": "Conforto e tranquilidade na Nazaré.",
-      "det.desc_padrao": "Descubra um espaço acolhedor, pensado para proporcionar uma estadia confortável durante a sua visita à Nazaré.",
-      "det.info_padrao": "Desfrute de um ambiente tranquilo e aproveite tudo o que a região tem para oferecer.",
-      "det.ocupado_titulo": "Datas já reservadas",
-      "det.ocupado_vazio": "De momento não há reservas futuras: todas as datas estão livres.",
-      "det.ocupado_intervalo": "{de} → {ate}",
-      "det.disponibilidade": "CONSULTAR DISPONIBILIDADE",
-      "det.nao_encontrado": "Alojamento não encontrado.",
-      "det.fechar": "Fechar",
-      "det.anterior": "Fotografia anterior",
-      "det.seguinte": "Fotografia seguinte",
-      "det.ampliar": "Ampliar fotografia: {divisao}",
-      "det.ver_avaliacoes": "Ver todas as avaliações",
+  // Página de um alojamento
+  "Alojamento não encontrado": "Accommodation not found",
+  "Este alojamento não existe ou já não está disponível.": "This accommodation does not exist or is no longer available.",
+  "Ver todos os alojamentos": "See all accommodation",
+  "Voltar aos resultados": "Back to results",
+  "+ Ver galeria": "+ View gallery",
+  "DESCUBRA O ALOJAMENTO": "DISCOVER THE PLACE",
+  "Um espaço para descobrir.": "A place to discover.",
+  "Explore a galeria e conheça melhor este alojamento e todos os seus detalhes.": "Browse the gallery and get to know this place and all its details.",
+  "Características": "Features",
+  "Capacidade": "Capacity",
+  "Preço": "Price",
+  "Comodidades": "Amenities",
+  "Informações do alojamento": "About this place",
+  "Conforto e tranquilidade na Nazaré.": "Comfort and peace in Nazaré.",
+  "Um alojamento confortável no centro da Nazaré, perto da praia, do comércio e dos restaurantes.": "A comfortable place in the centre of Nazaré, close to the beach, shops and restaurants.",
+  "Localização": "Location",
+  "Abrir no Google Maps": "Open in Google Maps",
+  "Avalie a sua estadia": "Review your stay",
+  "A sua opinião é importante para nós. Partilhe a sua experiência nos Apartamentos 7 Saias.": "Your opinion matters to us. Share your experience at Apartamentos 7 Saias.",
+  "Classificação da estadia": "Rating of your stay",
+  "Obrigado pela sua avaliação!": "Thank you for your review!",
+  "Escolha de 1 a 5 estrelas.": "Choose from 1 to 5 stars.",
+  "Escreva o seu nome (2 a 60 caracteres).": "Please write your name (2 to 60 characters).",
+  "O comentário tem no máximo 1000 caracteres.": "The comment can have up to 1000 characters.",
+  "Nome *": "Name *",
+  "Comentário (opcional)": "Comment (optional)",
+  "Enviar avaliação": "Send review",
+  "Ainda não há avaliações. Seja o primeiro a avaliar!": "No reviews yet. Be the first to leave one!",
+  "Ver todas as avaliações": "See all reviews",
+  "Datas já reservadas": "Dates already booked",
+  "Não há datas reservadas.": "No dates booked yet.",
+  "CONSULTAR DISPONIBILIDADE": "CHECK AVAILABILITY",
+  "Fechar": "Close",
+  "Fotografia anterior": "Previous photo",
+  "Fotografia seguinte": "Next photo",
 
-      "res.titulo_pagina": "Reservar | Apartamentos 7 Saias",
-      "res.kicker": "APARTAMENTOS 7 SAIAS",
-      "res.titulo": "Encontre o seu\nalojamento.",
-      "res.sub": "Selecione as datas da sua estadia e indique quem vai viajar.",
-      "res.checkin": "CHECK-IN",
-      "res.checkout": "CHECK-OUT",
-      "res.ocupacao": "OCUPAÇÃO",
-      "res.tipo": "TIPO",
-      "res.tipo_todos": "Todos",
-      "res.tipo_quarto": "Quarto",
-      "res.tipo_apartamento": "Qualquer apartamento",
-      "res.ocupacao_sel": "Selecione a ocupação",
-      "res.adultos": "Adultos",
-      "res.criancas": "Crianças",
-      "res.quartos": "Quartos",
-      "res.animal_titulo": "Viaja com animal de estimação?",
-      "res.animal_texto": "Os animais de assistência não são considerados animais de estimação.",
-      "res.ok": "OK",
-      "res.pesquisar": "PESQUISAR DISPONIBILIDADE",
-      "res.adultos_1": "{n} adulto",
-      "res.adultos_n": "{n} adultos",
-      "res.criancas_1": "{n} criança",
-      "res.criancas_n": "{n} crianças",
-      "res.maximo_pessoas": "Máximo de {n} pessoas (adultos e crianças).",
-      "res.quartos_1": "{n} quarto",
-      "res.quartos_n": "{n} quartos",
-      "res.selecione_datas": "Por favor, selecione as datas da estadia.",
-      "res.a_procurar": "A procurar alojamentos disponíveis…",
-      "res.disp_label": "DISPONIBILIDADE",
-      "res.sem_resultados": "Não encontrámos alojamentos disponíveis.",
-      "res.sem_resultados_p": "Experimente outras datas ou altere o número de hóspedes.",
-      "res.resultados_label": "ALOJAMENTOS DISPONÍVEIS",
-      "res.resultados_titulo": "Encontrámos estes alojamentos para si.",
-      "res.ate_hospedes": "Até {n} hóspedes",
-      "res.total_estadia": "{total} por {noites}",
-      "res.reservar": "RESERVAR",
-      "res.ver_detalhes": "Ver detalhes",
-      "res.falha_pesquisa": "Não foi possível pesquisar.",
-      "res.dados_label": "OS SEUS DADOS",
-      "res.dados_titulo": "Complete a sua reserva.",
-      "res.resumo_datas": "{de} → {ate} · {noites}",
-      "res.resumo_total": "Total: {total}",
-      "res.nome": "Nome completo",
-      "res.email": "E-mail",
-      "res.telefone": "Telefone",
-      "res.notas": "Pedidos especiais (opcional)",
-      "res.obrigatorios": "Os campos com",
-      "res.obrigatorios2": "são obrigatórios.",
-      "res.ajuda_nome": "Escreva pelo menos 3 letras.",
-      "res.ajuda_email": "Formato esperado: nome@dominio.pt",
-      "res.ajuda_telefone": "9 dígitos, a começar por 9 ou 2 (ex: 912345678).",
-      "res.ajuda_telefone_outro": "Só números, entre 6 e 15 dígitos, sem o indicativo.",
-      "res.indicativo": "Indicativo do país",
-      "res.ajuda_notas": "Máximo de 500 caracteres.",
-      "res.codigo": "Código promocional (opcional)",
-      "res.aplicar": "APLICAR",
-      "res.codigo_ok": "Código {codigo} aplicado: desconto de {pct}%.",
-      "res.desconto": "Desconto ({codigo}, {pct}%): −{valor}",
-      "res.cliente_habitual": "cliente habitual",
-      "res.habitual_info": "Já ficou connosco? Clientes habituais têm 10% de desconto, aplicado automaticamente ao confirmar.",
-      "res.voltar": "VOLTAR AOS RESULTADOS",
-      "res.confirmar": "CONFIRMAR RESERVA",
-      "res.a_enviar": "A enviar…",
-      "res.conf_label": "RESERVA CONFIRMADA",
-      "res.conf_titulo": "Obrigado, {nome}!",
-      "res.conf_numero": "Referência: {id}",
-      "res.conf_email": "Enviámos a confirmação para {email}.",
-      "res.conf_email_simulado": "A sua reserva ficou registada, mas não foi possível enviar o e-mail de confirmação. Se precisar, contacte-nos.",
-      "res.conf_nova": "FAZER OUTRA RESERVA",
-      "res.conf_inicio": "VOLTAR AO INÍCIO",
+  // Comodidades e características (vêm da base de dados)
+  "Casa de banho": "Bathroom",
+  "Roupa de cama e atoalhados": "Bed linen and towels",
+  "Roupa de cama": "Bed linen",
+  "Cozinha": "Kitchen",
+  "Varanda": "Balcony",
+  "Não fumadores": "Non-smoking",
+  "Sala": "Living room",
+  "Sala e área de estar": "Living and sitting area",
+  "Ar condicionado": "Air conditioning",
+  "Frigorífico partilhado": "Shared fridge",
+  "Micro-ondas partilhado": "Shared microwave",
+  "Mini frigorífico": "Mini fridge",
+  "Copa partilhada": "Shared pantry",
+  "kitchenette": "Kitchenette",
+  "Espaços comuns partilhados (cozinha e terraço)": "Shared common areas (kitchen and terrace)",
+  "Piscina": "Swimming pool",
+  "Estacionamento": "Parking",
+  "Terraço privado": "Private terrace",
+  "Marquise": "Enclosed balcony",
+  "Vista para o mar": "Sea view",
+  "1 sofá cama": "1 sofa bed",
+  "2 sofás camas": "2 sofa beds",
+  "1 cama individual": "1 single bed",
+  "1 cama de casal": "1 double bed",
+  "2 camas de casal": "2 double beds",
+  "3 camas de casal": "3 double beds",
+  "4 camas de casal": "4 double beds",
+  "2 quartos de casal": "2 double bedrooms",
+  "3 quartos de casal": "3 double bedrooms",
+  "2 quartos com cama de casal": "2 bedrooms with a double bed",
+  "4 quartos com cama de casal": "4 bedrooms with a double bed",
+  "1 quarto com uma cama de casal": "1 bedroom with a double bed",
+  "1 quarto com duas camas de casal": "1 bedroom with two double beds",
+  "1 quarto com 2 camas individuais": "1 bedroom with 2 single beds",
+  "1º andar sem elevador": "1st floor, no lift",
+  "2º andar sem elevador": "2nd floor, no lift",
+  "3º andar sem elevador": "3rd floor, no lift",
+  "1º andar com elevador": "1st floor with lift",
+  "2º andar com elevador": "2nd floor with lift",
+  "4º andar com elevador": "4th floor with lift",
 
-      "err.DATAS_INVALIDAS": "Selecione datas de entrada e saída válidas.",
-      "err.DATA_PASSADA": "A data de entrada não pode ser anterior a hoje.",
-      "err.HOSPEDES_INVALIDOS": "O número de hóspedes ou de quartos é inválido.",
-      "err.CAMPOS": "Preencha todos os campos obrigatórios.",
-      "err.EMAIL": "O e-mail indicado não é válido.",
-      "err.CODIGO_INVALIDO": "Este código não é válido ou já expirou.",
-      "err.CAPACIDADE": "O alojamento não tem capacidade para tantos hóspedes.",
-      "err.INDISPONIVEL": "Este alojamento acabou de ficar indisponível para essas datas. Escolha outras datas ou outro alojamento.",
-      "err.NAO_ENCONTRADO": "Alojamento não encontrado.",
-      "err.ERRO": "Ocorreu um erro. Tente novamente.",
-      "err.REDE": "Não foi possível comunicar com o servidor.",
+  // Reservar
+  "alojamento.": "place to stay.",
+  "Selecione as datas da sua estadia e indique quem vai viajar.": "Choose the dates of your stay and tell us who is travelling.",
+  "TIPO": "TYPE",
+  "Apartamentos": "Apartments",
+  "Qualquer apartamento": "Any apartment",
+  "OCUPAÇÃO": "GUESTS",
+  "Selecione a ocupação": "Select guests",
+  "Adultos": "Adults",
+  "Crianças": "Children",
+  "Menos adultos": "Fewer adults",
+  "Mais adultos": "More adults",
+  "Menos crianças": "Fewer children",
+  "Mais crianças": "More children",
+  "Menos quartos": "Fewer bedrooms",
+  "Mais quartos": "More bedrooms",
+  "PESQUISAR DISPONIBILIDADE": "SEARCH AVAILABILITY",
+  "Não encontrámos alojamentos disponíveis.": "We could not find any available accommodation.",
+  "Experimente outras datas ou altere o número de hóspedes.": "Try other dates or change the number of guests.",
+  "ALOJAMENTOS DISPONÍVEIS": "AVAILABLE ACCOMMODATION",
+  "Encontrámos estes alojamentos para si.": "We found these places for you.",
+  "QUARTO": "ROOM",
+  "RESERVAR": "BOOK",
+  "Ver detalhes": "View details",
+  "OS SEUS DADOS": "YOUR DETAILS",
+  "Complete a sua reserva.": "Complete your booking.",
+  "Os campos com": "Fields marked with",
+  "são obrigatórios.": "are required.",
+  "Nome completo": "Full name",
+  "Escreva pelo menos 3 letras.": "Write at least 3 letters.",
+  "Formato esperado: nome@dominio.pt": "Expected format: name@domain.com",
+  "Telefone": "Phone",
+  "Indicativo do país": "Country code",
+  "Só números, sem o indicativo (ex: 912345678).": "Numbers only, without the country code (e.g. 912345678).",
+  "Só números, entre 6 e 15 algarismos.": "Numbers only, 6 to 15 digits.",
+  "Pedidos especiais (opcional)": "Special requests (optional)",
+  "Código promocional (opcional)": "Promo code (optional)",
+  "Ex: Maria Silva": "e.g. Mary Smith",
+  "nome@exemplo.pt": "name@example.com",
+  "Ex: chegamos depois das 20h": "e.g. we will arrive after 8 pm",
+  "VOLTAR AOS RESULTADOS": "BACK TO RESULTS",
+  "CONFIRMAR RESERVA": "CONFIRM BOOKING",
+  "RESERVA CONFIRMADA": "BOOKING CONFIRMED",
+  "Desconto de cliente habitual": "Returning guest discount",
+  "NOVA RESERVA": "NEW BOOKING",
+  "VOLTAR AO INÍCIO": "BACK TO HOME",
+  "Selecione datas de entrada e saída válidas.": "Please select valid check-in and check-out dates.",
+  "A data de entrada não pode ser anterior a hoje.": "The check-in date cannot be before today.",
+  "O alojamento escolhido não existe.": "The chosen accommodation does not exist.",
+  "Escreva o nome completo (pelo menos 3 letras).": "Please write your full name (at least 3 letters).",
+  "O e-mail indicado não é válido.": "The e-mail address is not valid.",
+  "O telefone só pode ter números (6 a 15).": "The phone number can only have digits (6 to 15).",
+  "O alojamento não tem capacidade para tantos hóspedes.": "This accommodation cannot host that many guests.",
+  "Este código não é válido ou já expirou.": "This code is not valid or has expired.",
+  "O alojamento já está reservado para essas datas.": "This accommodation is already booked for those dates.",
 
-      "exp.titulo_pagina": "A Experiência | Apartamentos 7 Saias",
-      "exp.kicker": "APARTAMENTOS 7 SAIAS",
-      "exp.titulo": "A Experiência",
-      "exp.sub": "Mais do que uma estadia: a Nazaré vivida com calma, conforto e liberdade.",
-      "exp.s1_pequeno": "FIQUE COMO EM CASA",
-      "exp.s1_titulo": "Espaços pensados\npara si.",
-      "exp.s1_p1": "Cada apartamento foi preparado para que se sinta em casa: espaços acolhedores, cozinha para fazer as suas refeições e a privacidade de quem quer descansar ao seu ritmo.",
-      "exp.s1_p2": "Reserve diretamente no nosso website, sem intermediários, e escolha o alojamento que melhor se adapta ao seu grupo.",
-      "exp.s2_pequeno": "PERTO DE TUDO",
-      "exp.s2_titulo": "A vila, o mar\ne as tradições.",
-      "exp.s2_p1": "Da praia aos miradouros, dos restaurantes às ruas tradicionais, os 7 Saias são o ponto de partida ideal para explorar a Nazaré.",
-      "exp.s2_p2": "Passeie à beira-mar, visite o Sítio, prove o peixe fresco e deixe-se surpreender pelas ondas gigantes no inverno.",
-      "exp.cta_titulo": "Pronto para viver a Nazaré?",
-      "exp.cta_botao": "VER ALOJAMENTOS",
+  // Avaliações
+  "O que dizem os nossos hóspedes sobre a sua estadia na Nazaré.": "What our guests say about their stay in Nazaré.",
+  "A OPINIÃO DOS HÓSPEDES": "WHAT OUR GUESTS THINK",
+  "em 5": "out of 5",
+  "Clique numa linha para ver só essas avaliações.": "Click a row to see only those reviews.",
+  "COMENTÁRIOS": "COMMENTS",
+  "Estadias na primeira pessoa.": "Stays in their own words.",
+  "Ainda não há avaliações. Seja o primeiro a contar como foi a sua estadia!": "No reviews yet. Be the first to tell us about your stay!",
+  "JÁ FICOU CONNOSCO?": "STAYED WITH US?",
+  "Conte-nos como foi.": "Tell us how it went.",
+  "Abra a página do alojamento onde ficou, desça até às avaliações e deixe a sua opinião. Ajuda outros hóspedes a escolher.": "Open the page of the place where you stayed, scroll down to the reviews and leave your opinion. It helps other guests choose.",
+  "ESCOLHER ALOJAMENTO": "CHOOSE ACCOMMODATION",
 
-      "naz.titulo_pagina": "Nazaré | Apartamentos 7 Saias",
-      "naz.kicker": "APARTAMENTOS 7 SAIAS",
-      "naz.titulo": "Nazaré",
-      "naz.sub": "Entre o mar, a tradição e a história.",
-      "naz.intro_pequeno": "A VILA",
-      "naz.intro_titulo": "Uma vila com\nalma de mar.",
-      "naz.intro_p": "A Nazaré é uma das vilas piscatórias mais conhecidas de Portugal. Combina uma grande praia, bairros tradicionais, gastronomia assente no peixe e no marisco, e um ambiente que muda ao ritmo das estações.",
-      "naz.c1_titulo": "Ondas gigantes",
-      "naz.c1_p": "Na Praia do Norte, junto ao Forte de São Miguel Arcanjo, formam-se algumas das maiores ondas surfáveis do mundo, sobretudo entre o outono e o inverno.",
-      "naz.c2_titulo": "O Sítio",
-      "naz.c2_p": "O bairro alto da vila, com vista sobre a praia, o Santuário de Nossa Senhora da Nazaré e o Elevador (funicular) que liga o Sítio à praia.",
-      "naz.c3_titulo": "Gastronomia",
-      "naz.c3_p": "Peixe grelhado, caldeirada e peixe seco ao sol, uma imagem de marca da praia da Nazaré.",
-      "naz.c4_titulo": "Tradições",
-      "naz.c4_p": "As mulheres da Nazaré são célebres pelas sete saias, tradição que inspira o nome dos nossos apartamentos.",
-      "naz.cta_titulo": "Fique perto de tudo.",
-      "naz.cta_botao": "RESERVAR AGORA",
+  // A Experiência
+  "Mais do que uma estadia: a Nazaré vivida com calma, conforto e liberdade.": "More than a stay: Nazaré lived with calm, comfort and freedom.",
+  "FIQUE COMO EM CASA": "FEEL AT HOME",
+  "Espaços pensados": "Spaces designed",
+  "para si.": "for you.",
+  "Cada apartamento foi preparado para que se sinta em casa: espaços acolhedores, cozinha para fazer as suas refeições e a privacidade de quem quer descansar ao seu ritmo.": "Each apartment has been prepared so you feel at home: cosy spaces, a kitchen to cook your own meals and the privacy to rest at your own pace.",
+  "Reserve diretamente no nosso website, sem intermediários, e escolha o alojamento que melhor se adapta ao seu grupo.": "Book directly on our website, with no middlemen, and choose the place that best suits your group.",
+  "alojamentos": "places to stay",
+  "quartos": "rooms",
+  "apartamentos T1 a T4": "T1 to T4 apartments",
+  "hóspedes no máximo": "guests at most",
+  "ESCOLHA O SEU ESPAÇO": "CHOOSE YOUR SPACE",
+  "Do quarto à casa de família.": "From a room to a family house.",
+  "2 a 4 hóspedes": "2 to 4 guests",
+  "VER ALOJAMENTOS": "SEE ACCOMMODATION",
+  "T2 e T3": "T2 and T3",
+  "4 a 8 hóspedes": "4 to 8 guests",
+  "até 8 hóspedes, com piscina": "up to 8 guests, with a pool",
+  "O QUE ENCONTRA": "WHAT YOU WILL FIND",
+  "Tudo para uma estadia tranquila.": "Everything for a relaxing stay.",
+  "Em todos os alojamentos": "In every place",
+  "Roupa de cama e toalhas": "Bed linen and towels",
+  "Incluídas na estadia": "Included in your stay",
+  "Cozinha ou kitchenette": "Kitchen or kitchenette",
+  "Na maioria dos apartamentos": "In most apartments",
+  "Varanda ou terraço": "Balcony or terrace",
+  "Muitos com vista de mar": "Many with a sea view",
+  "Televisão": "Television",
+  "Na maioria dos alojamentos": "In most places",
+  "Em alguns alojamentos": "In some places",
+  "Animais": "Pets",
+  "São bem-vindos, basta avisar": "Welcome, just let us know",
+  "Na Casa Mãe (T4)": "At Casa Mãe (T4)",
+  "PERTO DE TUDO": "CLOSE TO EVERYTHING",
+  "A vila, o mar": "The town, the sea",
+  "e as tradições.": "and its traditions.",
+  "Da praia aos miradouros, dos restaurantes às ruas tradicionais, os 7 Saias são o ponto de partida ideal para explorar a Nazaré.": "From the beach to the viewpoints, from the restaurants to the old streets, 7 Saias is the ideal starting point to explore Nazaré.",
+  "Passeie à beira-mar, visite o Sítio, prove o peixe fresco e deixe-se surpreender pelas ondas gigantes no inverno.": "Stroll along the seafront, visit Sítio, try the fresh fish and be amazed by the giant waves in winter.",
+  "CONHECER A NAZARÉ": "DISCOVER NAZARÉ",
+  "ANTES DE FAZER AS MALAS": "BEFORE YOU PACK",
+  "Informações úteis.": "Useful information.",
+  "a partir das 14h00": "from 2 pm",
+  "até às 11h00": "until 11 am",
+  "RECEÇÃO": "RECEPTION",
+  "10h–20h na época alta": "10 am–8 pm in high season",
+  "10h–19h na época baixa": "10 am–7 pm in low season",
+  "Pagamento": "Payment",
+  "O pagamento é feito na totalidade no check-in, em Multibanco ou dinheiro.": "Full payment is made at check-in, by card (Multibanco) or cash.",
+  "Cancelamento": "Cancellation",
+  "Pode cancelar sem custos até 7 dias antes da chegada. Basta contactar-nos.": "You can cancel free of charge up to 7 days before arrival. Just get in touch.",
+  "Documentos": "Documents",
+  "Todos os hóspedes têm de apresentar um documento de identificação válido.": "All guests must show a valid ID document.",
+  "São bem-vindos. Avise-nos ao reservar; nos terraços comuns devem andar com trela.": "They are welcome. Let us know when booking; on the shared terraces they must be kept on a lead.",
+  "Fumar": "Smoking",
+  "Não é permitido fumar no interior, apenas nas varandas indicadas.": "Smoking is not allowed indoors, only on the marked balconies.",
+  "Não temos estacionamento privado, mas há parques públicos perto. Podemos recomendar um.": "We have no private parking, but there are public car parks nearby. We can recommend one.",
+  "Toalhas": "Towels",
+  "Troca a cada dois dias na receção, entregando as usadas (exceto alojamentos com máquina de lavar).": "Exchanged every two days at reception when you hand in the used ones (except places with a washing machine).",
+  "Ocupação": "Occupancy",
+  "O número de hóspedes tem de ser o da reserva. Pessoas extra precisam de autorização.": "The number of guests must match the booking. Extra people need permission.",
+  "Taxa turística": "Tourist tax",
+  "Desde 1 de setembro de 2026: 1 € por pessoa e por noite, até 5 noites, dos 13 aos 64 anos.": "Since 1 September 2026: €1 per person per night, up to 5 nights, for ages 13 to 64.",
+  "Chegada tardia ou dúvidas?": "Arriving late or have questions?",
+  "Fale connosco": "Talk to us",
+  "antes da viagem.": "before you travel.",
+  "COMO RESERVAR": "HOW TO BOOK",
+  "Em três passos, sem intermediários.": "In three steps, with no middlemen.",
+  "Escolha as datas": "Choose your dates",
+  "Indique a entrada, a saída e quantas pessoas vão ficar.": "Enter your check-in and check-out dates and how many people are staying.",
+  "Escolha o alojamento": "Choose your place",
+  "Veja os alojamentos livres nessas datas e o preço total da estadia.": "See which places are free on those dates and the total price of your stay.",
+  "Receba a confirmação": "Get your confirmation",
+  "Preencha os seus dados e receba a confirmação por e-mail.": "Fill in your details and receive the confirmation by e-mail.",
+  "Pronto para viver a Nazaré?": "Ready to experience Nazaré?",
+  "Quarto Vermelho": "Red Room",
+  "T1 Azul": "Blue T1",
+  "T2 frente mar": "Seafront T2",
+  "Piscina do T4": "T4 swimming pool",
+  "Barco tradicional na praia da Nazaré ao pôr do sol": "Traditional boat on Nazaré beach at sunset",
 
-      "cont.titulo_pagina": "Contactos | Apartamentos 7 Saias",
-      "cont.kicker": "APARTAMENTOS 7 SAIAS",
-      "cont.titulo": "Contactos",
-      "cont.sub": "Estamos disponíveis para ajudar a planear a sua estadia.",
-      "cont.info_titulo": "Como falar connosco",
-      "cont.morada": "Morada",
-      "cont.morada_valor": "Nazaré, Portugal",
-      "cont.email": "E-mail",
-      "cont.telefone": "Telefone",
-      "cont.site": "Website",
-      "cont.mapa_titulo": "Localização",
-      "cont.mapa_ver": "Abrir mapa maior",
-      "cont.util_titulo": "Informações úteis",
-      "cont.util_1": "As reservas são feitas diretamente neste website.",
-      "cont.util_2": "Receberá um e-mail de confirmação com o número da reserva.",
-      "cont.util_3": "Pode consultar a disponibilidade para as datas que pretende antes de reservar.",
-      "cont.cta": "FAZER UMA RESERVA",
+  // Nazaré
+  "A VILA": "THE TOWN",
+  "Uma vila com": "A town with",
+  "alma de mar.": "the soul of the sea.",
+  "A Nazaré é uma das vilas piscatórias mais conhecidas de Portugal. Combina uma grande praia, bairros tradicionais, gastronomia assente no peixe e no marisco, e um ambiente que muda ao ritmo das estações.": "Nazaré is one of Portugal's best-known fishing towns. It combines a long beach, traditional neighbourhoods, food based on fish and seafood, and a mood that changes with the seasons.",
+  "A vila divide-se em três zonas: a Praia, junto ao mar, onde ficam os nossos apartamentos; o Sítio, no alto da falésia; e a Pederneira, o núcleo mais antigo.": "The town has three areas: Praia, by the sea, where our apartments are; Sítio, on top of the cliff; and Pederneira, the oldest part.",
+  "zonas: Praia, Sítio e Pederneira": "areas: Praia, Sítio and Pederneira",
+  "ano do Ascensor da Nazaré": "year of the Nazaré funicular",
+  "out – mar": "Oct – Mar",
+  "época das ondas gigantes": "giant wave season",
+  "saias da tradição": "skirts of tradition",
+  "O QUE CONHECER": "WHAT TO SEE",
+  "Do Sítio à Praia do Norte.": "From Sítio to Praia do Norte.",
+  "Ondas gigantes": "Giant waves",
+  "Na Praia do Norte, junto ao Forte de São Miguel Arcanjo, formam-se algumas das maiores ondas surfáveis do mundo, sobretudo entre o outono e o inverno.": "At Praia do Norte, next to the Fort of São Miguel Arcanjo, some of the biggest surfable waves in the world form, mostly in autumn and winter.",
+  "O Sítio": "Sítio",
+  "O bairro alto da vila, com vista sobre a praia, o Santuário de Nossa Senhora da Nazaré e o Elevador (funicular) que liga o Sítio à praia.": "The upper part of town, with views over the beach, the Sanctuary of Nossa Senhora da Nazaré and the funicular that links Sítio to the beach.",
+  "O Forte e o Farol": "The Fort and the Lighthouse",
+  "No promontório do Sítio, o forte guarda o farol da Nazaré e uma exposição sobre as ondas gigantes. É o melhor lugar para as ver.": "On the Sítio headland, the fort holds the Nazaré lighthouse and an exhibition about the giant waves. It is the best place to watch them.",
+  "Tradições": "Traditions",
+  "As mulheres da Nazaré são célebres pelas sete saias, tradição que inspira o nome dos nossos apartamentos.": "The women of Nazaré are famous for their seven skirts, a tradition that inspires the name of our apartments.",
+  "A LENDA DA NAZARÉ": "THE LEGEND OF NAZARÉ",
+  "“Em 1182, numa manhã de nevoeiro, D. Fuas Roupinho perseguia um veado até à beira da falésia. Pediu ajuda a Nossa Senhora e o cavalo parou mesmo à beira do precipício.”": "“In 1182, on a foggy morning, D. Fuas Roupinho was chasing a deer to the edge of the cliff. He prayed to Our Lady and his horse stopped right at the edge of the precipice.”",
+  "No local foi construída a Ermida da Memória, que ainda hoje pode visitar no Sítio.": "The Ermida da Memória chapel was built on the spot, and you can still visit it in Sítio today.",
+  "SABORES DA NAZARÉ": "FLAVOURS OF NAZARÉ",
+  "Gastronomia": "Food",
+  "Peixe grelhado, caldeirada e peixe seco ao sol, uma imagem de marca da praia da Nazaré.": "Grilled fish, fish stew and sun-dried fish, a trademark of Nazaré beach.",
+  "Caldeirada": "Fish stew",
+  "Peixe e marisco cozinhados em camadas com batata, tomate e pimento.": "Fish and seafood cooked in layers with potato, tomato and pepper.",
+  "Peixe seco": "Dried fish",
+  "Carapau e outros peixes secos ao sol na areia, como se faz há gerações.": "Horse mackerel and other fish dried in the sun on the sand, as it has been done for generations.",
+  "Peixe grelhado": "Grilled fish",
+  "Sardinha, robalo ou dourada, acabados de chegar do mar.": "Sardines, sea bass or sea bream, fresh from the sea.",
+  "QUANDO VISITAR": "WHEN TO VISIT",
+  "Uma vila para todo o ano.": "A town for all year round.",
+  "junho a setembro": "June to September",
+  "Verão": "Summer",
+  "Dias longos de praia, passeios à beira-mar e esplanadas. Em setembro, as Festas de Nossa Senhora da Nazaré enchem o Sítio de procissões, música e feira.": "Long beach days, seaside walks and terraces. In September, the Nossa Senhora da Nazaré festivities fill Sítio with processions, music and a fair.",
+  "outubro a março": "October to March",
+  "Outono e inverno": "Autumn and winter",
+  "A época das ondas gigantes na Praia do Norte. Os dias de grande ondulação atraem surfistas e curiosos de todo o mundo.": "Giant wave season at Praia do Norte. Big swell days attract surfers and onlookers from all over the world.",
+  "fevereiro ou março": "February or March",
+  "Carnaval": "Carnival",
+  "Um dos carnavais mais animados do país, com desfiles, máscaras e muita gente na rua durante vários dias.": "One of the liveliest carnivals in the country, with parades, masks and crowds in the streets for several days.",
+  "PERTO DA NAZARÉ": "NEAR NAZARÉ",
+  "Passeios de um dia.": "Day trips.",
+  "A Nazaré fica no centro do país, perto de alguns dos monumentos mais importantes de Portugal. Os tempos são aproximados, de carro.": "Nazaré is in the centre of the country, close to some of Portugal's most important monuments. Times are approximate, by car.",
+  "Mosteiro de Alcobaça, Património Mundial.": "Alcobaça Monastery, a World Heritage Site.",
+  "Baía em forma de concha, de águas calmas.": "A shell-shaped bay with calm water.",
+  "Mosteiro da Batalha, Património Mundial.": "Batalha Monastery, a World Heritage Site.",
+  "Vila medieval dentro de muralhas.": "A medieval town inside its walls.",
+  "Santuário de Fátima.": "Sanctuary of Fátima.",
+  "Fique perto de tudo.": "Stay close to everything.",
+  "Vista do Sítio sobre a vila e a praia da Nazaré": "View from Sítio over the town and Nazaré beach",
+  "Surfista numa onda gigante": "Surfer on a giant wave",
+  "Pescadores no miradouro do Sítio": "Fishermen at the Sítio viewpoint",
+  "Forte de São Miguel Arcanjo e o farol": "Fort of São Miguel Arcanjo and the lighthouse",
+  "Praia da Nazaré vista de um terraço": "Nazaré beach seen from a terrace",
 
-      "am.Wi-Fi gratuito": "Wi-Fi gratuito",
-      "am.Piscina": "Piscina",
-      "am.Cozinha equipada": "Cozinha equipada",
-      "am.Ar condicionado": "Ar condicionado",
-      "am.Estacionamento": "Estacionamento",
+  // Contactos
+  "Estamos disponíveis para ajudar a planear a sua estadia.": "We are here to help you plan your stay.",
+  "FALE CONNOSCO": "GET IN TOUCH",
+  "Como falar connosco": "How to reach us",
+  "LIGAR": "CALL",
+  "ENVIAR E-MAIL": "SEND AN E-MAIL",
+  "Receção": "Reception",
+  "VER NO MAPA": "SEE ON THE MAP",
+  "ONDE NOS ENCONTRA": "WHERE TO FIND US",
+  "A nossa receção.": "Our reception.",
+  "A nossa receção fica no": "Our reception is in the",
+  ", por trás do Centro Cultural da Nazaré, na Avenida do Município. É aqui que faz o check-in e o check-out, os pagamentos e a troca de toalhas.": ", behind the Nazaré Cultural Centre, on Avenida do Município. This is where you check in and out, pay and exchange towels.",
+  "Se vier de autocarro, a rodoviária da Nazaré fica a menos de 5 minutos a pé, na mesma avenida.": "If you come by bus, the Nazaré bus station is less than 5 minutes away on foot, on the same avenue.",
+  "Época alta": "High season",
+  "Época baixa": "Low season",
+  "Vai chegar depois do horário da receção? Avise-nos antes para combinarmos o check-in.": "Arriving after reception hours? Let us know in advance so we can arrange your check-in.",
+  "PERGUNTAS FREQUENTES": "FREQUENTLY ASKED QUESTIONS",
+  "Antes de reservar.": "Before you book.",
+  "Não encontra a resposta? Ligue-nos ou envie um e-mail.": "Can't find the answer? Call us or send an e-mail.",
+  "Como faço uma reserva?": "How do I make a booking?",
+  "Escolha as datas e o número de pessoas na página Reservar. Aparecem os alojamentos livres e o preço total; depois é só preencher os seus dados.": "Choose the dates and the number of people on the Book page. You will see the available places and the total price; then just fill in your details.",
+  "Como sei que a reserva ficou confirmada?": "How do I know my booking is confirmed?",
+  "No fim da reserva aparece a confirmação no ecrã e recebe um e-mail com todos os dados da estadia. Guarde esse e-mail para qualquer contacto connosco.": "At the end you will see the confirmation on screen and receive an e-mail with all the details of your stay. Keep that e-mail for any contact with us.",
+  "Posso alterar ou cancelar a reserva?": "Can I change or cancel my booking?",
+  "Contacte-nos por telefone ou e-mail com a referência da reserva. Pode cancelar sem custos até 7 dias antes da chegada.": "Contact us by phone or e-mail with your booking reference. You can cancel free of charge up to 7 days before arrival.",
+  "Os preços são iguais todo o ano?": "Are prices the same all year?",
+  "Não. O preço por noite muda com a época: baixa, média e alta (verão). O total aparece sempre antes de confirmar.": "No. The price per night changes with the season: low, mid and high (summer). You always see the total before you confirm.",
+  "Quantas pessoas podem ficar num alojamento?": "How many people can stay in one place?",
+  "Depende do alojamento: dos quartos para 2 pessoas até ao T4, que recebe até 8 hóspedes. Pode filtrar pelo número de pessoas na pesquisa.": "It depends on the place: from rooms for 2 people to the T4, which sleeps up to 8 guests. You can filter by number of people when you search.",
+  "Pronto para reservar?": "Ready to book?",
+  "FAZER UMA RESERVA": "MAKE A BOOKING",
+  "Mapa da receção dos Apartamentos 7 Saias": "Map of the Apartamentos 7 Saias reception",
 
-      "div.Quarto": "Quarto",
-      "div.Sala de jantar": "Sala de jantar",
-      "div.Cozinha e sala": "Cozinha e sala",
-      "div.Casa de banho": "Casa de banho",
-      "div.Exterior e vista": "Exterior e vista",
-      "div.Piscina": "Piscina",
-      "div.Fotografia": "Fotografia"
-    },
+  // Espaços comuns do Millennium
+  "Espaços Comuns do Millennium": "Millennium Common Areas",
+  "Estes espaços partilhados estão disponíveis para os hóspedes dos seguintes alojamentos:": "These shared spaces are available to guests of the following rooms:",
+  "Voltar aos Quartos": "Back to Rooms",
+  "Fotografias dos espaços comuns": "Photos of the common areas",
+  "Terraço": "Terrace",
+};
 
-    en: {
-      "menu.inicio": "Home",
-      "menu.alojamentos": "Accommodation",
-      "menu.experiencia": "The Experience",
-      "menu.nazare": "Nazaré",
-      "menu.avaliacoes": "Reviews",
-      "menu.contactos": "Contact",
-      "menu.reservar": "Book",
-      "idioma.aria": "Change language",
+// Textos com números ou nomes no meio (ex.: "3 noites", "Mapa: T2 – Rosa")
+const REGRAS = [
+  [/^1 hóspede$/, "1 guest"],
+  [/^(\d+) hóspedes$/, "$1 guests"],
+  [/^Até (\d+) hóspedes?$/, "Up to $1 guests"],
+  [/^1 quarto$/, "1 bedroom"],
+  [/^(\d+) quartos$/, "$1 bedrooms"],
+  [/^1 noite$/, "1 night"],
+  [/^(\d+) noites$/, "$1 nights"],
+  [/^1 estrela$/, "1 star"],
+  [/^(\d+) estrelas$/, "$1 stars"],
+  [/^(\d+) em 5 estrelas$/, "$1 out of 5 stars"],
+  [/^1 avaliação$/, "1 review"],
+  [/^(\d+) avaliações$/, "$1 reviews"],
+  [/^(.+) em 5$/, "$1 out of 5"],
+  [/^De (\S+) a (\S+)$/, "From $1 to $2"],
+  [/^(.+) por (\d+) noites?$/, "$1 for $2 night(s)"],
+  [/^Desde (.+) \/ noite$/, "From $1 / night"],
+  [/^Ampliar Fotografia (\d+)$/, "Enlarge photo $1"],
+  [/^Fotografia (\d+)(.*)$/, "Photo $1$2"],
+  [/^Mapa: (.+)$/, "Map: $1"],
+  [/^Obrigado, (.+)!$/, "Thank you, $1!"],
+  [/^Referência: (.+)$/, "Reference: $1"],
+  [/^Desconto (.+)$/, "Discount $1"],
+  [/^Enviámos os dados da reserva para (.+)\.$/, "We have sent the booking details to $1."],
+  [/^(\d+) adultos$/, "$1 adults"],
+  [/^(\d+) crianças$/, "$1 children"],
+  [/^(\d+) quarto\(s\)$/, "$1 bedroom(s)"],
+  [/^Máximo de (\d+) pessoas \(adultos e crianças\)\.$/, "Maximum $1 guests (adults and children)."],
+  [/^Já ficou connosco\? Clientes habituais têm (\d+)% de desconto, aplicado automaticamente ao confirmar\.$/, "Stayed with us before? Returning guests get $1% off, applied automatically when you confirm."],
+  [/^(.+) não está disponível para estas datas ou para tantos hóspedes\. Veja outras opções:$/, "$1 is not available for these dates or for so many guests. See other options:"],
+];
 
-      "comum.ver_detalhes": "VIEW DETAILS",
-      "comum.hospedes_1": "{n} guest",
-      "comum.hospedes_n": "{n} guests",
-      "comum.quartos_1": "{n} bedroom",
-      "comum.quartos_n": "{n} bedrooms",
-      "comum.noites_1": "{n} night",
-      "comum.noites_n": "{n} nights",
-      "comum.por_noite": "/ night",
-      "comum.sob_consulta": "On request",
-      "comum.carregando": "Loading…",
-      "comum.erro_carregar": "We could not load the information. Please try again later.",
+const ingles = document.cookie.includes('idioma=en');
 
-      "rodape.local": "Nazaré, Portugal",
-      "rodape.nome": "Apartamentos 7 Saias",
+// Devolve o texto em inglês (ou o mesmo texto, se não estiver no dicionário)
+function traduzir(texto) {
+  if (!ingles) return texto;
 
-      "inicio.hero_kicker": "APARTAMENTOS 7 SAIAS",
-      "inicio.hero_titulo": "Live Nazaré\nyour own way.",
-      "inicio.descobrir": "DISCOVER ",
-      "inicio.desc_pequeno": "DISCOVER 7 SAIAS",
-      "inicio.desc_titulo": "A stay with\ncharacter.",
-      "inicio.desc_p1": "Apartamentos 7 Saias is the perfect starting point to discover Nazaré.",
-      "inicio.desc_p2": "We created comfortable, welcoming spaces so you can enjoy the town, the sea and everything Nazaré has to offer.",
-      "inicio.desc_link": "DISCOVER MORE",
-      "inicio.exp_pequeno": "THE EXPERIENCE",
-      "inicio.exp_titulo": "More than\njust a stay.",
-      "inicio.exp_p": "Whether you are in Nazaré to relax, to explore the local culture or simply to enjoy the sea, our apartments were designed to make your stay simple and comfortable.",
-      "inicio.exp_link": "EXPLORE THE EXPERIENCE",
-      "inicio.dest_pequeno": "FEATURED ACCOMMODATION",
-      "inicio.dest_titulo": "Find your\nplace in Nazaré.",
-      "inicio.dest_p": "Get to know some of the places where you can stay.",
-      "inicio.dest_todos": "VIEW ALL ACCOMMODATION",
-      "inicio.naz_pequeno": "NAZARÉ",
-      "inicio.naz_titulo": "Between sea,\ntradition and history.",
-      "inicio.naz_p": "Discover one of Portugal’s most emblematic towns, known for its beaches, traditions, food and its famous giant waves.",
-      "inicio.naz_link": "LEARN MORE ABOUT NAZARÉ",
-      "inicio.cta_pequeno": "APARTAMENTOS 7 SAIAS",
-      "inicio.cta_titulo": "Start planning\nyour stay.",
-      "inicio.cta_botao": "BOOK NOW",
+  const limpo = texto.trim().replace(/\s+/g, ' ');
+  if (limpo === '') return texto;
 
-      "aloj.titulo_pagina": "Accommodation | Apartamentos 7 Saias",
-      "aloj.kicker": "APARTAMENTOS 7 SAIAS",
-      "aloj.titulo": "Accommodation",
-      "aloj.sub": "Discover our apartments, perfect for an unforgettable stay in Nazaré.",
-      "aloj.filtro_todos": "All",
-      "aloj.filtro_quartos": "Rooms",
-      "aloj.vazio": "There is no accommodation of this type at the moment.",
-      "aloj.filtro_favoritos": "Favourites",
-      "aloj.sem_favoritos": "No favourites yet. Tap the heart on any accommodation to save it.",
+  let traducao = EN[limpo];
 
-      "det.titulo_pagina": "{nome} | Apartamentos 7 Saias",
-      "det.kicker": "APARTAMENTOS 7 SAIAS - NAZARÉ",
-      "det.voltar_pesquisa": "Back to results",
-      "det.ver_galeria": "+ View gallery",
-      "det.galeria_label": "DISCOVER THE ACCOMMODATION",
-      "det.galeria_titulo": "A space to discover.",
-      "det.caract": "Features",
-      "det.capacidade": "Capacity:",
-      "det.quartos": "Bedrooms:",
-      "det.preco": "Price:",
-      "det.comodidades": "Amenities",
-      "det.titulo_desc": "Comfort and calm in Nazaré.",
-      "det.desc_padrao": "Discover a welcoming space designed to give you a comfortable stay during your visit to Nazaré.",
-      "det.info_padrao": "Enjoy a quiet atmosphere and make the most of everything the region has to offer.",
-      "det.ocupado_titulo": "Dates already booked",
-      "det.ocupado_vazio": "There are no upcoming bookings at the moment: all dates are free.",
-      "det.ocupado_intervalo": "{de} → {ate}",
-      "det.disponibilidade": "CHECK AVAILABILITY",
-      "det.nao_encontrado": "Accommodation not found.",
-      "det.fechar": "Close",
-      "det.anterior": "Previous photo",
-      "det.seguinte": "Next photo",
-      "det.ampliar": "Enlarge photo: {divisao}",
-      "det.ver_avaliacoes": "See all reviews",
-
-      "res.titulo_pagina": "Book | Apartamentos 7 Saias",
-      "res.kicker": "APARTAMENTOS 7 SAIAS",
-      "res.titulo": "Find your\naccommodation.",
-      "res.sub": "Select your dates and tell us who is travelling.",
-      "res.checkin": "CHECK-IN",
-      "res.checkout": "CHECK-OUT",
-      "res.ocupacao": "GUESTS",
-      "res.tipo": "TYPE",
-      "res.tipo_todos": "All",
-      "res.tipo_quarto": "Room",
-      "res.tipo_apartamento": "Any apartment",
-      "res.ocupacao_sel": "Select guests",
-      "res.adultos": "Adults",
-      "res.criancas": "Children",
-      "res.quartos": "Bedrooms",
-      "res.animal_titulo": "Travelling with a pet?",
-      "res.animal_texto": "Assistance animals are not considered pets.",
-      "res.ok": "OK",
-      "res.pesquisar": "CHECK AVAILABILITY",
-      "res.adultos_1": "{n} adult",
-      "res.adultos_n": "{n} adults",
-      "res.criancas_1": "{n} child",
-      "res.criancas_n": "{n} children",
-      "res.maximo_pessoas": "Maximum {n} guests (adults and children).",
-      "res.quartos_1": "{n} bedroom",
-      "res.quartos_n": "{n} bedrooms",
-      "res.selecione_datas": "Please select the dates of your stay.",
-      "res.a_procurar": "Searching for available accommodation…",
-      "res.disp_label": "AVAILABILITY",
-      "res.sem_resultados": "We found no available accommodation.",
-      "res.sem_resultados_p": "Try other dates or change the number of guests.",
-      "res.resultados_label": "AVAILABLE ACCOMMODATION",
-      "res.resultados_titulo": "We found these places for you.",
-      "res.ate_hospedes": "Up to {n} guests",
-      "res.total_estadia": "{total} for {noites}",
-      "res.reservar": "BOOK",
-      "res.ver_detalhes": "View details",
-      "res.falha_pesquisa": "The search could not be completed.",
-      "res.dados_label": "YOUR DETAILS",
-      "res.dados_titulo": "Complete your booking.",
-      "res.resumo_datas": "{de} → {ate} · {noites}",
-      "res.resumo_total": "Total: {total}",
-      "res.nome": "Full name",
-      "res.email": "E-mail",
-      "res.telefone": "Phone",
-      "res.notas": "Special requests (optional)",
-      "res.obrigatorios": "Fields marked with",
-      "res.obrigatorios2": "are required.",
-      "res.ajuda_nome": "Please enter at least 3 letters.",
-      "res.ajuda_email": "Expected format: name@domain.com",
-      "res.ajuda_telefone": "9 digits, starting with 9 or 2 (e.g. 912345678).",
-      "res.ajuda_telefone_outro": "Numbers only, 6 to 15 digits, without the country code.",
-      "res.indicativo": "Country code",
-      "res.ajuda_notas": "Maximum 500 characters.",
-      "res.codigo": "Promo code (optional)",
-      "res.aplicar": "APPLY",
-      "res.codigo_ok": "Code {codigo} applied: {pct}% off.",
-      "res.desconto": "Discount ({codigo}, {pct}%): −{valor}",
-      "res.cliente_habitual": "returning guest",
-      "res.habitual_info": "Stayed with us before? Returning guests get 10% off, applied automatically when you confirm.",
-      "res.voltar": "BACK TO RESULTS",
-      "res.confirmar": "CONFIRM BOOKING",
-      "res.a_enviar": "Sending…",
-      "res.conf_label": "BOOKING CONFIRMED",
-      "res.conf_titulo": "Thank you, {nome}!",
-      "res.conf_numero": "Reference: {id}",
-      "res.conf_email": "We sent the confirmation to {email}.",
-      "res.conf_email_simulado": "Your booking has been registered, but we could not send the confirmation e-mail. Please contact us if you need anything.",
-      "res.conf_nova": "MAKE ANOTHER BOOKING",
-      "res.conf_inicio": "BACK TO HOME",
-
-      "err.DATAS_INVALIDAS": "Please select valid check-in and check-out dates.",
-      "err.DATA_PASSADA": "The check-in date cannot be before today.",
-      "err.HOSPEDES_INVALIDOS": "The number of guests or bedrooms is not valid.",
-      "err.CAMPOS": "Please fill in all required fields.",
-      "err.EMAIL": "The e-mail address is not valid.",
-      "err.CODIGO_INVALIDO": "This code is not valid or has expired.",
-      "err.CAPACIDADE": "This accommodation cannot host that many guests.",
-      "err.INDISPONIVEL": "This accommodation has just become unavailable for those dates. Please choose other dates or another place.",
-      "err.NAO_ENCONTRADO": "Accommodation not found.",
-      "err.ERRO": "Something went wrong. Please try again.",
-      "err.REDE": "We could not reach the server.",
-
-      "exp.titulo_pagina": "The Experience | Apartamentos 7 Saias",
-      "exp.kicker": "APARTAMENTOS 7 SAIAS",
-      "exp.titulo": "The Experience",
-      "exp.sub": "More than a stay: Nazaré lived calmly, comfortably and freely.",
-      "exp.s1_pequeno": "FEEL AT HOME",
-      "exp.s1_titulo": "Spaces designed\nfor you.",
-      "exp.s1_p1": "Each apartment is prepared so you feel at home: welcoming spaces, a kitchen for your own meals and the privacy to rest at your own pace.",
-      "exp.s1_p2": "Book directly on our website, with no middlemen, and choose the accommodation that best suits your group.",
-      "exp.s2_pequeno": "CLOSE TO EVERYTHING",
-      "exp.s2_titulo": "The town, the sea\nand the traditions.",
-      "exp.s2_p1": "From the beach to the viewpoints, from restaurants to traditional streets, 7 Saias is the ideal base to explore Nazaré.",
-      "exp.s2_p2": "Stroll along the seafront, visit the Sítio, taste the fresh fish and be amazed by the giant waves in winter.",
-      "exp.cta_titulo": "Ready to live Nazaré?",
-      "exp.cta_botao": "VIEW ACCOMMODATION",
-
-      "naz.titulo_pagina": "Nazaré | Apartamentos 7 Saias",
-      "naz.kicker": "APARTAMENTOS 7 SAIAS",
-      "naz.titulo": "Nazaré",
-      "naz.sub": "Between sea, tradition and history.",
-      "naz.intro_pequeno": "THE TOWN",
-      "naz.intro_titulo": "A town with\na sea soul.",
-      "naz.intro_p": "Nazaré is one of Portugal’s best-known fishing towns. It combines a long beach, traditional neighbourhoods, cuisine based on fish and seafood, and an atmosphere that changes with the seasons.",
-      "naz.c1_titulo": "Giant waves",
-      "naz.c1_p": "At Praia do Norte, next to the Fort of São Miguel Arcanjo, some of the biggest surfable waves in the world form, mostly between autumn and winter.",
-      "naz.c2_titulo": "O Sítio",
-      "naz.c2_p": "The upper part of the town, with views over the beach, the Sanctuary of Nossa Senhora da Nazaré and the funicular that links the Sítio to the beach.",
-      "naz.c3_titulo": "Food",
-      "naz.c3_p": "Grilled fish, caldeirada stew and sun-dried fish, a trademark image of Nazaré beach.",
-      "naz.c4_titulo": "Traditions",
-      "naz.c4_p": "The women of Nazaré are famous for wearing seven skirts, a tradition that inspires the name of our apartments.",
-      "naz.cta_titulo": "Stay close to everything.",
-      "naz.cta_botao": "BOOK NOW",
-
-      "cont.titulo_pagina": "Contact | Apartamentos 7 Saias",
-      "cont.kicker": "APARTAMENTOS 7 SAIAS",
-      "cont.titulo": "Contact",
-      "cont.sub": "We are here to help you plan your stay.",
-      "cont.info_titulo": "How to reach us",
-      "cont.morada": "Address",
-      "cont.morada_valor": "Nazaré, Portugal",
-      "cont.email": "E-mail",
-      "cont.telefone": "Phone",
-      "cont.site": "Website",
-      "cont.mapa_titulo": "Location",
-      "cont.mapa_ver": "Open larger map",
-      "cont.util_titulo": "Useful information",
-      "cont.util_1": "Bookings are made directly on this website.",
-      "cont.util_2": "You will receive a confirmation e-mail with your booking number.",
-      "cont.util_3": "You can check availability for your dates before booking.",
-      "cont.cta": "MAKE A BOOKING",
-
-      "am.Wi-Fi gratuito": "Free Wi-Fi",
-      "am.Piscina": "Swimming pool",
-      "am.Cozinha equipada": "Equipped kitchen",
-      "am.Ar condicionado": "Air conditioning",
-      "am.Estacionamento": "Parking",
-
-      "div.Quarto": "Bedroom",
-      "div.Sala de jantar": "Dining room",
-      "div.Cozinha e sala": "Kitchen and living room",
-      "div.Casa de banho": "Bathroom",
-      "div.Exterior e vista": "Exterior and view",
-      "div.Piscina": "Pool",
-      "div.Fotografia": "Photo"
-    }
-  };
-
-  const CHAVE = "idioma7saias";
-  const ouvintes = [];
-
-  function guardado() {
-    try {
-      return localStorage.getItem(CHAVE);
-    } catch (e) {
-      return null;
-    }
+  // "De 01/03 a 04/03 · 3 noites · 2 hóspedes": traduz cada parte
+  if (!traducao && limpo.includes(' · ')) {
+    traducao = limpo.split(' · ').map(traduzir).join(' · ');
   }
 
-  let idioma = guardado();
-
-  if (idioma !== "pt" && idioma !== "en") {
-    idioma = (navigator.language || "pt").toLowerCase().startsWith("pt") ? "pt" : "en";
+  if (!traducao) {
+    const regra = REGRAS.find(([padrao]) => padrao.test(limpo));
+    if (regra) traducao = limpo.replace(regra[0], regra[1]);
   }
 
-  function existe(chave) {
-    return Object.prototype.hasOwnProperty.call(DICIONARIO[idioma], chave);
+  if (!traducao) return texto;
+
+  // Manter os espaços à volta (separam o texto das ligações e dos <strong>)
+  return texto.match(/^\s*/)[0] + traducao + texto.match(/\s*$/)[0];
+}
+
+// Traduz os textos e os atributos da página
+function traduzirPagina() {
+  const textos = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (textos.nextNode()) {
+    textos.currentNode.textContent = traduzir(textos.currentNode.textContent);
   }
 
-  function t(chave, valores) {
-    let texto = existe(chave) ? DICIONARIO[idioma][chave] : (DICIONARIO.pt[chave] ?? chave);
-
-    if (valores) {
-      Object.keys(valores).forEach((k) => {
-        texto = texto.split("{" + k + "}").join(valores[k]);
-      });
-    }
-
-    return texto;
-  }
-
-  function plural(base, n) {
-    return t(base + (Number(n) === 1 ? "_1" : "_n"), { n });
-  }
-
-  function formatarEuros(valor) {
-    return new Intl.NumberFormat(idioma === "en" ? "en-GB" : "pt-PT", {
-      style: "currency",
-      currency: "EUR"
-    }).format(valor);
-  }
-
-  // Formatar data
-  function formatarData(iso) {
-    const [a, m, d] = String(iso).split("-").map(Number);
-
-    return new Date(a, m - 1, d).toLocaleDateString(idioma === "en" ? "en-GB" : "pt-PT", {
-      day: "numeric",
-      month: "short",
-      year: "numeric"
+  document.querySelectorAll('[alt], [placeholder], [aria-label], [title]').forEach((elemento) => {
+    ['alt', 'placeholder', 'aria-label', 'title'].forEach((atributo) => {
+      if (elemento.hasAttribute(atributo)) {
+        elemento.setAttribute(atributo, traduzir(elemento.getAttribute(atributo)));
+      }
     });
-  }
-
-  function traduzirComodidade(nome) {
-    const chave = "am." + nome;
-    return existe(chave) ? t(chave) : nome;
-  }
-
-  // Traduzir divisões
-  function traduzirDivisao(divisao) {
-    const m = /^(.*?)(\s+\d+)?$/.exec(String(divisao).trim());
-    const base = m ? m[1] : divisao;
-    const numero = m && m[2] ? m[2] : "";
-    const chave = "div." + base;
-
-    return (existe(chave) ? t(chave) : base) + numero;
-  }
-
-  // Nome sem tipologia
-  function nomeCurto(nome) {
-    return String(nome).replace(/^(T[1-9]|Quarto)\s*[-–]\s*/i, "");
-  }
-
-  function aplicar() {
-    document.documentElement.lang = idioma === "pt" ? "pt-PT" : "en";
-
-    document.querySelectorAll("[data-idiomas]").forEach((el) => {
-      el.textContent = t(el.dataset.idiomas);
-    });
-
-    document.querySelectorAll("[data-idiomas-aria]").forEach((el) => {
-      el.setAttribute("aria-label", t(el.dataset.idiomasAria));
-    });
-
-    document.querySelectorAll("[data-idiomas-ph]").forEach((el) => {
-      el.setAttribute("placeholder", t(el.dataset.idiomasPh));
-    });
-
-    const chaveTitulo = document.documentElement.dataset.titulo;
-
-    if (chaveTitulo) {
-      document.title = t(chaveTitulo);
-    }
-
-    const botao = document.querySelector(".idioma-btn");
-
-    if (botao) {
-      botao.textContent = idioma === "pt" ? "EN" : "PT";
-      botao.setAttribute("aria-label", t("idioma.aria"));
-      botao.lang = idioma === "pt" ? "en" : "pt";
-    }
-  }
-
-  function mudar(novo) {
-    idioma = novo;
-
-    try {
-      localStorage.setItem(CHAVE, idioma);
-    } catch (e) {
-      // sem armazenamento 
-    }
-
-    aplicar();
-    ouvintes.forEach((fn) => fn(idioma));
-  }
-
-  function criarBotao() {
-    const nav = document.querySelector("header nav");
-
-    if (!nav || nav.querySelector(".idioma-btn")) return;
-
-    const botao = document.createElement("button");
-    botao.type = "button";
-    botao.className = "idioma-btn";
-    botao.addEventListener("click", () => mudar(idioma === "pt" ? "en" : "pt"));
-    nav.appendChild(botao);
-  }
-
-  window.idiomas = {
-    t,
-    plural,
-    existe,
-    formatarEuros,
-    formatarData,
-    traduzirComodidade,
-    traduzirDivisao,
-    nomeCurto,
-    idioma: () => idioma,
-    mudar,
-    aoMudar: (fn) => ouvintes.push(fn)
-  };
-
-  document.addEventListener("DOMContentLoaded", () => {
-    aplicar();
-    setTimeout(() => ouvintes.forEach((fn) => fn(idioma)), 0);
   });
-})();
+
+  // Título do separador: "Avaliações | Apartamentos 7 Saias"
+  const partes = document.title.split(' | ');
+  partes[0] = traduzir(partes[0]);
+  document.title = partes.join(' | ');
+}
+
+// Depois de os outros scripts terem acabado (os corações dos favoritos, por exemplo)
+if (ingles) {
+  document.addEventListener('DOMContentLoaded', traduzirPagina);
+}
+
+// Opções Português / English do menu: guardam a escolha e recarregam a página
+document.querySelectorAll('[data-idioma]').forEach((opcao) => {
+  opcao.addEventListener('click', () => {
+    document.cookie = 'idioma=' + opcao.dataset.idioma + '; path=/; max-age=31536000';
+    location.reload();
+  });
+});

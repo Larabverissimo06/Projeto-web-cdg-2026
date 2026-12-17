@@ -1,6 +1,14 @@
 <?php
 // A Experiência.
+require __DIR__ . '/bd/ligacao.php';
 require __DIR__ . '/inc/funcoes.php';
+
+// Números da secção "Em números", contados na base de dados
+$numeros = $bd->query("SELECT COUNT(*) AS total,
+        SUM(tipologia = 'Quarto') AS quartos,
+        SUM(tipologia <> 'Quarto') AS apartamentos,
+        MAX(capacidade) AS maximo
+    FROM alojamentos WHERE arquivado_em IS NULL")->fetch();
 
 $titulo      = 'A Experiência | Apartamentos 7 Saias';
 $descricao   = 'Comodidades, informações úteis e como reservar nos Apartamentos 7 Saias.';
@@ -13,40 +21,35 @@ require __DIR__ . '/inc/cabecalho.php';
     <section class="relative min-h-[75svh] bg-[url('imagens/geral/exp-topo.jpg')] bg-cover bg-center">
       <div class="absolute inset-0 bg-black/55"></div>
       <div class="absolute bottom-16 left-6 right-6 text-white md:left-20 lg:left-24 xl:left-32 2xl:left-40">
-        <p class="mb-5 text-xs tracking-[0.3em]" data-idiomas="exp.kicker">APARTAMENTOS 7 SAIAS</p>
-        <h1 class="mb-5 font-['Georgia',serif] text-5xl leading-none md:text-7xl" data-idiomas="exp.titulo">A Experiência</h1>
-        <p class="max-w-xl text-base leading-relaxed md:text-lg" data-idiomas="exp.sub">Mais do que uma estadia: a Nazaré vivida com calma, conforto e liberdade.</p>
+        <p class="mb-5 text-xs tracking-[0.3em]">APARTAMENTOS 7 SAIAS</p>
+        <h1 class="mb-5 font-['Georgia',serif] text-5xl leading-none md:text-7xl">A Experiência</h1>
+        <p class="max-w-xl text-base leading-relaxed md:text-lg">Mais do que uma estadia: a Nazaré vivida com calma, conforto e liberdade.</p>
       </div>
     </section>
 
     <!-- Introdução -->
     <section class="mx-auto max-w-3xl px-6 py-12 text-center md:py-16">
-      <p class="mb-6 text-xs tracking-[0.25em] text-primaria" data-idiomas="exp.s1_pequeno">FIQUE COMO EM CASA</p>
-      <h2 class="mb-8 font-['Georgia',serif] text-4xl leading-tight text-primaria-escura lg:text-5xl whitespace-pre-line" data-idiomas="exp.s1_titulo">Espaços pensados<br>para si.</h2>
-      <p class="mb-5 text-lg leading-loose text-texto-suave" data-idiomas="exp.s1_p1">Cada apartamento foi preparado para que se sinta em casa: espaços acolhedores, cozinha para fazer as suas refeições e a privacidade de quem quer descansar ao seu ritmo.</p>
-      <p class="text-lg leading-loose text-texto-suave" data-idiomas="exp.s1_p2">Reserve diretamente no nosso website, sem intermediários, e escolha o alojamento que melhor se adapta ao seu grupo.</p>
+      <p class="mb-6 text-xs tracking-[0.25em] text-primaria">FIQUE COMO EM CASA</p>
+      <h2 class="mb-8 font-['Georgia',serif] text-4xl leading-tight text-primaria-escura lg:text-5xl whitespace-pre-line">Espaços pensados<br>para si.</h2>
+      <p class="mb-5 text-lg leading-loose text-texto-suave">Cada apartamento foi preparado para que se sinta em casa: espaços acolhedores, cozinha para fazer as suas refeições e a privacidade de quem quer descansar ao seu ritmo.</p>
+      <p class="text-lg leading-loose text-texto-suave">Reserve diretamente no nosso website, sem intermediários, e escolha o alojamento que melhor se adapta ao seu grupo.</p>
     </section>
 
     <!-- Em números -->
     <section class="mx-auto max-w-screen-2xl px-6 md:px-16 lg:px-20 xl:px-28">
       <div class="grid grid-cols-2 border-y border-borda md:grid-cols-4">
-      <div class="flex flex-col items-center gap-2 px-4 py-10 text-center">
-        <span class="font-['Georgia',serif] text-5xl text-primaria-escura md:text-6xl">47</span>
-        <span class="text-xs uppercase tracking-[0.2em] text-texto-suave">alojamentos</span>
+        <?php foreach ([
+            [$numeros['total'], 'alojamentos'],
+            [$numeros['quartos'], 'quartos'],
+            [$numeros['apartamentos'], 'apartamentos T1 a T4'],
+            [$numeros['maximo'], 'hóspedes no máximo'],
+        ] as [$numero, $texto]): ?>
+          <div class="flex flex-col items-center gap-2 px-4 py-10 text-center">
+            <span class="font-['Georgia',serif] text-5xl text-primaria-escura md:text-6xl"><?= $numero ?></span>
+            <span class="text-xs uppercase tracking-[0.2em] text-texto-suave"><?= $texto ?></span>
+          </div>
+        <?php endforeach; ?>
       </div>
-      <div class="flex flex-col items-center gap-2 px-4 py-10 text-center">
-        <span class="font-['Georgia',serif] text-5xl text-primaria-escura md:text-6xl">17</span>
-        <span class="text-xs uppercase tracking-[0.2em] text-texto-suave">quartos</span>
-      </div>
-      <div class="flex flex-col items-center gap-2 px-4 py-10 text-center">
-        <span class="font-['Georgia',serif] text-5xl text-primaria-escura md:text-6xl">30</span>
-        <span class="text-xs uppercase tracking-[0.2em] text-texto-suave">apartamentos <span class="whitespace-nowrap">T1 a T4</span></span>
-      </div>
-      <div class="flex flex-col items-center gap-2 px-4 py-10 text-center">
-        <span class="font-['Georgia',serif] text-5xl text-primaria-escura md:text-6xl">8</span>
-        <span class="text-xs uppercase tracking-[0.2em] text-texto-suave">hóspedes no máximo</span>
-      </div>
-    </div>
     </section>
 
     <!-- Escolha o seu espaço -->
@@ -165,10 +168,10 @@ require __DIR__ . '/inc/cabecalho.php';
     <section class="grid md:grid-cols-2">
       <img src="imagens/geral/imagem_3.jpg" alt="Barco tradicional na praia da Nazaré ao pôr do sol" width="1200" height="800" loading="lazy" class="order-last aspect-[4/3] w-full object-cover md:order-first md:h-full">
       <div class="flex flex-col justify-center px-6 py-16 md:px-10 lg:px-12 xl:px-16 2xl:px-20">
-        <p class="mb-6 text-xs tracking-[0.25em] text-primaria" data-idiomas="exp.s2_pequeno">PERTO DE TUDO</p>
-        <h2 class="mb-8 font-['Georgia',serif] text-4xl leading-tight text-primaria-escura whitespace-pre-line lg:text-6xl lg:leading-none" data-idiomas="exp.s2_titulo">A vila, o mar<br>e as tradições.</h2>
-        <p class="mb-6 text-lg leading-loose text-texto-suave" data-idiomas="exp.s2_p1">Da praia aos miradouros, dos restaurantes às ruas tradicionais, os 7 Saias são o ponto de partida ideal para explorar a Nazaré.</p>
-        <p class="mb-6 text-lg leading-loose text-texto-suave" data-idiomas="exp.s2_p2">Passeie à beira-mar, visite o Sítio, prove o peixe fresco e deixe-se surpreender pelas ondas gigantes no inverno.</p>
+        <p class="mb-6 text-xs tracking-[0.25em] text-primaria">PERTO DE TUDO</p>
+        <h2 class="mb-8 font-['Georgia',serif] text-4xl leading-tight text-primaria-escura whitespace-pre-line lg:text-6xl lg:leading-none">A vila, o mar<br>e as tradições.</h2>
+        <p class="mb-6 text-lg leading-loose text-texto-suave">Da praia aos miradouros, dos restaurantes às ruas tradicionais, os 7 Saias são o ponto de partida ideal para explorar a Nazaré.</p>
+        <p class="mb-6 text-lg leading-loose text-texto-suave">Passeie à beira-mar, visite o Sítio, prove o peixe fresco e deixe-se surpreender pelas ondas gigantes no inverno.</p>
         <a href="nazare.php" class="mt-5 inline-flex w-fit items-center gap-2 border-b border-primaria pb-2.5 text-xs tracking-[0.2em] text-primaria transition-colors hover:border-acento hover:text-acento">CONHECER A NAZARÉ<span class="icone icone-seta size-4"></span></a>
       </div>
     </section>
@@ -250,7 +253,7 @@ require __DIR__ . '/inc/cabecalho.php';
         <li class="border-t border-borda pt-6">
           <span class="font-['Georgia',serif] text-4xl text-acento">03</span>
           <h3 class="mb-2 mt-3 text-lg font-semibold text-primaria-escura">Receba a confirmação</h3>
-          <p class="leading-relaxed text-texto-suave">Preencha os seus dados e recebe a confirmação por e-mail.</p>
+          <p class="leading-relaxed text-texto-suave">Preencha os seus dados e receba a confirmação por e-mail.</p>
         </li>
       </ol>
     </section>
@@ -258,7 +261,7 @@ require __DIR__ . '/inc/cabecalho.php';
     <!-- Reservar -->
     <section class="flex flex-col items-center bg-primaria px-6 py-12 text-center text-white md:py-16">
       <p class="mb-6 text-xs tracking-[0.25em]">APARTAMENTOS 7 SAIAS</p>
-      <h2 class="mb-8 max-w-3xl font-['Georgia',serif] text-4xl leading-snug lg:text-6xl lg:leading-tight" data-idiomas="exp.cta_titulo">Pronto para viver a Nazaré?</h2>
+      <h2 class="mb-8 max-w-3xl font-['Georgia',serif] text-4xl leading-snug lg:text-6xl lg:leading-tight">Pronto para viver a Nazaré?</h2>
       <a href="reservar.php" class="border border-white px-9 py-4 text-xs tracking-[0.2em] transition-colors hover:border-acento-claro hover:text-acento-claro">RESERVAR AGORA</a>
     </section>
   </main>

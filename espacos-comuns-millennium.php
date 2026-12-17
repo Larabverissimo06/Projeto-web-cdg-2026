@@ -18,7 +18,7 @@ $fotografias = [
 ];
 ?>
 <!DOCTYPE html>
-<html lang="pt-PT">
+<html lang="<?= ($_COOKIE['idioma'] ?? 'pt') === 'en' ? 'en' : 'pt-PT' ?>">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,6 +31,7 @@ $fotografias = [
   <link rel="stylesheet" href="css/icones.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/css/glightbox.min.css">
   <script src="https://cdn.jsdelivr.net/npm/glightbox@3.3.0/dist/js/glightbox.min.js" defer></script>
+  <script src="js/idiomas.js" defer></script>
   <script src="js/espacos-comuns.js" defer></script>
 </head>
 <body class="bg-fundo font-['Arial',sans-serif] text-texto">
@@ -41,8 +42,7 @@ $fotografias = [
       <p class="text-xs tracking-[0.25em] text-primaria-escura">APARTAMENTOS 7 SAIAS</p>
       <h1 class="my-6 font-['Georgia',serif] text-4xl text-primaria-escura md:text-5xl lg:text-6xl">Espaços Comuns do Millennium</h1>
       <p class="leading-relaxed text-texto-suave">
-        Estes espaços partilhados estão disponíveis para os hóspedes
-        dos seguintes alojamentos:
+        Estes espaços partilhados estão disponíveis para os hóspedes dos seguintes alojamentos:
       </p>
 
       <!-- Links para os alojamentos -->

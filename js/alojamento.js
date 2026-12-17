@@ -1,53 +1,53 @@
-// Visualizador das fotografias (setas, teclado e Esc).
-(function () {
-  const botoes = document.querySelectorAll("#galeria-fotografias button");
-  const visualizador = document.getElementById("visualizador");
-  const imagem = document.getElementById("visualizador-imagem");
-  const legenda = document.getElementById("visualizador-legenda");
-  let indiceAtual = 0;
+// Visualizador das fotografias da galeria (setas, teclado e Esc).
+const fotografias = document.querySelectorAll('#galeria-fotografias button');
+const visualizador = document.querySelector('#visualizador');
+const imagemGrande = document.querySelector('#visualizador-imagem');
+const legenda = document.querySelector('#visualizador-legenda');
+let atual = 0;
 
-  function mostrarFotografia() {
-    const botao = botoes[indiceAtual];
-    imagem.src = botao.dataset.src;
-    imagem.alt = botao.dataset.legenda;
-    legenda.textContent = botao.dataset.legenda + " - " + (indiceAtual + 1) + " / " + botoes.length;
-  }
+function mostrarFotografia() {
+  const fotografia = fotografias[atual];
+  const texto = traduzir(fotografia.dataset.legenda);
 
-  function abrir(indice) {
-    indiceAtual = indice;
-    mostrarFotografia();
-    visualizador.hidden = false;
-    document.body.classList.add("overflow-hidden");
-  }
+  imagemGrande.src = fotografia.dataset.src;
+  imagemGrande.alt = texto;
+  legenda.textContent = texto + ' - ' + (atual + 1) + ' / ' + fotografias.length;
+}
 
-  function fechar() {
-    visualizador.hidden = true;
-    document.body.classList.remove("overflow-hidden");
-  }
+function abrir(indice) {
+  atual = indice;
+  mostrarFotografia();
+  visualizador.hidden = false;
+  document.body.classList.add('overflow-hidden');
+}
 
-  // Anterior / seguinte (volta ao início)
-  function mudar(passo) {
-    indiceAtual = (indiceAtual + passo + botoes.length) % botoes.length;
-    mostrarFotografia();
-  }
+function fechar() {
+  visualizador.hidden = true;
+  document.body.classList.remove('overflow-hidden');
+}
 
-  botoes.forEach((botao, indice) => {
-    botao.addEventListener("click", () => abrir(indice));
-  });
+// Anterior ou seguinte (depois da última volta à primeira)
+function andar(passo) {
+  atual = (atual + passo + fotografias.length) % fotografias.length;
+  mostrarFotografia();
+}
 
-  visualizador.querySelector(".visualizador-fechar").addEventListener("click", fechar);
-  visualizador.querySelector(".anterior").addEventListener("click", () => mudar(-1));
-  visualizador.querySelector(".seguinte").addEventListener("click", () => mudar(1));
+fotografias.forEach((fotografia, indice) => {
+  fotografia.addEventListener('click', () => abrir(indice));
+});
 
-  // Fechar ao clicar fora da fotografia
-  visualizador.addEventListener("click", (evento) => {
-    if (evento.target === visualizador) fechar();
-  });
+document.querySelector('#visualizador-fechar').addEventListener('click', fechar);
+document.querySelector('#visualizador-anterior').addEventListener('click', () => andar(-1));
+document.querySelector('#visualizador-seguinte').addEventListener('click', () => andar(1));
 
-  document.addEventListener("keydown", (evento) => {
-    if (visualizador.hidden) return;
-    if (evento.key === "Escape") fechar();
-    if (evento.key === "ArrowLeft") mudar(-1);
-    if (evento.key === "ArrowRight") mudar(1);
-  });
-})();
+// Clicar fora da fotografia fecha
+visualizador.addEventListener('click', (evento) => {
+  if (evento.target === visualizador) fechar();
+});
+
+document.addEventListener('keydown', (evento) => {
+  if (visualizador.hidden) return;
+  if (evento.key === 'Escape') fechar();
+  if (evento.key === 'ArrowLeft') andar(-1);
+  if (evento.key === 'ArrowRight') andar(1);
+});

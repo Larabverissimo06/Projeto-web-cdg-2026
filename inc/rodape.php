@@ -11,12 +11,13 @@
 
     <div class="grid grid-cols-2 justify-items-center gap-x-10 gap-y-2 md:justify-items-start">
       <h3 class="col-span-2 mb-2 text-xs font-semibold uppercase tracking-widest">Explorar</h3>
-      <a href="index.php" class="hover:text-acento" data-idiomas="menu.inicio">Início</a>
-      <a href="alojamentos.php" class="hover:text-acento" data-idiomas="menu.alojamentos">Alojamentos</a>
-      <a href="experiencia.php" class="hover:text-acento" data-idiomas="menu.experiencia">A Experiência</a>
-      <a href="avaliacoes.php" class="hover:text-acento" data-idiomas="menu.avaliacoes">Avaliações</a>
-      <a href="contactos.php" class="hover:text-acento" data-idiomas="menu.contactos">Contactos</a>
-      <a href="reservar.php" class="hover:text-acento" data-idiomas="menu.reservar">Reservar</a>
+      <a href="index.php" class="hover:text-acento">Início</a>
+      <a href="alojamentos.php" class="hover:text-acento">Alojamentos</a>
+      <a href="experiencia.php" class="hover:text-acento">A Experiência</a>
+      <a href="nazare.php" class="hover:text-acento">Nazaré</a>
+      <a href="avaliacoes.php" class="hover:text-acento">Avaliações</a>
+      <a href="contactos.php" class="hover:text-acento">Contactos</a>
+      <a href="reservar.php" class="hover:text-acento">Reservar</a>
     </div>
 
     <div class="flex w-full flex-col items-center gap-2.5 border-t border-borda pt-4 text-xs md:col-span-full md:flex-row md:justify-between">
@@ -26,4 +27,4 @@
   </footer>
 
 </body>
-</html>
+</html>

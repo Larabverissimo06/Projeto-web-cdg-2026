@@ -76,8 +76,8 @@ $consulta->execute(['id' => $alojamento['id']]);
 $avaliacoes = $consulta->fetchAll();
 $media = count($avaliacoes) > 0 ? round(array_sum(array_column($avaliacoes, 'classificacao')) / count($avaliacoes), 1) : 0;
 
-// Preço mais baixo das três épocas
-$precoDesde = min(array_filter([$alojamento['preco_baixa'], $alojamento['preco_media'], $alojamento['preco_alta']], 'is_numeric') ?: [$alojamento['preco_noite']]);
+// Preço mais baixo: o da época baixa
+$precoDesde = $alojamento['preco_baixa'] ?? $alojamento['preco_noite'];
 
 // Veio da pesquisa do Reservar: mantém as datas
 $pesquisa = array_intersect_key($_GET, array_flip(['check_in', 'check_out', 'adultos', 'criancas', 'quartos']));
@@ -101,12 +101,12 @@ require __DIR__ . '/inc/cabecalho.php';
       <div class="mx-auto max-w-screen-2xl absolute inset-x-0 bottom-0 flex flex-col items-start gap-6 px-6 pb-8 md:flex-row md:items-end md:justify-between md:pb-16 md:px-9 lg:px-11 xl:px-14">
         <div>
           <?php if ($veioDaPesquisa): ?>
-            <a href="reservar.php?<?= h(http_build_query($pesquisa)) ?>" class="mb-6 inline-flex w-fit items-center gap-2 border-b border-white pb-1 text-sm tracking-wide transition-colors hover:border-acento-claro hover:text-acento-claro"><span class="icone icone-voltar size-4" aria-hidden="true"></span> <span data-idiomas="det.voltar_pesquisa">Voltar aos resultados</span></a>
+            <a href="reservar.php?<?= h(http_build_query($pesquisa)) ?>" class="mb-6 inline-flex w-fit items-center gap-2 border-b border-white pb-1 text-sm tracking-wide transition-colors hover:border-acento-claro hover:text-acento-claro"><span class="icone icone-voltar size-4" aria-hidden="true"></span> <span>Voltar aos resultados</span></a>
           <?php endif; ?>
-          <p class="mb-3 text-sm tracking-[0.25em]" data-idiomas="det.kicker">APARTAMENTOS 7 SAIAS - NAZARÉ</p>
+          <p class="mb-3 text-sm tracking-[0.25em]">APARTAMENTOS 7 SAIAS - NAZARÉ</p>
           <h1 class="font-['Georgia',serif] text-4xl leading-tight md:text-5xl lg:text-6xl"><?= h($alojamento['nome']) ?></h1>
         </div>
-        <a href="#galeria" class="shrink-0 border-b border-white pb-1.5 text-lg transition-colors hover:border-acento-claro hover:text-acento-claro" data-idiomas="det.ver_galeria">+ Ver galeria</a>
+        <a href="#galeria" class="shrink-0 border-b border-white pb-1.5 text-lg transition-colors hover:border-acento-claro hover:text-acento-claro">+ Ver galeria</a>
       </div>
     </section>
 
@@ -114,10 +114,10 @@ require __DIR__ . '/inc/cabecalho.php';
     <section id="galeria" class="mx-auto max-w-screen-2xl px-6 py-12 md:py-16 md:px-9 lg:px-11 xl:px-14">
       <div class="mb-7">
         <div class="mb-4 flex items-center gap-4 text-xs tracking-[0.15em] text-primaria-escura md:gap-6 md:text-sm md:tracking-[0.2em]">
-          <span data-idiomas="det.galeria_label">DESCUBRA O ALOJAMENTO</span>
+          <span>DESCUBRA O ALOJAMENTO</span>
           <span class="h-px w-12 bg-azul-medio md:w-24"></span>
         </div>
-        <h2 class="mb-3.5 font-['Georgia',serif] text-4xl leading-tight text-primaria-escura lg:text-6xl" data-idiomas="det.galeria_titulo">Um espaço para descobrir.</h2>
+        <h2 class="mb-3.5 font-['Georgia',serif] text-4xl leading-tight text-primaria-escura lg:text-6xl">Um espaço para descobrir.</h2>
         <p class="text-lg leading-relaxed text-texto-suave">Explore a galeria e conheça melhor este alojamento e todos os seus detalhes.</p>
       </div>
 
@@ -135,17 +135,17 @@ require __DIR__ . '/inc/cabecalho.php';
     <section class="mx-auto max-w-screen-2xl px-6 pb-12 pt-5 text-primaria-escura md:pb-16 md:px-9 lg:px-11 xl:px-14">
 
       <!-- Características -->
-      <h2 class="mb-5 font-['Georgia',serif] text-3xl leading-tight text-primaria-escura lg:text-4xl" data-idiomas="det.caract">Características</h2>
+      <h2 class="mb-5 font-['Georgia',serif] text-3xl leading-tight text-primaria-escura lg:text-4xl">Características</h2>
       <div class="grid gap-4 md:grid-cols-3">
         <?php foreach ([
-            ['♙', 'Capacidade', 'det.capacidade', $alojamento['capacidade'] . ($alojamento['capacidade'] == 1 ? ' hóspede' : ' hóspedes')],
-            ['▤', 'Quartos', 'det.quartos', $alojamento['quartos']],
-            ['€', 'Preço', 'det.preco', 'Desde ' . euros($precoDesde) . ' / noite'],
-        ] as [$simbolo, $rotulo, $traducao, $valor]): ?>
+            ['icone-hospedes', 'Capacidade', plural($alojamento['capacidade'], 'hóspede', 'hóspedes')],
+            ['icone-quartos', 'Quartos', $alojamento['quartos']],
+            ['icone-preco', 'Preço', 'Desde ' . euros($precoDesde) . ' / noite'],
+        ] as [$icone, $rotulo, $valor]): ?>
           <div class="flex min-h-[85px] items-center gap-4 rounded-lg border border-borda bg-fundo-alt px-5 py-4">
-            <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-azul-claro text-xl" aria-hidden="true"><?= $simbolo ?></span>
+            <span class="flex size-12 shrink-0 items-center justify-center rounded-full bg-azul-claro"><span class="icone <?= $icone ?> size-6" aria-hidden="true"></span></span>
             <div>
-              <span class="mb-0.5 block text-sm text-texto-suave" data-idiomas="<?= $traducao ?>"><?= $rotulo ?></span>
+              <span class="mb-0.5 block text-sm text-texto-suave"><?= $rotulo ?></span>
               <strong class="text-lg font-semibold"><?= h($valor) ?></strong>
             </div>
           </div>
@@ -153,7 +153,7 @@ require __DIR__ . '/inc/cabecalho.php';
       </div>
 
       <!-- Comodidades -->
-      <h2 class="mt-9 mb-5 font-['Georgia',serif] text-3xl leading-tight text-primaria-escura lg:text-4xl" data-idiomas="det.comodidades">Comodidades</h2>
+      <h2 class="mt-9 mb-5 font-['Georgia',serif] text-3xl leading-tight text-primaria-escura lg:text-4xl">Comodidades</h2>
       <ul class="grid gap-x-6 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
         <?php foreach (lerLista($alojamento['comodidades']) as $comodidade): ?>
           <li class="flex items-center gap-3">
@@ -183,7 +183,7 @@ require __DIR__ . '/inc/cabecalho.php';
       <!-- Descrição -->
       <div class="mt-10">
         <p class="mb-2.5 text-xs uppercase tracking-[0.16em] text-texto-suave"><?= h($alojamento['nome']) ?></p>
-        <h2 class="mb-5 font-['Georgia',serif] text-3xl leading-tight text-primaria-escura lg:text-4xl" data-idiomas="det.titulo_desc">Conforto e tranquilidade na Nazaré.</h2>
+        <h2 class="mb-5 font-['Georgia',serif] text-3xl leading-tight text-primaria-escura lg:text-4xl">Conforto e tranquilidade na Nazaré.</h2>
         <p class="mb-2 max-w-4xl leading-relaxed text-texto-suave"><?= h($alojamento['descricao'] ?: 'Um alojamento confortável no centro da Nazaré, perto da praia, do comércio e dos restaurantes.') ?></p>
       </div>
 
@@ -196,7 +196,7 @@ require __DIR__ . '/inc/cabecalho.php';
             <?= h($alojamento['localizacao']) ?>
           </p>
           <?php if ($alojamento['link_mapa'] !== ''): ?>
-            <a href="<?= h($alojamento['link_mapa']) ?>" target="_blank" rel="noopener" class="inline-flex w-fit items-center gap-1.5 border-b border-primaria-escura pb-1 text-sm text-primaria-escura hover:border-acento hover:text-acento">Abrir no Google Maps <span class="icone icone-externo size-4" aria-hidden="true"></span><span class="sr-only"> (abre numa nova janela)</span></a>
+            <a href="<?= h($alojamento['link_mapa']) ?>" target="_blank" rel="noopener noreferrer" class="inline-flex w-fit items-center gap-1.5 border-b border-primaria-escura pb-1 text-sm text-primaria-escura hover:border-acento hover:text-acento">Abrir no Google Maps <span class="icone icone-externo size-4" aria-hidden="true"></span><span class="sr-only"> (abre numa nova janela)</span></a>
           <?php endif; ?>
           <iframe src="https://www.google.com/maps?q=<?= urlencode($alojamento['localizacao']) ?>&amp;output=embed" title="Mapa: <?= h($alojamento['nome']) ?>" loading="lazy" class="mt-5 h-80 w-full rounded-lg border-0"></iframe>
         </div>
@@ -221,7 +221,7 @@ require __DIR__ . '/inc/cabecalho.php';
               <label class="peer cursor-pointer text-borda transition hover:scale-110 has-[:checked]:text-primaria-escura peer-has-[:checked]:text-primaria-escura">
                 <input type="radio" name="classificacao" value="<?= $n ?>" <?= $n === 5 ? 'required' : '' ?> class="sr-only">
                 <span class="icone icone-estrela-cheia size-8" aria-hidden="true"></span>
-                <span class="sr-only"><?= $n ?> <?= $n === 1 ? 'estrela' : 'estrelas' ?></span>
+                <span class="sr-only"><?= plural($n, 'estrela', 'estrelas') ?></span>
               </label>
             <?php endfor; ?>
           </div>
@@ -237,9 +237,11 @@ require __DIR__ . '/inc/cabecalho.php';
 
         <!-- Avaliações deste alojamento -->
         <p class="mb-4 mt-10 font-semibold text-primaria-escura">
-          <?= count($avaliacoes) > 0
-              ? str_replace('.', ',', $media) . ' em 5 · ' . count($avaliacoes) . (count($avaliacoes) === 1 ? ' avaliação' : ' avaliações')
-              : 'Ainda não há avaliações. Seja o primeiro a avaliar!' ?>
+          <?php if (count($avaliacoes) > 0): ?>
+            <?= number_format($media, 1, ',', '') ?> em 5 · <?= plural(count($avaliacoes), 'avaliação', 'avaliações') ?>
+          <?php else: ?>
+            Ainda não há avaliações. Seja o primeiro a avaliar!
+          <?php endif; ?>
         </p>
         <ul class="grid gap-4 md:grid-cols-2">
           <?php foreach ($avaliacoes as $avaliacao): ?>
@@ -255,7 +257,7 @@ require __DIR__ . '/inc/cabecalho.php';
               <?php if ($avaliacao['comentario'] !== ''): ?>
                 <p class="leading-relaxed text-texto-suave"><?= h($avaliacao['comentario']) ?></p>
               <?php endif; ?>
-              <span class="text-xs text-texto-suave"><?= date('d/m/Y', strtotime($avaliacao['criado_em'])) ?></span>
+              <span class="text-xs text-texto-suave"><?= dataCurta($avaliacao['criado_em']) ?></span>
             </li>
           <?php endforeach; ?>
         </ul>
@@ -265,17 +267,17 @@ require __DIR__ . '/inc/cabecalho.php';
       <!-- Datas já reservadas -->
       <div class="mt-9 flex flex-col gap-6 border-t border-borda pt-7 md:flex-row md:items-center md:justify-between">
         <div>
-          <h2 class="mb-5 font-['Georgia',serif] text-3xl leading-tight text-primaria-escura lg:text-4xl" data-idiomas="det.ocupado_titulo">Datas já reservadas</h2>
+          <h2 class="mb-5 font-['Georgia',serif] text-3xl leading-tight text-primaria-escura lg:text-4xl">Datas já reservadas</h2>
           <ul class="leading-relaxed text-texto-suave">
             <?php if (count($ocupacao) === 0): ?>
               <li>Não há datas reservadas.</li>
             <?php endif; ?>
             <?php foreach ($ocupacao as $periodo): ?>
-              <li>De <?= date('d/m/Y', strtotime($periodo['check_in'])) ?> a <?= date('d/m/Y', strtotime($periodo['check_out'])) ?></li>
+              <li>De <?= dataCurta($periodo['check_in']) ?> a <?= dataCurta($periodo['check_out']) ?></li>
             <?php endforeach; ?>
           </ul>
         </div>
-        <a href="reservar.php?<?= h(http_build_query(['alojamento' => $alojamento['id']] + $pesquisa)) ?>" class="shrink-0 rounded-md bg-primaria-escura px-6 py-4 text-center text-sm tracking-wide text-white transition-colors hover:bg-acento-claro hover:text-primaria-escura" data-idiomas="det.disponibilidade">CONSULTAR DISPONIBILIDADE</a>
+        <a href="reservar.php?<?= h(http_build_query(['alojamento' => $alojamento['id']] + $pesquisa)) ?>" class="shrink-0 rounded-md bg-primaria-escura px-6 py-4 text-center text-sm tracking-wide text-white transition-colors hover:bg-acento-claro hover:text-primaria-escura">CONSULTAR DISPONIBILIDADE</a>
       </div>
 
     </section>
@@ -283,13 +285,13 @@ require __DIR__ . '/inc/cabecalho.php';
 
   <!-- Visualizador de fotografias -->
   <div id="visualizador" class="fixed inset-0 z-50 items-center justify-center bg-sobreposicao [&:not([hidden])]:flex" hidden>
-    <button type="button" class="visualizador-fechar absolute right-7 top-5 text-white" aria-label="Fechar"><span class="icone icone-fechar size-10" aria-hidden="true"></span></button>
-    <button type="button" class="anterior absolute left-2 top-1/2 -translate-y-1/2 px-5 py-3 text-white" aria-label="Fotografia anterior"><span class="icone icone-anterior size-12" aria-hidden="true"></span></button>
+    <button type="button" id="visualizador-fechar" class="absolute right-7 top-5 text-white" aria-label="Fechar"><span class="icone icone-fechar size-10" aria-hidden="true"></span></button>
+    <button type="button" id="visualizador-anterior" class="absolute left-2 top-1/2 -translate-y-1/2 px-5 py-3 text-white" aria-label="Fotografia anterior"><span class="icone icone-anterior size-12" aria-hidden="true"></span></button>
     <figure class="max-w-[90vw] text-center text-white">
       <img id="visualizador-imagem" src="" alt="" class="mx-auto max-h-[82vh] max-w-full">
       <figcaption id="visualizador-legenda" class="mt-3.5 text-base tracking-wide"></figcaption>
     </figure>
-    <button type="button" class="seguinte absolute right-2 top-1/2 -translate-y-1/2 px-5 py-3 text-white" aria-label="Fotografia seguinte"><span class="icone icone-seguinte size-12" aria-hidden="true"></span></button>
+    <button type="button" id="visualizador-seguinte" class="absolute right-2 top-1/2 -translate-y-1/2 px-5 py-3 text-white" aria-label="Fotografia seguinte"><span class="icone icone-seguinte size-12" aria-hidden="true"></span></button>
   </div>
 
-<?php require __DIR__ . '/inc/rodape.php'; ?>
+<?php require __DIR__ . '/inc/rodape.php'; ?>

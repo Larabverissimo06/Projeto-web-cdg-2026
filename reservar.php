@@ -69,6 +69,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $erroReserva = 'Escreva o nome completo (pelo menos 3 letras).';
     } elseif (!filter_var($dados['email'], FILTER_VALIDATE_EMAIL)) {
         $erroReserva = 'O e-mail indicado não é válido.';
+    } elseif ($dados['telefone'] !== '' && !preg_match('/^[0-9 ]{6,15}$/', $dados['telefone'])) {
+        $erroReserva = 'O telefone só pode ter números (6 a 15).';
     } elseif ($hospedes > $escolhido['capacidade']) {
         $erroReserva = 'O alojamento não tem capacidade para tantos hóspedes.';
     } else {
@@ -96,6 +98,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
 
         if ($erroReserva === '') {
+            $idioma     = ($_COOKIE['idioma'] ?? 'pt') === 'en' ? 'en' : 'pt'; // para o e-mail
             $desconto   = round($precoTotal * $percentagem / 100, 2);
             $precoTotal = round($precoTotal - $desconto, 2);
             $referencia = gerarReferencia($bd);
@@ -103,7 +106,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             // Só insere se as datas continuarem livres
             $inserir = $bd->prepare("INSERT INTO reservas
                 (referencia, alojamento_id, nome, email, telefone, check_in, check_out, hospedes, preco_total, codigo, desconto, estado, notas, idioma, criado_em)
-                SELECT :referencia, :alojamento, :nome, :email, :telefone, :entrada, :saida, :hospedes, :preco_total, :codigo, :desconto, 'confirmada', :notas, 'pt', :criado_em
+                SELECT :referencia, :alojamento, :nome, :email, :telefone, :entrada, :saida, :hospedes, :preco_total, :codigo, :desconto, 'confirmada', :notas, :idioma, :criado_em
                 WHERE NOT EXISTS (
                     SELECT 1 FROM reservas
                     WHERE alojamento_id = :alojamento AND estado = 'confirmada' AND check_in < :saida AND check_out > :entrada
@@ -121,6 +124,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'codigo'      => $codigoUsado,
                 'desconto'    => $desconto,
                 'notas'       => mb_substr($dados['notas'], 0, 500),
+                'idioma'      => $idioma,
                 'criado_em'   => date('c'),
             ]);
 
@@ -131,7 +135,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'referencia'  => $referencia,
                     'nome'        => $dados['nome'],
                     'email'       => $dados['email'],
-                    'idioma'      => 'pt',
+                    'idioma'      => $idioma,
                     'alojamento'  => $escolhido['nome'],
                     'check_in'    => $entrada,
                     'check_out'   => $saida,
@@ -193,8 +197,8 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
     <section class="relative flex min-h-[60svh] items-end bg-[url('imagens/geral/foto_reservas.jpeg')] bg-cover bg-center px-6 pb-28 pt-40 md:px-20 lg:px-24 xl:px-32 2xl:px-40">
       <div class="absolute inset-0 bg-black/45"></div>
       <div class="relative text-white">
-        <h1 class="mb-5 font-['Georgia',serif] text-4xl leading-none md:text-6xl" data-idiomas="res.titulo">Encontre o seu<br>alojamento.</h1>
-        <p class="max-w-xl text-base leading-relaxed md:text-lg" data-idiomas="res.sub">Selecione as datas da sua estadia e indique quem vai viajar.</p>
+        <h1 class="mb-5 font-['Georgia',serif] text-4xl leading-none md:text-6xl">Encontre o seu<br>alojamento.</h1>
+        <p class="max-w-xl text-base leading-relaxed md:text-lg">Selecione as datas da sua estadia e indique quem vai viajar.</p>
       </div>
     </section>
 
@@ -207,9 +211,9 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
           <h2 class="mb-3 font-['Georgia',serif] text-3xl text-primaria-escura">Obrigado, <?= h($confirmacao['nome']) ?>!</h2>
           <p class="text-xl font-bold text-primaria">Referência: <?= h($confirmacao['referencia']) ?></p>
           <p><?= h($confirmacao['alojamento_nome']) ?></p>
-          <p>De <?= date('d/m/Y', strtotime($confirmacao['check_in'])) ?> a <?= date('d/m/Y', strtotime($confirmacao['check_out'])) ?> · <?= calcularNoites($confirmacao['check_in'], $confirmacao['check_out']) ?> noites</p>
+          <p>De <?= dataCurta($confirmacao['check_in']) ?> a <?= dataCurta($confirmacao['check_out']) ?> · <?= plural(calcularNoites($confirmacao['check_in'], $confirmacao['check_out']), 'noite', 'noites') ?></p>
           <?php if ($confirmacao['desconto'] > 0): ?>
-            <p class="text-sucesso-escuro">Desconto <?= $confirmacao['codigo'] === 'CLIENTE HABITUAL' ? 'de cliente habitual' : h($confirmacao['codigo']) ?>: −<?= euros($confirmacao['desconto']) ?></p>
+            <p class="text-sucesso-escuro"><?= $confirmacao['codigo'] === 'CLIENTE HABITUAL' ? 'Desconto de cliente habitual' : 'Desconto ' . h($confirmacao['codigo']) ?>: −<?= euros($confirmacao['desconto']) ?></p>
           <?php endif; ?>
           <strong>Total: <?= euros($confirmacao['preco_total']) ?></strong>
           <p class="text-sm text-texto-suave">Enviámos os dados da reserva para <?= h($confirmacao['email']) ?>.</p>
@@ -225,16 +229,16 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
       <!-- 3. Dados do cliente -->
       <section class="relative z-10 -mt-20 px-4 pb-20 md:px-6">
         <div class="mx-auto max-w-2xl rounded-3xl border border-borda bg-white px-5 py-8 shadow-sm md:px-10 md:py-10">
-          <p class="mb-2 text-xs tracking-[0.25em] text-primaria" data-idiomas="res.dados_label">OS SEUS DADOS</p>
-          <h2 class="mb-5 font-['Georgia',serif] text-3xl text-primaria-escura" data-idiomas="res.dados_titulo">Complete a sua reserva.</h2>
+          <p class="mb-2 text-xs tracking-[0.25em] text-primaria">OS SEUS DADOS</p>
+          <h2 class="mb-5 font-['Georgia',serif] text-3xl text-primaria-escura">Complete a sua reserva.</h2>
 
           <div class="mb-6 grid gap-1 bg-fundo px-5 py-4">
             <h3 class="font-['Georgia',serif] text-xl text-primaria-escura"><?= h($escolhido['nome']) ?></h3>
-            <p>De <?= date('d/m/Y', strtotime($entrada)) ?> a <?= date('d/m/Y', strtotime($saida)) ?> · <?= calcularNoites($entrada, $saida) ?> noites · <?= $hospedes ?> hóspedes</p>
+            <p>De <?= dataCurta($entrada) ?> a <?= dataCurta($saida) ?> · <?= plural(calcularNoites($entrada, $saida), 'noite', 'noites') ?> · <?= plural($hospedes, 'hóspede', 'hóspedes') ?></p>
             <strong>Total: <?= euros(calcularTotalPorEpoca($escolhido, $entrada, $saida)) ?></strong>
           </div>
 
-          <form id="form-reserva" action="reservar.php" method="post" class="flex flex-col gap-4">
+          <form action="reservar.php" method="post" class="flex flex-col gap-4">
             <input type="hidden" name="alojamento" value="<?= $escolhido['id'] ?>">
             <input type="hidden" name="check_in" value="<?= h($entrada) ?>">
             <input type="hidden" name="check_out" value="<?= h($saida) ?>">
@@ -278,7 +282,7 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
             <div class="grid gap-1.5">
               <label for="cliente-codigo" class="text-sm font-bold text-texto-suave">Código promocional (opcional)</label>
               <input type="text" id="cliente-codigo" name="codigo" value="<?= h($dados['codigo']) ?>" maxlength="20" autocomplete="off" class="w-full border border-borda p-3 uppercase focus:outline focus:outline-2 focus:outline-offset-1 focus:outline-primaria">
-              <p class="text-xs leading-relaxed text-texto-suave">Já ficou connosco? Clientes habituais têm 10% de desconto, aplicado automaticamente ao confirmar.</p>
+              <p class="text-xs leading-relaxed text-texto-suave">Já ficou connosco? Clientes habituais têm <?= DESCONTO_HABITUAL ?>% de desconto, aplicado automaticamente ao confirmar.</p>
             </div>
 
             <?php if ($erroReserva !== ''): ?>
@@ -297,23 +301,23 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
 
       <!-- 1. Pesquisa -->
       <section class="relative z-10 mx-auto -mt-20 max-w-screen-2xl px-4 pb-16 md:px-16 md:pb-24 lg:px-20 xl:px-28">
-        <form id="form-pesquisa" action="reservar.php" method="get" class="grid gap-5 rounded-3xl border border-borda bg-white p-5 shadow-xl md:grid-cols-2 md:p-9 lg:grid-cols-[1fr_1fr_1fr_1.4fr]">
+        <form action="reservar.php" method="get" class="grid gap-5 rounded-3xl border border-borda bg-white p-5 shadow-xl md:grid-cols-2 md:p-9 lg:grid-cols-[1fr_1fr_1fr_1.4fr]">
           <?php if ($idEscolhido && $entrada === ''): ?>
             <input type="hidden" name="alojamento" value="<?= $idEscolhido ?>">
           <?php endif; ?>
 
           <div class="flex flex-col gap-2.5">
-            <label for="check-in" class="text-xs tracking-[0.3em] text-texto-suave" data-idiomas="res.checkin">CHECK-IN</label>
+            <label for="check-in" class="text-xs tracking-[0.3em] text-texto-suave">CHECK-IN</label>
             <input type="date" id="check-in" name="check_in" value="<?= h($entrada) ?>" min="<?= date('Y-m-d') ?>" required class="<?= $classeCampo ?>">
           </div>
 
           <div class="flex flex-col gap-2.5">
-            <label for="check-out" class="text-xs tracking-[0.3em] text-texto-suave" data-idiomas="res.checkout">CHECK-OUT</label>
+            <label for="check-out" class="text-xs tracking-[0.3em] text-texto-suave">CHECK-OUT</label>
             <input type="date" id="check-out" name="check_out" value="<?= h($saida) ?>" min="<?= date('Y-m-d') ?>" required class="<?= $classeCampo ?>">
           </div>
 
           <div class="flex flex-col gap-2.5">
-            <label for="tipo-alojamento" class="text-xs tracking-[0.3em] text-texto-suave" data-idiomas="res.tipo">TIPO</label>
+            <label for="tipo-alojamento" class="text-xs tracking-[0.3em] text-texto-suave">TIPO</label>
             <select id="tipo-alojamento" name="tipo" data-maximos="<?= h(json_encode(MAXIMO_PESSOAS)) ?>" class="<?= $classeCampo ?>">
               <option value="">Todos</option>
               <option value="Quarto" <?= $tipo === 'Quarto' ? 'selected' : '' ?>>Quarto</option>
@@ -328,9 +332,9 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
 
           <!-- Ocupação -->
           <div class="relative flex flex-col gap-2.5">
-            <span class="text-xs tracking-[0.3em] text-texto-suave" data-idiomas="res.ocupacao">OCUPAÇÃO</span>
+            <span class="text-xs tracking-[0.3em] text-texto-suave">OCUPAÇÃO</span>
             <button type="button" id="botao-ocupacao" aria-expanded="false" aria-controls="menu-ocupacao" class="relative min-h-[58px] w-full border border-borda bg-white py-2 pl-4 pr-11 text-left">
-              <span class="mb-1 block text-xs text-texto-suave" data-idiomas="res.ocupacao_sel">Selecione a ocupação</span>
+              <span class="mb-1 block text-xs text-texto-suave">Selecione a ocupação</span>
               <strong id="resumo-ocupacao" class="block text-sm font-normal"><?= $adultos ?> adultos · <?= $criancas ?> crianças · <?= $quartos ?> quarto(s)</strong>
               <span class="icone icone-abaixo absolute right-4 top-1/2 size-5 -translate-y-1/2 text-primaria" aria-hidden="true"></span>
             </button>
@@ -353,7 +357,7 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
             </div>
           </div>
 
-          <button type="submit" class="mt-2.5 w-fit border border-primaria bg-primaria px-9 py-4 text-xs tracking-[0.3em] text-white transition hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura lg:col-span-full" data-idiomas="res.pesquisar">PESQUISAR DISPONIBILIDADE</button>
+          <button type="submit" class="mt-2.5 w-fit border border-primaria bg-primaria px-9 py-4 text-xs tracking-[0.3em] text-white transition hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura lg:col-span-full">PESQUISAR DISPONIBILIDADE</button>
         </form>
       </section>
 
@@ -378,8 +382,8 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
                   <div class="flex grow flex-col gap-1 px-6 pb-7 pt-6">
                     <p class="text-xs tracking-[0.2em] text-primaria"><?= h(mb_strtoupper($alojamento['tipologia'])) ?></p>
                     <h3 class="font-['Georgia',serif] text-2xl text-primaria-escura"><?= h($alojamento['nome']) ?></h3>
-                    <span class="text-sm text-texto-suave">Até <?= $alojamento['capacidade'] ?> hóspedes</span>
-                    <p class="my-3 font-bold text-primaria-escura"><?= euros(calcularTotalPorEpoca($alojamento, $entrada, $saida)) ?> por <?= calcularNoites($entrada, $saida) ?> noites</p>
+                    <span class="text-sm text-texto-suave">Até <?= plural($alojamento['capacidade'], 'hóspede', 'hóspedes') ?></span>
+                    <p class="my-3 font-bold text-primaria-escura"><?= euros(calcularTotalPorEpoca($alojamento, $entrada, $saida)) ?> por <?= plural(calcularNoites($entrada, $saida), 'noite', 'noites') ?></p>
                     <a href="reservar.php?<?= h(http_build_query($pesquisa + ['alojamento' => $alojamento['id']])) ?>" class="mt-auto w-fit <?= $classeBotao ?>">RESERVAR</a>
                     <a href="alojamento.php?<?= h(http_build_query(['id' => $alojamento['id']] + $pesquisa)) ?>" class="mt-3 w-fit text-sm text-primaria underline transition-colors hover:text-acento">Ver detalhes</a>
                   </div>
@@ -394,4 +398,4 @@ $classeBotao = 'border border-primaria bg-primaria px-6 py-3 text-xs tracking-[0
 
   </main>
 
-<?php require __DIR__ . '/inc/rodape.php'; ?>
+<?php require __DIR__ . '/inc/rodape.php'; ?>

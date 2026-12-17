@@ -13,30 +13,30 @@ require __DIR__ . '/inc/cabecalho.php';
     <section class="relative min-h-[75svh] bg-[url('imagens/alojamentos/espacos_comuns_millennium/4.jpeg')] bg-cover bg-center">
       <div class="absolute inset-0 bg-black/45"></div>
       <div class="absolute bottom-16 left-6 right-6 text-white md:left-20 lg:left-24 xl:left-32 2xl:left-40">
-        <p class="mb-5 text-xs tracking-[0.3em]" data-idiomas="cont.kicker">APARTAMENTOS 7 SAIAS</p>
-        <h1 class="mb-5 font-['Georgia',serif] text-5xl leading-none md:text-7xl" data-idiomas="cont.titulo">Contactos</h1>
-        <p class="max-w-xl text-base leading-relaxed md:text-lg" data-idiomas="cont.sub">Estamos disponíveis para ajudar a planear a sua estadia.</p>
+        <p class="mb-5 text-xs tracking-[0.3em]">APARTAMENTOS 7 SAIAS</p>
+        <h1 class="mb-5 font-['Georgia',serif] text-5xl leading-none md:text-7xl">Contactos</h1>
+        <p class="max-w-xl text-base leading-relaxed md:text-lg">Estamos disponíveis para ajudar a planear a sua estadia.</p>
       </div>
     </section>
 
     <!-- Como falar connosco -->
     <section class="mx-auto max-w-screen-2xl px-6 py-12 md:py-16 md:px-16 lg:px-20 xl:px-28">
       <p class="mb-6 text-xs tracking-[0.25em] text-primaria">FALE CONNOSCO</p>
-      <h2 class="mb-8 font-['Georgia',serif] text-4xl leading-tight text-primaria-escura lg:text-5xl" data-idiomas="cont.info_titulo">Como falar connosco</h2>
+      <h2 class="mb-8 font-['Georgia',serif] text-4xl leading-tight text-primaria-escura lg:text-5xl">Como falar connosco</h2>
       <div class="grid gap-6 md:grid-cols-3">
         <a href="tel:+351965214539" class="group flex flex-col gap-4 rounded-3xl border border-borda bg-white p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
           <span class="icone icone-telefone size-8 text-primaria"></span>
-          <p class="text-xs uppercase tracking-[0.2em] text-texto-suave" data-idiomas="cont.telefone">Telefone</p>
+          <p class="text-xs uppercase tracking-[0.2em] text-texto-suave">Telefone</p>
           <p class="font-['Georgia',serif] text-xl leading-snug text-primaria-escura">+351 965 214 539</p>
           <span class="mt-auto w-fit border-b border-primaria pb-1 text-xs tracking-[0.2em] text-primaria transition-colors group-hover:border-acento group-hover:text-acento">LIGAR</span>
         </a>
         <a href="mailto:apartamentos7saias@gmail.com" class="group flex flex-col gap-4 rounded-3xl border border-borda bg-white p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
           <span class="icone icone-email size-8 text-primaria"></span>
-          <p class="text-xs uppercase tracking-[0.2em] text-texto-suave" data-idiomas="cont.email">E-mail</p>
+          <p class="text-xs uppercase tracking-[0.2em] text-texto-suave">E-mail</p>
           <p class="font-['Georgia',serif] text-xl leading-snug text-primaria-escura break-all">apartamentos7saias@gmail.com</p>
           <span class="mt-auto w-fit border-b border-primaria pb-1 text-xs tracking-[0.2em] text-primaria transition-colors group-hover:border-acento group-hover:text-acento">ENVIAR E-MAIL</span>
         </a>
-        <a href="https://maps.app.goo.gl/cqWHq9idam2neeZF9" target="_blank" rel="noopener" class="group flex flex-col gap-4 rounded-3xl border border-borda bg-white p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
+        <a href="https://maps.app.goo.gl/cqWHq9idam2neeZF9" target="_blank" rel="noopener noreferrer" class="group flex flex-col gap-4 rounded-3xl border border-borda bg-white p-8 transition duration-300 hover:-translate-y-1 hover:shadow-xl">
           <span class="icone icone-morada size-8 text-primaria"></span>
           <p class="text-xs uppercase tracking-[0.2em] text-texto-suave">Receção</p>
           <p class="font-['Georgia',serif] text-xl leading-snug text-primaria-escura">Edifício Alimentícia<br>Av. do Município 4, 2450-108 Nazaré</p>
@@ -124,7 +124,7 @@ require __DIR__ . '/inc/cabecalho.php';
     <section class="flex flex-col items-center bg-primaria px-6 py-12 text-center text-white md:py-16">
       <p class="mb-6 text-xs tracking-[0.25em]">APARTAMENTOS 7 SAIAS</p>
       <h2 class="mb-8 max-w-3xl font-['Georgia',serif] text-4xl leading-snug lg:text-6xl lg:leading-tight">Pronto para reservar?</h2>
-      <a href="reservar.php" class="border border-white px-9 py-4 text-xs tracking-[0.2em] transition-colors hover:border-acento-claro hover:text-acento-claro" data-idiomas="cont.cta">FAZER UMA RESERVA</a>
+      <a href="reservar.php" class="border border-white px-9 py-4 text-xs tracking-[0.2em] transition-colors hover:border-acento-claro hover:text-acento-claro">FAZER UMA RESERVA</a>
     </section>
   </main>
 

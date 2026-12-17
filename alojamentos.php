@@ -10,9 +10,9 @@ $titulo      = 'Alojamentos | Apartamentos 7 Saias';
 $descricao   = 'Quartos e apartamentos T1 a T4 na Nazaré, com preços, fotografias e disponibilidade.';
 $paginaAtual = 'alojamentos';
 $scripts     = ['js/alojamentos.js'];
-require __DIR__ . '/inc/cabecalho.php';
-
 $classeFiltro = 'shrink-0 whitespace-nowrap border-b-2 border-transparent pb-3 text-xs tracking-[0.15em] text-texto-suave transition-colors hover:text-primaria-escura aria-pressed:border-primaria-escura aria-pressed:text-primaria-escura';
+
+require __DIR__ . '/inc/cabecalho.php';
 ?>
   <main id="conteudo">
 
@@ -20,9 +20,9 @@ $classeFiltro = 'shrink-0 whitespace-nowrap border-b-2 border-transparent pb-3 t
     <section class="relative flex min-h-[50svh] items-center justify-center bg-[url('imagens/geral/imagem_alojamentos.jpg')] bg-cover bg-center px-6 pb-12 pt-32 text-center text-white">
       <div class="absolute inset-0 bg-black/40"></div>
       <div class="relative max-w-3xl">
-        <p class="mb-5 text-xs tracking-[0.3em]" data-idiomas="aloj.kicker">APARTAMENTOS 7 SAIAS</p>
-        <h1 class="mb-5 font-['Georgia',serif] text-5xl leading-none" data-idiomas="aloj.titulo">Alojamentos</h1>
-        <p class="text-sm leading-relaxed" data-idiomas="aloj.sub">Descubra os nossos apartamentos, perfeitos para uma estadia inesquecível na Nazaré.</p>
+        <p class="mb-5 text-xs tracking-[0.3em]">APARTAMENTOS 7 SAIAS</p>
+        <h1 class="mb-5 font-['Georgia',serif] text-5xl leading-none">Alojamentos</h1>
+        <p class="text-sm leading-relaxed">Descubra os nossos apartamentos, perfeitos para uma estadia inesquecível na Nazaré.</p>
       </div>
     </section>
 
@@ -32,14 +32,14 @@ $classeFiltro = 'shrink-0 whitespace-nowrap border-b-2 border-transparent pb-3 t
 
       <!-- Filtros -->
       <div id="filtros" role="group" aria-label="Filtrar por tipo" class="mb-8 flex gap-6 overflow-x-auto border-b border-borda md:mb-11 md:gap-11">
-        <button type="button" data-filtro="todos" aria-pressed="true" class="<?= $classeFiltro ?>" data-idiomas="aloj.filtro_todos">Todos</button>
-        <button type="button" data-filtro="Quarto" aria-pressed="false" class="<?= $classeFiltro ?>" data-idiomas="aloj.filtro_quartos">Quartos</button>
+        <button type="button" data-filtro="todos" aria-pressed="true" class="<?= $classeFiltro ?>">Todos</button>
+        <button type="button" data-filtro="Quarto" aria-pressed="false" class="<?= $classeFiltro ?>">Quartos</button>
         <?php foreach (['T1', 'T2', 'T3', 'T4'] as $tipologia): ?>
           <button type="button" data-filtro="<?= $tipologia ?>" aria-pressed="false" class="<?= $classeFiltro ?>"><?= $tipologia ?></button>
         <?php endforeach; ?>
         <button type="button" data-filtro="favoritos" aria-pressed="false" class="inline-flex items-center gap-1.5 <?= $classeFiltro ?>">
           <span class="icone icone-coracao size-4" aria-hidden="true"></span>
-          <span data-idiomas="aloj.filtro_favoritos">Favoritos</span>
+          <span>Favoritos</span>
         </button>
       </div>
 
@@ -66,4 +66,4 @@ $classeFiltro = 'shrink-0 whitespace-nowrap border-b-2 border-transparent pb-3 t
 
   </main>
 
-<?php require __DIR__ . '/inc/rodape.php'; ?>
+<?php require __DIR__ . '/inc/rodape.php'; ?>

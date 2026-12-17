@@ -190,7 +190,7 @@ $classesCampo  = 'border border-borda bg-white px-2.5 py-2 text-texto focus:bord
           </select>
         </label>
         <label class="grid gap-1">Procurar
-          <input type="search" name="texto" value="<?= htmlspecialchars($filtroTexto) ?>" placeholder="Nome ou e-mail" class="<?= $classesCampo ?> sm:min-w-[180px]">
+          <input type="search" name="texto" value="<?= htmlspecialchars($filtroTexto) ?>" placeholder="Nome, e-mail ou referência" class="<?= $classesCampo ?> sm:min-w-[180px]">
         </label>
         <button type="submit" class="border border-primaria bg-white px-4 py-2 text-primaria hover:border-acento-claro hover:bg-acento-claro hover:text-primaria-escura">Procurar</button>
       </form>
@@ -200,90 +200,90 @@ $classesCampo  = 'border border-borda bg-white px-2.5 py-2 text-texto focus:bord
           <?= count($reservas) ?> reserva(s) · valor das confirmadas: <?= euros($totalConfirmadas) ?>
         </p>
 
-          <div class="overflow-x-auto bg-white">
-            <table class="w-full text-sm">
-              <thead class="whitespace-nowrap bg-primaria text-left text-white">
-                <tr>
-                  <th scope="col" class="px-3 py-2.5 font-semibold">N.º</th>
-                  <th scope="col" class="px-3 py-2.5 font-semibold">Cliente</th>
-                  <th scope="col" class="px-3 py-2.5 font-semibold">Alojamento</th>
-                  <th scope="col" class="px-3 py-2.5 font-semibold">Entrada</th>
-                  <th scope="col" class="px-3 py-2.5 font-semibold">Saída</th>
-                  <th scope="col" class="px-3 py-2.5 font-semibold">Hóspedes</th>
-                  <th scope="col" class="px-3 py-2.5 font-semibold">Total</th>
-                  <th scope="col" class="px-3 py-2.5 font-semibold">Estado</th>
-                  <th scope="col" class="px-3 py-2.5 font-semibold"><span class="sr-only">Ações</span></th>
+        <div class="overflow-x-auto bg-white">
+          <table class="w-full text-sm">
+            <thead class="whitespace-nowrap bg-primaria text-left text-white">
+              <tr>
+                <th scope="col" class="px-3 py-2.5 font-semibold">N.º</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold">Cliente</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold">Alojamento</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold">Entrada</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold">Saída</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold">Hóspedes</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold">Total</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold">Estado</th>
+                <th scope="col" class="px-3 py-2.5 font-semibold"><span class="sr-only">Ações</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-borda border-b border-borda">
+              <?php if (count($reservas) === 0): ?>
+                <tr><td colspan="9" class="px-3 py-2.5">Sem reservas para mostrar.</td></tr>
+              <?php endif; ?>
+              <?php foreach ($reservas as $r): ?>
+                <?php $confirmada = ($r['estado'] === 'confirmada'); ?>
+                <tr class="align-top <?= $confirmada ? '' : 'bg-fundo-alt text-texto-suave' ?>">
+                  <td class="px-3 py-2.5">
+                    <?= $r['id'] ?>
+                    <?php if ($r['referencia']): ?>
+                      <span class="block whitespace-nowrap text-xs text-texto-suave"><?= htmlspecialchars($r['referencia']) ?></span>
+                    <?php endif; ?>
+                  </td>
+                  <td class="px-3 py-2.5">
+                    <strong><?= htmlspecialchars($r['nome']) ?></strong>
+                    <span class="block"><?= htmlspecialchars($r['email']) ?></span>
+                    <span class="block"><?= htmlspecialchars($r['telefone']) ?></span>
+                    <?php if ($r['notas'] !== ''): ?>
+                      <em class="block"><?= htmlspecialchars($r['notas']) ?></em>
+                    <?php endif; ?>
+                  </td>
+                  <td class="px-3 py-2.5"><?= htmlspecialchars($r['alojamento_nome'] ?? '—') ?></td>
+                  <td class="whitespace-nowrap px-3 py-2.5"><?= dataPT($r['check_in']) ?></td>
+                  <td class="whitespace-nowrap px-3 py-2.5"><?= dataPT($r['check_out']) ?></td>
+                  <td class="px-3 py-2.5"><?= $r['hospedes'] ?></td>
+                  <td class="whitespace-nowrap px-3 py-2.5">
+                    <?= euros($r['preco_total']) ?>
+                    <?php if ($r['codigo']): ?>
+                      <span class="block text-xs text-sucesso-escuro"><?= htmlspecialchars(mb_strtolower($r['codigo'])) ?> (−<?= euros($r['desconto']) ?>)</span>
+                    <?php endif; ?>
+                  </td>
+                  <td class="px-3 py-2.5">
+                    <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs <?= $confirmada ? 'bg-sucesso-fundo text-sucesso-escuro' : 'bg-erro-fundo text-erro-escuro' ?>">
+                      <?= ESTADOS[$r['estado']] ?? htmlspecialchars($r['estado']) ?>
+                    </span>
+                  </td>
+                  <td class="px-3 py-2.5">
+                    <div class="flex flex-col gap-1.5">
+                      <?php if ($confirmada): ?>
+                        <form action="reservas.php?<?= htmlspecialchars($filtrosUrl) ?>" method="post">
+                          <input type="hidden" name="acao" value="cancelada_cliente">
+                          <input type="hidden" name="id" value="<?= $r['id'] ?>">
+                          <button type="submit" class="<?= $classesBotao ?> w-full whitespace-nowrap">Cliente cancelou</button>
+                        </form>
+                        <form action="reservas.php?<?= htmlspecialchars($filtrosUrl) ?>" method="post">
+                          <input type="hidden" name="acao" value="cancelada_alojamento">
+                          <input type="hidden" name="id" value="<?= $r['id'] ?>">
+                          <button type="submit" class="<?= $classesBotao ?> w-full whitespace-nowrap">Alojamento cancelou</button>
+                        </form>
+                      <?php else: ?>
+                        <form action="reservas.php?<?= htmlspecialchars($filtrosUrl) ?>" method="post">
+                          <input type="hidden" name="acao" value="reativar">
+                          <input type="hidden" name="id" value="<?= $r['id'] ?>">
+                          <button type="submit" class="<?= $classesBotao ?> w-full">Reativar</button>
+                        </form>
+                        <form action="reservas.php?<?= htmlspecialchars($filtrosUrl) ?>" method="post"
+                              data-apagar="a reserva n.º <?= $r['id'] ?> de <?= htmlspecialchars($r['nome']) ?>">
+                          <input type="hidden" name="acao" value="apagar">
+                          <input type="hidden" name="id" value="<?= $r['id'] ?>">
+                          <button type="submit" class="<?= $classesPerigo ?> w-full">Apagar</button>
+                        </form>
+                      <?php endif; ?>
+                    </div>
+                  </td>
                 </tr>
-              </thead>
-              <tbody class="divide-y divide-borda border-b border-borda">
-                <?php if (count($reservas) === 0): ?>
-                  <tr><td colspan="9" class="px-3 py-2.5">Sem reservas para mostrar.</td></tr>
-                <?php endif; ?>
-                <?php foreach ($reservas as $r): ?>
-                  <?php $confirmada = ($r['estado'] === 'confirmada'); ?>
-                  <tr class="align-top <?= $confirmada ? '' : 'bg-fundo-alt text-texto-suave' ?>">
-                    <td class="px-3 py-2.5">
-                      <?= $r['id'] ?>
-                      <?php if ($r['referencia']): ?>
-                        <span class="block whitespace-nowrap text-xs text-texto-suave"><?= htmlspecialchars($r['referencia']) ?></span>
-                      <?php endif; ?>
-                    </td>
-                    <td class="px-3 py-2.5">
-                      <strong><?= htmlspecialchars($r['nome']) ?></strong>
-                      <span class="block"><?= htmlspecialchars($r['email']) ?></span>
-                      <span class="block"><?= htmlspecialchars($r['telefone']) ?></span>
-                      <?php if ($r['notas'] !== ''): ?>
-                        <em class="block"><?= htmlspecialchars($r['notas']) ?></em>
-                      <?php endif; ?>
-                    </td>
-                    <td class="px-3 py-2.5"><?= htmlspecialchars($r['alojamento_nome'] ?? '—') ?></td>
-                    <td class="whitespace-nowrap px-3 py-2.5"><?= dataPT($r['check_in']) ?></td>
-                    <td class="whitespace-nowrap px-3 py-2.5"><?= dataPT($r['check_out']) ?></td>
-                    <td class="px-3 py-2.5"><?= $r['hospedes'] ?></td>
-                    <td class="whitespace-nowrap px-3 py-2.5">
-                      <?= euros($r['preco_total']) ?>
-                      <?php if ($r['codigo']): ?>
-                        <span class="block text-xs text-sucesso-escuro"><?= htmlspecialchars(mb_strtolower($r['codigo'])) ?> (−<?= euros($r['desconto']) ?>)</span>
-                      <?php endif; ?>
-                    </td>
-                    <td class="px-3 py-2.5">
-                      <span class="inline-block whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs <?= $confirmada ? 'bg-sucesso-fundo text-sucesso-escuro' : 'bg-erro-fundo text-erro-escuro' ?>">
-                        <?= ESTADOS[$r['estado']] ?? htmlspecialchars($r['estado']) ?>
-                      </span>
-                    </td>
-                    <td class="px-3 py-2.5">
-                      <div class="flex flex-col gap-1.5">
-                        <?php if ($confirmada): ?>
-                          <form action="reservas.php?<?= htmlspecialchars($filtrosUrl) ?>" method="post">
-                            <input type="hidden" name="acao" value="cancelada_cliente">
-                            <input type="hidden" name="id" value="<?= $r['id'] ?>">
-                            <button type="submit" class="<?= $classesBotao ?> w-full whitespace-nowrap">Cliente cancelou</button>
-                          </form>
-                          <form action="reservas.php?<?= htmlspecialchars($filtrosUrl) ?>" method="post">
-                            <input type="hidden" name="acao" value="cancelada_alojamento">
-                            <input type="hidden" name="id" value="<?= $r['id'] ?>">
-                            <button type="submit" class="<?= $classesBotao ?> w-full whitespace-nowrap">Alojamento cancelou</button>
-                          </form>
-                        <?php else: ?>
-                          <form action="reservas.php?<?= htmlspecialchars($filtrosUrl) ?>" method="post">
-                            <input type="hidden" name="acao" value="reativar">
-                            <input type="hidden" name="id" value="<?= $r['id'] ?>">
-                            <button type="submit" class="<?= $classesBotao ?> w-full">Reativar</button>
-                          </form>
-                          <form action="reservas.php?<?= htmlspecialchars($filtrosUrl) ?>" method="post"
-                                data-apagar="a reserva n.º <?= $r['id'] ?> de <?= htmlspecialchars($r['nome']) ?>">
-                            <input type="hidden" name="acao" value="apagar">
-                            <input type="hidden" name="id" value="<?= $r['id'] ?>">
-                            <button type="submit" class="<?= $classesPerigo ?> w-full">Apagar</button>
-                          </form>
-                        <?php endif; ?>
-                      </div>
-                    </td>
-                  </tr>
-                <?php endforeach; ?>
-              </tbody>
-            </table>
-          </div>
+              <?php endforeach; ?>
+            </tbody>
+          </table>
+        </div>
       <?php endif; ?>
 
     </div>

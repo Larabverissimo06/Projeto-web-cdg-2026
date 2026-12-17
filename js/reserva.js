@@ -1,114 +1,96 @@
-// Reservar: datas, ocupação e telefone.
-(function () {
+// Reservar: datas, ocupação (− e +) e telefone. A pesquisa e a reserva são feitas pelo PHP.
+const entrada = document.querySelector('#check-in');
+const saida = document.querySelector('#check-out');
+const botaoOcupacao = document.querySelector('#botao-ocupacao');
+const menuOcupacao = document.querySelector('#menu-ocupacao');
+const indicativo = document.querySelector('#cliente-indicativo');
 
-  // Datas: a saída tem de ser depois da entrada
-  const checkIn = document.getElementById("check-in");
-  const checkOut = document.getElementById("check-out");
+// A saída tem de ser depois da entrada
+if (entrada) {
+  entrada.addEventListener('change', () => {
+    saida.min = entrada.value;
+    if (saida.value && saida.value <= entrada.value) {
+      saida.value = '';
+    }
+  });
+}
 
-  if (checkIn) {
-    checkIn.addEventListener("change", function () {
-      checkOut.min = checkIn.value;
-      if (checkOut.value && checkOut.value <= checkIn.value) {
-        checkOut.value = "";
-      }
+// Ocupação
+if (botaoOcupacao) {
+  const tipo = document.querySelector('#tipo-alojamento');
+  const maximos = JSON.parse(tipo.dataset.maximos); // vem do PHP: {"Quarto":4,"T1":4,...}
+  const resumo = document.querySelector('#resumo-ocupacao');
+  const avisoMaximo = document.querySelector('#maximo-pessoas');
+  const adultos = document.querySelector('#campo-adultos');
+  const criancas = document.querySelector('#campo-criancas');
+  const quartos = document.querySelector('#campo-quartos');
+
+  function atualizarOcupacao() {
+    const maximo = maximos[tipo.value] || 8;
+
+    // Acima do máximo, tira primeiro crianças e depois adultos
+    while (Number(adultos.value) + Number(criancas.value) > maximo) {
+      if (Number(criancas.value) > 0) criancas.value--;
+      else adultos.value--;
+    }
+
+    // Cheio: o "+" dos adultos e das crianças fica desligado
+    const cheio = Number(adultos.value) + Number(criancas.value) >= maximo;
+    menuOcupacao.querySelectorAll('[data-passo="1"]:not([data-campo="quartos"])').forEach((botao) => {
+      botao.disabled = cheio;
+      botao.classList.toggle('opacity-40', cheio);
     });
+
+    avisoMaximo.textContent = traduzir('Máximo de ' + maximo + ' pessoas (adultos e crianças).');
+    resumo.textContent = traduzir(adultos.value + ' adultos · ' + criancas.value + ' crianças · ' + quartos.value + ' quarto(s)');
   }
 
-  // Ocupação: menu com − e +
-  const botaoOcupacao = document.getElementById("botao-ocupacao");
-  const menuOcupacao = document.getElementById("menu-ocupacao");
-  const resumo = document.getElementById("resumo-ocupacao");
-
-  if (botaoOcupacao) {
-    function campo(nome) {
-      return document.getElementById("campo-" + nome);
-    }
-
-    function escreverResumo() {
-      resumo.textContent = campo("adultos").value + " adultos · " + campo("criancas").value + " crianças · " + campo("quartos").value + " quarto(s)";
-    }
-
-    // Máximo de pessoas por tipo (JSON vindo do PHP)
-    const tipo = document.getElementById("tipo-alojamento");
-    const maximos = JSON.parse(tipo.dataset.maximos);
-    const avisoMaximo = document.getElementById("maximo-pessoas");
-
-    function maximoPessoas() {
-      return maximos[tipo.value] || 8;
-    }
-
-    function totalPessoas() {
-      return Number(campo("adultos").value) + Number(campo("criancas").value);
-    }
-
-    // Acima do máximo tira crianças e depois adultos; desativa o "+"
-    function aplicarMaximo() {
-      while (totalPessoas() > maximoPessoas()) {
-        const quem = Number(campo("criancas").value) > 0 ? "criancas" : "adultos";
-        campo(quem).value = Number(campo(quem).value) - 1;
-      }
-
-      const cheio = totalPessoas() >= maximoPessoas();
-      menuOcupacao.querySelectorAll('button[data-passo="1"]:not([data-campo="quartos"])').forEach(function (botao) {
-        botao.disabled = cheio;
-        botao.classList.toggle("opacity-40", cheio);
-      });
-
-      avisoMaximo.textContent = "Máximo de " + maximoPessoas() + " pessoas (adultos e crianças).";
-      escreverResumo();
-    }
-
-    tipo.addEventListener("change", aplicarMaximo);
-
-    function abrirOuFechar(abrir) {
-      menuOcupacao.classList.toggle("aberto", abrir);
-      botaoOcupacao.setAttribute("aria-expanded", abrir);
-    }
-
-    botaoOcupacao.addEventListener("click", function (evento) {
-      evento.stopPropagation();
-      abrirOuFechar(!menuOcupacao.classList.contains("aberto"));
-    });
-
-    menuOcupacao.querySelectorAll("button[data-campo]").forEach(function (botao) {
-      botao.addEventListener("click", function () {
-        const numero = campo(botao.dataset.campo);
-        const novo = Number(numero.value) + Number(botao.dataset.passo);
-
-        if (novo >= Number(numero.min) && novo <= Number(numero.max)) {
-          numero.value = novo;
-          aplicarMaximo();
-        }
-      });
-    });
-
-    menuOcupacao.addEventListener("input", aplicarMaximo);
-    document.getElementById("confirmar-ocupacao").addEventListener("click", () => abrirOuFechar(false));
-
-    // Fechar ao clicar fora do menu
-    document.addEventListener("click", function (evento) {
-      if (!menuOcupacao.contains(evento.target) && !botaoOcupacao.contains(evento.target)) {
-        abrirOuFechar(false);
-      }
-    });
-
-    aplicarMaximo();
+  function abrirOcupacao(abrir) {
+    menuOcupacao.classList.toggle('aberto', abrir);
+    botaoOcupacao.setAttribute('aria-expanded', abrir);
   }
 
-  // Telefone: a regra muda conforme o indicativo do país
-  const indicativo = document.getElementById("cliente-indicativo");
-  const telefone = document.getElementById("cliente-telefone");
-  const ajudaTelefone = document.getElementById("ajuda-telefone");
+  botaoOcupacao.addEventListener('click', (evento) => {
+    evento.stopPropagation();
+    abrirOcupacao(!menuOcupacao.classList.contains('aberto'));
+  });
 
-  if (indicativo) {
-    indicativo.addEventListener("change", function () {
-      const portugal = indicativo.value === "+351";
+  menuOcupacao.querySelectorAll('[data-campo]').forEach((botao) => {
+    botao.addEventListener('click', () => {
+      const campo = document.querySelector('#campo-' + botao.dataset.campo);
+      const novo = Number(campo.value) + Number(botao.dataset.passo);
 
-      telefone.placeholder = portugal ? "912345678" : "";
-      telefone.pattern = portugal ? "(9[1236][0-9]{7}|2[0-9]{8})" : "[0-9 ]{6,15}";
-      ajudaTelefone.textContent = portugal
-        ? "Só números, sem o indicativo (ex: 912345678)."
-        : "Só números, entre 6 e 15 algarismos.";
+      if (novo >= Number(campo.min) && novo <= Number(campo.max)) {
+        campo.value = novo;
+        atualizarOcupacao();
+      }
     });
-  }
-})();
+  });
+
+  tipo.addEventListener('change', atualizarOcupacao);
+  menuOcupacao.addEventListener('input', atualizarOcupacao);
+  document.querySelector('#confirmar-ocupacao').addEventListener('click', () => abrirOcupacao(false));
+
+  // Clicar fora do menu fecha-o
+  document.addEventListener('click', (evento) => {
+    if (!menuOcupacao.contains(evento.target)) abrirOcupacao(false);
+  });
+
+  atualizarOcupacao();
+}
+
+// Telefone: a regra muda conforme o indicativo do país
+if (indicativo) {
+  const telefone = document.querySelector('#cliente-telefone');
+  const ajudaTelefone = document.querySelector('#ajuda-telefone');
+
+  indicativo.addEventListener('change', () => {
+    const portugal = indicativo.value === '+351';
+
+    telefone.placeholder = portugal ? '912345678' : '';
+    telefone.pattern = portugal ? '(9[1236][0-9]{7}|2[0-9]{8})' : '[0-9 ]{6,15}';
+    ajudaTelefone.textContent = traduzir(portugal
+      ? 'Só números, sem o indicativo (ex: 912345678).'
+      : 'Só números, entre 6 e 15 algarismos.');
+  });
+}

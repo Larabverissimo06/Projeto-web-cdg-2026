@@ -11,16 +11,16 @@ $corDestaque = $claro ? 'border-acento text-acento' : 'border-acento-claro text-
 $corPassagem = $claro ? 'hover:border-acento hover:text-acento' : 'hover:border-acento-claro hover:text-acento-claro';
 
 $menu = [
-    'inicio'      => ['index.php',       'Início',        'menu.inicio'],
-    'alojamentos' => ['alojamentos.php', 'Alojamentos',   'menu.alojamentos'],
-    'experiencia' => ['experiencia.php', 'A Experiência', 'menu.experiencia'],
-    'nazare'      => ['nazare.php',      'Nazaré',        'menu.nazare'],
-    'avaliacoes'  => ['avaliacoes.php',  'Avaliações',    'menu.avaliacoes'],
-    'contactos'   => ['contactos.php',   'Contactos',     'menu.contactos'],
+    'inicio'      => ['index.php',       'Início'],
+    'alojamentos' => ['alojamentos.php', 'Alojamentos'],
+    'experiencia' => ['experiencia.php', 'A Experiência'],
+    'nazare'      => ['nazare.php',      'Nazaré'],
+    'avaliacoes'  => ['avaliacoes.php',  'Avaliações'],
+    'contactos'   => ['contactos.php',   'Contactos'],
 ];
 ?>
 <!DOCTYPE html>
-<html lang="pt-PT" class="scroll-smooth">
+<html lang="<?= ($_COOKIE['idioma'] ?? 'pt') === 'en' ? 'en' : 'pt-PT' ?>" class="scroll-smooth">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -31,9 +31,6 @@ $menu = [
   <link rel="stylesheet" href="css/tema.css">
   <link rel="icon" href="imagens/geral/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/icones.css">
-  <?php foreach ($estilos ?? [] as $estilo): ?>
-    <link rel="stylesheet" href="<?= h($estilo) ?>">
-  <?php endforeach; ?>
   <script src="js/idiomas.js" defer></script>
   <script src="js/comum.js" defer></script>
   <?php foreach ($scripts as $script): ?>
@@ -56,16 +53,16 @@ $menu = [
 
       <div class="flex items-center gap-3 lg:order-last lg:gap-4 xl:gap-6">
         <?php if ($paginaAtual === 'reservar'): ?>
-          <a href="reservar.php" aria-current="page" class="border <?= $corDestaque ?> px-4 py-2.5 text-xs uppercase tracking-widest lg:px-6 lg:py-3" data-idiomas="menu.reservar">Reservar</a>
+          <a href="reservar.php" aria-current="page" class="border <?= $corDestaque ?> px-4 py-2.5 text-xs uppercase tracking-widest lg:px-6 lg:py-3">Reservar</a>
         <?php else: ?>
-          <a href="reservar.php" class="border <?= $corBorda ?> px-4 py-2.5 text-xs uppercase tracking-widest transition-colors <?= $corPassagem ?> lg:px-6 lg:py-3" data-idiomas="menu.reservar">Reservar</a>
+          <a href="reservar.php" class="border <?= $corBorda ?> px-4 py-2.5 text-xs uppercase tracking-widest transition-colors <?= $corPassagem ?> lg:px-6 lg:py-3">Reservar</a>
         <?php endif; ?>
 
         <div class="seletor-idioma relative">
           <button type="button" id="botao-idioma" aria-label="Escolher idioma" aria-expanded="false" class="flex size-9 items-center justify-center rounded-full border <?= $corBorda ?> transition-colors hover:bg-white/15"><span class="icone icone-globo"></span></button>
           <div id="opcoes-idioma" class="absolute right-0 top-full z-20 mt-2 hidden min-w-40 bg-white p-1.5 text-sm text-primaria-escura shadow-lg [&.aberto]:block">
-            <button type="button" data-idioma="pt" class="w-full px-3 py-2.5 text-left hover:bg-fundo">🇵🇹 Português</button>
-            <button type="button" data-idioma="en" class="w-full px-3 py-2.5 text-left hover:bg-fundo">🇬🇧 English</button>
+            <button type="button" data-idioma="pt" lang="pt" class="w-full px-3 py-2.5 text-left hover:bg-fundo">🇵🇹 Português</button>
+            <button type="button" data-idioma="en" lang="en" class="w-full px-3 py-2.5 text-left hover:bg-fundo">🇬🇧 English</button>
           </div>
         </div>
 
@@ -75,15 +72,15 @@ $menu = [
       </div>
 
       <ul id="menu-principal" class="hidden fixed inset-0 -z-10 flex-col justify-center gap-2 <?= $claro ? 'bg-fundo' : 'bg-primaria-escura' ?> px-8 text-lg uppercase tracking-widest lg:static lg:z-auto lg:flex lg:w-auto lg:flex-row lg:gap-5 min-[1100px]:gap-8 xl:gap-12 lg:bg-transparent lg:p-0 lg:text-sm">
-        <?php foreach ($menu as $chave => [$endereco, $nome, $traducao]): ?>
+        <?php foreach ($menu as $chave => [$endereco, $nome]): ?>
           <li>
             <?php if ($chave === $paginaAtual): ?>
-              <a href="<?= $endereco ?>" aria-current="page" class="border-b-2 <?= $corDestaque ?> py-2 lg:py-1" data-idiomas="<?= $traducao ?>"><?= $nome ?></a>
+              <a href="<?= $endereco ?>" aria-current="page" class="border-b-2 <?= $corDestaque ?> py-2 lg:py-1"><?= $nome ?></a>
             <?php else: ?>
-              <a href="<?= $endereco ?>" class="border-b-2 border-transparent py-2 transition-colors <?= $claro ? 'hover:text-acento' : 'hover:text-acento-claro' ?> lg:py-1" data-idiomas="<?= $traducao ?>"><?= $nome ?></a>
+              <a href="<?= $endereco ?>" class="border-b-2 border-transparent py-2 transition-colors <?= $claro ? 'hover:text-acento' : 'hover:text-acento-claro' ?> lg:py-1"><?= $nome ?></a>
             <?php endif; ?>
           </li>
         <?php endforeach; ?>
       </ul>
     </nav>
-  </header>
+  </header>

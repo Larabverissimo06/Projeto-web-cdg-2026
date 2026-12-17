@@ -1,27 +1,25 @@
-// Avaliações: filtrar por estrelas ao clicar numa barra.
-(function () {
-  const botoes = document.querySelectorAll("#barras-avaliacoes button");
-  const avaliacoes = document.querySelectorAll("#lista-avaliacoes li");
-  let filtro = 0; // 0 = todas
+// Avaliações: clicar numa barra mostra só as avaliações com essas estrelas.
+const barras = document.querySelectorAll('#barras-avaliacoes button');
+const comentarios = document.querySelectorAll('#lista-avaliacoes li');
+let estrelasEscolhidas = 0; // 0 = todas
 
-  function mostrar(estrelas) {
-    filtro = estrelas;
+function mostrarEstrelas(estrelas) {
+  estrelasEscolhidas = estrelas;
 
-    avaliacoes.forEach((avaliacao) => {
-      const mostrar = filtro === 0 || Number(avaliacao.dataset.estrelas) === filtro;
-      avaliacao.classList.toggle("hidden", !mostrar);
-    });
-
-    botoes.forEach((botao) => {
-      botao.setAttribute("aria-pressed", Number(botao.dataset.estrelas) === filtro);
-    });
-  }
-
-  botoes.forEach((botao) => {
-    botao.addEventListener("click", () => {
-      const estrelas = Number(botao.dataset.estrelas);
-      // Clicar outra vez na mesma barra volta a mostrar todas
-      mostrar(filtro === estrelas ? 0 : estrelas);
-    });
+  comentarios.forEach((comentario) => {
+    const mostrar = estrelas === 0 || Number(comentario.dataset.estrelas) === estrelas;
+    comentario.classList.toggle('hidden', !mostrar);
   });
-})();
+
+  barras.forEach((barra) => {
+    barra.setAttribute('aria-pressed', Number(barra.dataset.estrelas) === estrelas);
+  });
+}
+
+barras.forEach((barra) => {
+  barra.addEventListener('click', () => {
+    const estrelas = Number(barra.dataset.estrelas);
+    // Clicar outra vez na mesma barra volta a mostrar todas
+    mostrarEstrelas(estrelasEscolhidas === estrelas ? 0 : estrelas);
+  });
+});
